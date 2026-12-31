@@ -1,0 +1,13 @@
+run,seed,requested,race,result,seconds,acknowledged,events,timeout_retries,channel_retries,integrity_check,note
+stress-482,482,10m0s,0,FAIL,202.13,,,,,,sql.ErrTxDone
+stress482fix,482,10m0s,0,PASS,601.13,47947,47947,9359,707,ok,
+stress424242,424242,15m0s,1,FAIL,619.35,,,,,,WS 1006 while exporting
+stress-relay482,482,10m0s,0,PASS,601.18,47930,47930,9976,722,ok,
+stress-relay424242,424242,15m0s,1,PASS,921.36,34891,34891,8681,543,ok,
+stress-typed482,482,10m0s,0,STOPPED,,,,,,,terminated before verdict
+stress-recheck482,482,10m0s,0,PASS,600.95,47945,47945,9748,751,ok,
+stress-typed424242,424242,15m0s,1,FAIL,431.02,,,,,,context canceled while exporting
+stress-end482,482,10m0s,0,PASS,600.97,47959,47959,8788,870,ok,
+stress-end424242,424242,20m0s,1,PASS,1219.83,52769,52769,13144,439,ok,
+stress-final482,482,10m0s,0,PASS,600.83,47994,47994,7326,1003,ok,
+stress-final424242,424242,20m0s,1,PASS,1221.18,48839,48839,12175,578,ok,

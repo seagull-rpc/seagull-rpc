@@ -1,0 +1,13 @@
+series,package,benchmark,trials,sum_N,N,ns/op,B/op,allocs/op,RPC/s,p50-ns,p95-ns,p99-ns,hops/op,cpu-ns/op,heap-B,goroutines,db-conns,callbacks/op
+disk-g1,seagull_example/internal/measurement,BenchmarkMatched/ram/mono-8,24,12000,500,113911,10788,120,8780,109271.5,142271,173911.5,2,146478,3227328,22,0,0
+disk-g1,seagull_example/internal/measurement,BenchmarkMatched/sqlite/mono-8,24,12000,500,5079445,15792,234,196.9,4992045.5,5479681,5669937,2,784764,1143412,23,1,0
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/ram/mono-8,24,12000,500,115729,11185,115,8642,110129.5,145511,187700.5,2,153801,1554264,22,0,0
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/ram/chat-callback-8,24,12000,500,375671,37721,372,2662,364492.5,429317,720148,6,494357,2049352,41,0,1
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/ram/auth-chat-8,24,12000,500,615795,54316,591,1624,597475.5,695266,1039706,10,815547,1867248,60,0,2
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/sqlite/mono-8,24,12000,500,5064956.5,16115.5,229,197.45,4977701,5453223,5739514.5,2,791087,2043524,23,1,0
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/sqlite/chat-callback-8,24,12000,500,5399066.5,42580,486,185.25,5318787.5,5878776,6106547.5,6,1255223,1990856,42,1,1
+disk-g2,seagull_example/internal/measurement,BenchmarkMatched/sqlite/auth-chat-8,24,12000,500,5728137,59529.5,708,174.6,5646785,6193267.5,6485114,10,1627357,1937060,61,1,2
+disk-g3,seagull_example/internal/measurement,BenchmarkMatched/ram/mono-8,24,12000,500,114838.5,11184,115,8709,109212,145864.5,194574.5,2,153539,1919488,22,0,0
+disk-g3,seagull_example/internal/measurement,BenchmarkMatched/ram/local-tree-8,24,12000,500,249508,25346.5,246,4008,240734.5,290375,475703.5,4,330495,1259016,41,0,0
+disk-g3,seagull_example/internal/measurement,BenchmarkMatched/sqlite/mono-8,24,12000,500,5057784.5,16169,229,197.7,4949862,5409400,5646169,2,788742,1886688,23,1,0
+disk-g3,seagull_example/internal/measurement,BenchmarkMatched/sqlite/local-tree-8,24,12000,500,5240507.5,30235.5,360,190.85,5126118.5,5663828.5,5930415.5,4,1002002,2344204,43,2,0

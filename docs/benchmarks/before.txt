@@ -1,0 +1,87 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/internal/diagnostics
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   33907	     10286 ns/op	 253.95 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34329	     10282 ns/op	 254.04 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34312	     10337 ns/op	 252.69 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   32517	     10321 ns/op	 253.08 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   35125	     10306 ns/op	 253.45 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34422	     10482 ns/op	 249.18 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19557	     17947 ns/op	 145.54 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19686	     18094 ns/op	 144.36 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   20054	     18289 ns/op	 142.82 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19635	     18013 ns/op	 145.00 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19879	     18448 ns/op	 141.59 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19299	     18177 ns/op	 143.70 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14014	     25650 ns/op	 101.83 MB/s	      2612 work-B	   14288 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14280	     25177 ns/op	 103.74 MB/s	      2612 work-B	   14288 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14347	     25578 ns/op	 102.12 MB/s	      2612 work-B	   14288 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14032	     25612 ns/op	 101.98 MB/s	      2612 work-B	   14288 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14348	     25424 ns/op	 102.74 MB/s	      2612 work-B	   14289 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14476	     25849 ns/op	 101.05 MB/s	      2612 work-B	   14288 B/op	      23 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13314	     27024 ns/op	  96.65 MB/s	      2612 work-B	   16630 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13296	     26969 ns/op	  96.85 MB/s	      2612 work-B	   16628 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13376	     28184 ns/op	  92.68 MB/s	      2612 work-B	   16630 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   12495	     28514 ns/op	  91.60 MB/s	      2612 work-B	   16628 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   12661	     28474 ns/op	  91.73 MB/s	      2612 work-B	   16631 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13296	     26714 ns/op	  97.78 MB/s	      2612 work-B	   16630 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    5926	     59521 ns/op	  43.88 MB/s	      2612 work-B	   32122 B/op	      87 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6295	     61078 ns/op	  42.77 MB/s	      2612 work-B	   32123 B/op	      87 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6193	     59667 ns/op	  43.78 MB/s	      2612 work-B	   32124 B/op	      87 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6039	     58676 ns/op	  44.52 MB/s	      2612 work-B	   32128 B/op	      87 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    5259	     59141 ns/op	  44.17 MB/s	      2612 work-B	   32124 B/op	      87 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6150	     60211 ns/op	  43.38 MB/s	      2612 work-B	   32129 B/op	      87 allocs/op
+
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7233	    107485 ns/op	    7359 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7970	    106632 ns/op	    7354 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7875	    107424 ns/op	    7354 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7701	    107534 ns/op	    7349 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7999	    106630 ns/op	    7353 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    8428	    106410 ns/op	    7353 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    7801	    106733 ns/op	    7355 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/HistoryEmpty-8         	    8012	    106089 ns/op	    7353 B/op	     114 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6372	    137251 ns/op	   22138 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6009	    134659 ns/op	   22114 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    5983	    133481 ns/op	   22345 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6366	    130377 ns/op	   21852 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6342	    132944 ns/op	   22736 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6594	    128500 ns/op	   21874 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6585	    129901 ns/op	   21848 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8              	    6093	    128312 ns/op	   21846 B/op	     249 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7304	    107907 ns/op	    7482 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7765	    108465 ns/op	    7485 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7760	    108378 ns/op	    7484 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7810	    108119 ns/op	    7484 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7477	    107959 ns/op	    7485 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7856	    108397 ns/op	    7481 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    7899	    108567 ns/op	    7485 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/HistoryEmpty-8         	    8020	    107650 ns/op	    7484 B/op	     116 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6040	    137962 ns/op	   22277 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    5896	    132615 ns/op	   22257 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6204	    135512 ns/op	   22459 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6126	    134252 ns/op	   21985 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6386	    131655 ns/op	   22876 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6427	    131252 ns/op	   21968 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6421	    129200 ns/op	   21975 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/idle/Send128-8              	    6193	    128804 ns/op	   21971 B/op	     251 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1813	    474151 ns/op	   31888 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1784	    469160 ns/op	   31880 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1794	    467724 ns/op	   31881 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1696	    471687 ns/op	   31885 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1656	    471569 ns/op	   31887 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1814	    462497 ns/op	   31875 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1790	    470588 ns/op	   31882 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/HistoryEmpty-8         	    1776	    466727 ns/op	   31896 B/op	     463 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1568	    528822 ns/op	   56509 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1551	    547025 ns/op	   56547 B/op	     631 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1510	    539789 ns/op	   56762 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1543	    536934 ns/op	   56217 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1555	    530074 ns/op	   57135 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1626	    528099 ns/op	   56163 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1467	    524863 ns/op	   56188 B/op	     630 allocs/op
+BenchmarkPlacementBaseline/chat/Send128-8              	    1612	    517569 ns/op	   56173 B/op	     630 allocs/op

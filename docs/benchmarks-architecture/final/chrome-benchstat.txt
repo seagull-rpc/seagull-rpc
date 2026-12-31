@@ -1,0 +1,11 @@
+             │  ws.stats   │             webrtc.stats             │
+             │    RPC/s    │    RPC/s      vs base                │
+ChromeChat-8   1.183k ± 7%   1.652k ± 11%  +39.60% (p=0.000 n=10)
+
+             │  ws.stats   │            webrtc.stats            │
+             │ rpc-p95-ms  │ rpc-p95-ms  vs base                │
+ChromeChat-8   5.500 ± 13%   4.500 ± 9%  -18.18% (p=0.000 n=10)
+
+             │    ws.stats     │              webrtc.stats               │
+             │ delivery-p95-ms │ delivery-p95-ms  vs base                │
+ChromeChat-8        9.450 ± 6%       6.900 ± 10%  -26.98% (p=0.000 n=10)

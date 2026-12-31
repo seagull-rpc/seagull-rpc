@@ -1,0 +1,214 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+                                                 │     ws      │                webrtc                │                quic                 │
+                                                 │   sec/op    │    sec/op     vs base                │    sec/op     vs base               │
+ChatSendProcesses/clients=500/nodes=8/key=user-8   6.507m ± 1%   27.398m ± 4%  +321.08% (p=0.002 n=6)   10.741m ± 2%  +65.07% (p=0.002 n=6)
+
+                                                 │     ws      │              webrtc               │               quic                │
+                                                 │    RPC/s    │   RPC/s     vs base               │   RPC/s     vs base               │
+ChatSendProcesses/clients=500/nodes=8/key=user-8   153.70 ± 1%   36.50 ± 4%  -76.25% (p=0.002 n=6)   93.10 ± 2%  -39.42% (p=0.002 n=6)
+
+                                                 │      ws      │               webrtc                │                quic                 │
+                                                 │ deliveries/s │ deliveries/s  vs base               │ deliveries/s  vs base               │
+ChatSendProcesses/clients=500/nodes=8/key=user-8    76.85k ± 1%    18.25k ± 4%  -76.25% (p=0.002 n=6)    46.55k ± 2%  -39.42% (p=0.002 n=6)
+
+                                                 │        ws        │                  webrtc                  │                  quic                   │
+                                                 │ delivery-p95-sec │ delivery-p95-sec  vs base                │ delivery-p95-sec  vs base               │
+ChatSendProcesses/clients=500/nodes=8/key=user-8        64.91m ± 4%       294.63m ± 9%  +353.90% (p=0.002 n=6)      121.44m ± 10%  +87.08% (p=0.002 n=6)
+
+                                                 │     ws      │                webrtc                 │             quic              │
+                                                 │ rpc-p95-sec │  rpc-p95-sec   vs base                │ rpc-p95-sec   vs base         │
+ChatSendProcesses/clients=500/nodes=8/key=user-8   23.89m ± 6%   107.06m ± 13%  +348.07% (p=0.002 n=6)   24.59m ± 25%  ~ (p=0.310 n=6)
+
+                                                 │      ws      │                webrtc                 │                quic                │
+                                                 │     B/op     │     B/op       vs base                │     B/op      vs base              │
+ChatSendProcesses/clients=500/nodes=8/key=user-8   3.882Mi ± 0%   42.383Mi ± 0%  +991.69% (p=0.002 n=6)   3.744Mi ± 0%  -3.57% (p=0.002 n=6)
+
+                                                 │     ws      │                webrtc                │                quic                │
+                                                 │  allocs/op  │  allocs/op    vs base                │  allocs/op   vs base               │
+ChatSendProcesses/clients=500/nodes=8/key=user-8   54.25k ± 0%   202.13k ± 0%  +272.61% (p=0.002 n=6)   64.17k ± 0%  +18.29% (p=0.002 n=6)
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+                                   │     ws      │                webrtc                │                 quic                 │
+                                   │   sec/op    │    sec/op     vs base                │    sec/op     vs base                │
+ChatPlacement/mono/History16-8       497.9µ ± 1%    602.7µ ± 2%   +21.06% (p=0.002 n=6)    567.5µ ± 3%   +13.99% (p=0.002 n=6)
+ChatPlacement/mono/Guest-8           101.5µ ± 4%    198.3µ ± 2%   +95.32% (p=0.002 n=6)    148.8µ ± 4%   +46.53% (p=0.002 n=6)
+ChatPlacement/mono/Export16-8        671.3µ ± 2%   1980.8µ ± 3%  +195.06% (p=0.002 n=6)   1529.0µ ± 2%  +127.75% (p=0.002 n=6)
+ChatPlacement/mono/Send128-8         394.8µ ± 6%    516.4µ ± 4%   +30.81% (p=0.002 n=6)    462.1µ ± 2%   +17.07% (p=0.002 n=6)
+ChatPlacement/idle/History16-8       503.8µ ± 5%    584.0µ ± 1%   +15.92% (p=0.002 n=6)    564.3µ ± 1%   +12.01% (p=0.002 n=6)
+ChatPlacement/idle/Guest-8           99.89µ ± 5%   192.56µ ± 2%   +92.77% (p=0.002 n=6)   146.06µ ± 3%   +46.22% (p=0.002 n=6)
+ChatPlacement/idle/Export16-8        680.6µ ± 2%   1898.1µ ± 3%  +178.88% (p=0.002 n=6)   1534.5µ ± 1%  +125.46% (p=0.002 n=6)
+ChatPlacement/idle/Send128-8         396.0µ ± 2%    516.9µ ± 2%   +30.53% (p=0.002 n=6)    456.7µ ± 2%   +15.33% (p=0.002 n=6)
+ChatPlacement/video/History16-8      497.8µ ± 3%    590.8µ ± 9%   +18.70% (p=0.002 n=6)    563.1µ ± 2%   +13.12% (p=0.002 n=6)
+ChatPlacement/video/Guest-8          100.9µ ± 3%    195.7µ ± 2%   +93.92% (p=0.002 n=6)    148.3µ ± 4%   +46.92% (p=0.002 n=6)
+ChatPlacement/video/Export16-8       668.0µ ± 3%   1870.0µ ± 2%  +179.93% (p=0.002 n=6)   1527.9µ ± 1%  +128.72% (p=0.002 n=6)
+ChatPlacement/video/Send128-8        395.3µ ± 2%    517.4µ ± 3%   +30.88% (p=0.002 n=6)    452.7µ ± 2%   +14.52% (p=0.002 n=6)
+ChatPlacement/chat/History16-8       752.7µ ± 1%    901.6µ ± 1%   +19.78% (p=0.002 n=6)    836.9µ ± 1%   +11.18% (p=0.002 n=6)
+ChatPlacement/chat/Guest-8           99.14µ ± 2%   189.23µ ± 1%   +90.88% (p=0.002 n=6)   142.21µ ± 1%   +43.45% (p=0.002 n=6)
+ChatPlacement/chat/Export16-8        1.990m ± 1%    3.412m ± 1%   +71.49% (p=0.002 n=6)    2.769m ± 1%   +39.19% (p=0.002 n=6)
+ChatPlacement/chat/Send128-8         563.4µ ± 3%    751.5µ ± 2%   +33.38% (p=0.002 n=6)    666.3µ ± 2%   +18.27% (p=0.002 n=6)
+ChatPlacement/separate/History16-8   753.0µ ± 2%    916.8µ ± 1%   +21.75% (p=0.002 n=6)    836.5µ ± 2%   +11.08% (p=0.002 n=6)
+ChatPlacement/separate/Guest-8       99.72µ ± 3%   194.16µ ± 1%   +94.70% (p=0.002 n=6)   145.87µ ± 3%   +46.28% (p=0.002 n=6)
+ChatPlacement/separate/Export16-8    1.998m ± 1%    3.399m ± 4%   +70.18% (p=0.002 n=6)    2.763m ± 1%   +38.33% (p=0.002 n=6)
+ChatPlacement/separate/Send128-8     548.3µ ± 2%    742.2µ ± 0%   +35.37% (p=0.002 n=6)    662.8µ ± 2%   +20.88% (p=0.002 n=6)
+ChatPlacement/both/History16-8       751.0µ ± 1%    906.5µ ± 1%   +20.72% (p=0.002 n=6)    835.9µ ± 1%   +11.31% (p=0.002 n=6)
+ChatPlacement/both/Guest-8           96.54µ ± 1%   191.12µ ± 2%   +97.97% (p=0.002 n=6)   144.67µ ± 3%   +49.85% (p=0.002 n=6)
+ChatPlacement/both/Export16-8        1.940m ± 1%    3.406m ± 2%   +75.54% (p=0.002 n=6)    2.765m ± 1%   +42.49% (p=0.002 n=6)
+ChatPlacement/both/Send128-8         554.4µ ± 1%    762.1µ ± 5%   +37.47% (p=0.002 n=6)    655.3µ ± 3%   +18.22% (p=0.002 n=6)
+ChatPlacement/replicas/History16-8   754.5µ ± 1%    910.2µ ± 3%   +20.64% (p=0.002 n=6)    828.8µ ± 1%    +9.85% (p=0.002 n=6)
+ChatPlacement/replicas/Guest-8       98.09µ ± 4%   193.24µ ± 2%   +96.99% (p=0.002 n=6)   142.13µ ± 2%   +44.89% (p=0.002 n=6)
+ChatPlacement/replicas/Export16-8    1.952m ± 1%    3.414m ± 2%   +74.95% (p=0.002 n=6)    2.744m ± 1%   +40.59% (p=0.002 n=6)
+ChatPlacement/replicas/Send128-8     548.6µ ± 2%    759.3µ ± 2%   +38.41% (p=0.002 n=6)    664.9µ ± 2%   +21.20% (p=0.002 n=6)
+ChatPlacement/busy/History16-8       498.9µ ± 1%    590.4µ ± 1%   +18.34% (p=0.002 n=6)    562.7µ ± 2%   +12.79% (p=0.002 n=6)
+ChatPlacement/busy/Guest-8           98.56µ ± 3%   198.42µ ± 4%  +101.32% (p=0.002 n=6)   142.76µ ± 1%   +44.85% (p=0.002 n=6)
+ChatPlacement/busy/Export16-8        694.9µ ± 4%   1879.5µ ± 2%  +170.47% (p=0.002 n=6)   1519.4µ ± 1%  +118.65% (p=0.002 n=6)
+ChatPlacement/busy/Send128-8         405.2µ ± 3%    516.7µ ± 2%   +27.51% (p=0.002 n=6)    455.7µ ± 2%   +12.45% (p=0.002 n=6)
+geomean                              426.3µ         689.8µ        +61.81%                  579.1µ        +35.83%
+
+                                   │      ws      │               webrtc               │                quic                │
+                                   │    RPC/s     │    RPC/s     vs base               │    RPC/s     vs base               │
+ChatPlacement/mono/History16-8        2.009k ± 1%   1.659k ± 2%  -17.40% (p=0.002 n=6)   1.762k ± 3%  -12.25% (p=0.002 n=6)
+ChatPlacement/mono/Guest-8            9.848k ± 5%   5.042k ± 2%  -48.80% (p=0.002 n=6)   6.721k ± 3%  -31.76% (p=0.002 n=6)
+ChatPlacement/mono/Export16-8         1490.0 ± 2%    504.9 ± 3%  -66.12% (p=0.002 n=6)    654.0 ± 2%  -56.10% (p=0.002 n=6)
+ChatPlacement/mono/Send128-8          2.533k ± 5%   1.937k ± 4%  -23.55% (p=0.002 n=6)   2.164k ± 2%  -14.57% (p=0.002 n=6)
+ChatPlacement/idle/History16-8        1.986k ± 5%   1.712k ± 1%  -13.75% (p=0.002 n=6)   1.772k ± 1%  -10.75% (p=0.002 n=6)
+ChatPlacement/idle/Guest-8           10.012k ± 4%   5.194k ± 2%  -48.13% (p=0.002 n=6)   6.847k ± 2%  -31.62% (p=0.002 n=6)
+ChatPlacement/idle/Export16-8         1469.0 ± 2%    526.8 ± 4%  -64.14% (p=0.002 n=6)    651.6 ± 1%  -55.64% (p=0.002 n=6)
+ChatPlacement/idle/Send128-8          2.526k ± 2%   1.935k ± 2%  -23.40% (p=0.002 n=6)   2.189k ± 2%  -13.30% (p=0.002 n=6)
+ChatPlacement/video/History16-8       2.009k ± 3%   1.692k ± 8%  -15.75% (p=0.002 n=6)   1.776k ± 2%  -11.60% (p=0.002 n=6)
+ChatPlacement/video/Guest-8           9.909k ± 3%   5.109k ± 2%  -48.44% (p=0.002 n=6)   6.745k ± 4%  -31.93% (p=0.002 n=6)
+ChatPlacement/video/Export16-8        1497.0 ± 3%    534.8 ± 2%  -64.28% (p=0.002 n=6)    654.5 ± 1%  -56.28% (p=0.002 n=6)
+ChatPlacement/video/Send128-8         2.530k ± 2%   1.933k ± 3%  -23.58% (p=0.002 n=6)   2.209k ± 2%  -12.67% (p=0.002 n=6)
+ChatPlacement/chat/History16-8        1.329k ± 1%   1.109k ± 1%  -16.52% (p=0.002 n=6)   1.195k ± 1%  -10.05% (p=0.002 n=6)
+ChatPlacement/chat/Guest-8           10.088k ± 2%   5.285k ± 1%  -47.61% (p=0.002 n=6)   7.032k ± 1%  -30.30% (p=0.002 n=6)
+ChatPlacement/chat/Export16-8          502.6 ± 1%    293.1 ± 1%  -41.69% (p=0.002 n=6)    361.1 ± 1%  -28.16% (p=0.002 n=6)
+ChatPlacement/chat/Send128-8          1.775k ± 3%   1.331k ± 3%  -25.04% (p=0.002 n=6)   1.500k ± 2%  -15.46% (p=0.002 n=6)
+ChatPlacement/separate/History16-8    1.329k ± 2%   1.091k ± 1%  -17.91% (p=0.002 n=6)   1.196k ± 2%  -10.01% (p=0.002 n=6)
+ChatPlacement/separate/Guest-8       10.030k ± 3%   5.151k ± 1%  -48.65% (p=0.002 n=6)   6.856k ± 3%  -31.64% (p=0.002 n=6)
+ChatPlacement/separate/Export16-8      500.6 ± 1%    294.2 ± 4%  -41.23% (p=0.002 n=6)    361.9 ± 1%  -27.72% (p=0.002 n=6)
+ChatPlacement/separate/Send128-8      1.824k ± 2%   1.347k ± 0%  -26.15% (p=0.002 n=6)   1.509k ± 2%  -17.27% (p=0.002 n=6)
+ChatPlacement/both/History16-8        1.332k ± 1%   1.103k ± 1%  -17.15% (p=0.002 n=6)   1.196k ± 1%  -10.17% (p=0.002 n=6)
+ChatPlacement/both/Guest-8           10.360k ± 1%   5.232k ± 2%  -49.49% (p=0.002 n=6)   6.915k ± 2%  -33.26% (p=0.002 n=6)
+ChatPlacement/both/Export16-8          515.4 ± 1%    293.6 ± 2%  -43.03% (p=0.002 n=6)    361.7 ± 1%  -29.82% (p=0.002 n=6)
+ChatPlacement/both/Send128-8          1.804k ± 1%   1.312k ± 5%  -27.25% (p=0.002 n=6)   1.526k ± 3%  -15.44% (p=0.002 n=6)
+ChatPlacement/replicas/History16-8    1.325k ± 1%   1.099k ± 3%  -17.13% (p=0.002 n=6)   1.206k ± 1%   -8.98% (p=0.002 n=6)
+ChatPlacement/replicas/Guest-8       10.195k ± 3%   5.176k ± 2%  -49.24% (p=0.002 n=6)   7.037k ± 2%  -30.98% (p=0.002 n=6)
+ChatPlacement/replicas/Export16-8      512.4 ± 1%    292.9 ± 2%  -42.84% (p=0.002 n=6)    364.5 ± 1%  -28.86% (p=0.002 n=6)
+ChatPlacement/replicas/Send128-8      1.823k ± 2%   1.317k ± 2%  -27.74% (p=0.002 n=6)   1.504k ± 2%  -17.48% (p=0.002 n=6)
+ChatPlacement/busy/History16-8        2.005k ± 1%   1.694k ± 1%  -15.49% (p=0.002 n=6)   1.777k ± 2%  -11.35% (p=0.002 n=6)
+ChatPlacement/busy/Guest-8           10.148k ± 3%   5.040k ± 4%  -50.33% (p=0.002 n=6)   7.005k ± 1%  -30.96% (p=0.002 n=6)
+ChatPlacement/busy/Export16-8         1439.0 ± 4%    532.0 ± 2%  -63.03% (p=0.002 n=6)    658.1 ± 1%  -54.26% (p=0.002 n=6)
+ChatPlacement/busy/Send128-8          2.468k ± 3%   1.935k ± 2%  -21.58% (p=0.002 n=6)   2.195k ± 2%  -11.06% (p=0.002 n=6)
+geomean                               2.346k        1.450k       -38.20%                 1.727k       -26.38%
+
+                                   │      ws      │                webrtc                 │                 quic                  │
+                                   │   p95-sec    │    p95-sec     vs base                │    p95-sec     vs base                │
+ChatPlacement/mono/History16-8       602.0µ ±  5%    879.6µ ±  5%   +46.12% (p=0.002 n=6)    655.2µ ±  4%    +8.85% (p=0.002 n=6)
+ChatPlacement/mono/Guest-8           124.2µ ±  7%    355.7µ ±  5%  +186.34% (p=0.002 n=6)    175.2µ ±  3%   +41.07% (p=0.002 n=6)
+ChatPlacement/mono/Export16-8        896.2µ ±  7%   2398.2µ ±  4%  +167.60% (p=0.002 n=6)   1798.0µ ±  6%  +100.63% (p=0.002 n=6)
+ChatPlacement/mono/Send128-8         444.1µ ± 20%    780.6µ ±  8%   +75.79% (p=0.002 n=6)    545.7µ ±  7%   +22.88% (p=0.009 n=6)
+ChatPlacement/idle/History16-8       617.3µ ± 21%    789.4µ ±  2%   +27.87% (p=0.002 n=6)    653.8µ ±  5%         ~ (p=0.065 n=6)
+ChatPlacement/idle/Guest-8           121.6µ ±  7%    303.6µ ± 10%  +149.56% (p=0.002 n=6)    173.1µ ±  4%   +42.28% (p=0.002 n=6)
+ChatPlacement/idle/Export16-8        903.1µ ± 11%   2315.2µ ±  5%  +156.36% (p=0.002 n=6)   1826.2µ ±  3%  +102.22% (p=0.002 n=6)
+ChatPlacement/idle/Send128-8         446.7µ ±  5%    740.0µ ±  1%   +65.64% (p=0.002 n=6)    519.6µ ±  5%   +16.31% (p=0.002 n=6)
+ChatPlacement/video/History16-8      603.7µ ±  5%    813.3µ ±  7%   +34.72% (p=0.002 n=6)    649.2µ ±  4%    +7.53% (p=0.002 n=6)
+ChatPlacement/video/Guest-8          119.8µ ±  1%    305.1µ ±  6%  +154.73% (p=0.002 n=6)    173.3µ ± 10%   +44.73% (p=0.002 n=6)
+ChatPlacement/video/Export16-8       896.0µ ±  7%   2327.7µ ±  4%  +159.78% (p=0.002 n=6)   1795.0µ ±  1%  +100.33% (p=0.002 n=6)
+ChatPlacement/video/Send128-8        448.8µ ±  6%    729.6µ ±  4%   +62.56% (p=0.002 n=6)    510.4µ ±  3%   +13.72% (p=0.002 n=6)
+ChatPlacement/chat/History16-8       887.9µ ±  5%   1206.7µ ±  3%   +35.90% (p=0.002 n=6)    966.2µ ±  3%    +8.82% (p=0.002 n=6)
+ChatPlacement/chat/Guest-8           122.9µ ±  4%    265.8µ ± 11%  +116.36% (p=0.002 n=6)    167.0µ ±  2%   +35.91% (p=0.002 n=6)
+ChatPlacement/chat/Export16-8        2.358m ±  1%    3.895m ±  3%   +65.19% (p=0.002 n=6)    3.166m ±  3%   +34.30% (p=0.002 n=6)
+ChatPlacement/chat/Send128-8         648.1µ ±  3%   1048.3µ ±  4%   +61.76% (p=0.002 n=6)    750.0µ ±  6%   +15.73% (p=0.002 n=6)
+ChatPlacement/separate/History16-8   878.1µ ±  5%   1211.2µ ±  3%   +37.93% (p=0.002 n=6)    960.9µ ±  4%    +9.43% (p=0.002 n=6)
+ChatPlacement/separate/Guest-8       122.3µ ±  5%    267.0µ ±  6%  +118.23% (p=0.002 n=6)    170.5µ ±  4%   +39.34% (p=0.002 n=6)
+ChatPlacement/separate/Export16-8    2.382m ±  1%    3.856m ±  5%   +61.87% (p=0.002 n=6)    3.189m ±  2%   +33.85% (p=0.002 n=6)
+ChatPlacement/separate/Send128-8     633.2µ ±  4%   1014.6µ ±  2%   +60.24% (p=0.002 n=6)    748.4µ ±  4%   +18.20% (p=0.002 n=6)
+ChatPlacement/both/History16-8       885.9µ ±  3%   1223.4µ ±  2%   +38.09% (p=0.002 n=6)    974.1µ ±  5%    +9.95% (p=0.002 n=6)
+ChatPlacement/both/Guest-8           116.9µ ±  1%    268.6µ ±  7%  +129.81% (p=0.002 n=6)    171.4µ ±  5%   +46.63% (p=0.002 n=6)
+ChatPlacement/both/Export16-8        2.297m ±  2%    3.878m ±  1%   +68.78% (p=0.002 n=6)    3.198m ±  2%   +39.21% (p=0.002 n=6)
+ChatPlacement/both/Send128-8         638.2µ ±  3%   1077.6µ ±  6%   +68.86% (p=0.002 n=6)    725.6µ ±  7%   +13.70% (p=0.002 n=6)
+ChatPlacement/replicas/History16-8   878.4µ ±  3%   1227.8µ ±  2%   +39.77% (p=0.002 n=6)    963.8µ ±  2%    +9.72% (p=0.002 n=6)
+ChatPlacement/replicas/Guest-8       120.5µ ±  4%    269.1µ ±  5%  +123.23% (p=0.002 n=6)    166.2µ ±  7%   +37.85% (p=0.002 n=6)
+ChatPlacement/replicas/Export16-8    2.358m ±  2%    3.878m ±  4%   +64.46% (p=0.002 n=6)    3.148m ±  2%   +33.47% (p=0.002 n=6)
+ChatPlacement/replicas/Send128-8     628.2µ ±  4%   1060.1µ ±  4%   +68.74% (p=0.002 n=6)    752.7µ ±  5%   +19.82% (p=0.002 n=6)
+ChatPlacement/busy/History16-8       594.1µ ±  3%    756.0µ ±  4%   +27.24% (p=0.002 n=6)    647.5µ ±  2%    +8.99% (p=0.002 n=6)
+ChatPlacement/busy/Guest-8           121.4µ ±  4%    310.0µ ±  8%  +155.46% (p=0.002 n=6)    168.0µ ±  4%   +38.40% (p=0.002 n=6)
+ChatPlacement/busy/Export16-8        927.2µ ±  7%   2430.7µ ±  3%  +162.16% (p=0.002 n=6)   1767.0µ ±  2%   +90.57% (p=0.002 n=6)
+ChatPlacement/busy/Send128-8         474.9µ ±  4%    746.4µ ±  3%   +57.18% (p=0.002 n=6)    520.4µ ±  6%    +9.58% (p=0.002 n=6)
+geomean                              513.2µ          938.9µ         +82.96%                  670.2µ         +30.60%
+
+                                   │      ws      │                 webrtc                 │                quic                 │
+                                   │     B/op     │     B/op       vs base                 │     B/op      vs base               │
+ChatPlacement/mono/History16-8       62.28Ki ± 0%   144.14Ki ± 0%   +131.43% (p=0.002 n=6)   61.60Ki ± 0%   -1.10% (p=0.002 n=6)
+ChatPlacement/mono/Guest-8           6.462Ki ± 0%   83.080Ki ± 0%  +1185.59% (p=0.002 n=6)   6.040Ki ± 1%   -6.54% (p=0.002 n=6)
+ChatPlacement/mono/Export16-8        102.0Ki ± 0%   1049.7Ki ± 0%   +929.11% (p=0.002 n=6)   131.8Ki ± 0%  +29.22% (p=0.002 n=6)
+ChatPlacement/mono/Send128-8         27.90Ki ± 0%   187.12Ki ± 0%   +570.78% (p=0.002 n=6)   27.60Ki ± 0%   -1.07% (p=0.002 n=6)
+ChatPlacement/idle/History16-8       62.26Ki ± 0%   143.87Ki ± 0%   +131.08% (p=0.002 n=6)   61.57Ki ± 0%   -1.12% (p=0.002 n=6)
+ChatPlacement/idle/Guest-8           6.470Ki ± 0%   82.992Ki ± 0%  +1182.77% (p=0.002 n=6)   6.057Ki ± 1%   -6.38% (p=0.002 n=6)
+ChatPlacement/idle/Export16-8        101.8Ki ± 0%   1044.9Ki ± 0%   +926.56% (p=0.002 n=6)   131.7Ki ± 0%  +29.42% (p=0.002 n=6)
+ChatPlacement/idle/Send128-8         27.89Ki ± 0%   187.04Ki ± 0%   +570.65% (p=0.002 n=6)   27.60Ki ± 0%   -1.04% (p=0.002 n=6)
+ChatPlacement/video/History16-8      62.26Ki ± 0%   143.64Ki ± 0%   +130.72% (p=0.002 n=6)   61.54Ki ± 0%   -1.16% (p=0.002 n=6)
+ChatPlacement/video/Guest-8          6.473Ki ± 0%   82.978Ki ± 0%  +1181.87% (p=0.002 n=6)   6.037Ki ± 0%   -6.74% (p=0.002 n=6)
+ChatPlacement/video/Export16-8       101.8Ki ± 0%   1043.7Ki ± 0%   +924.82% (p=0.002 n=6)   131.4Ki ± 0%  +29.03% (p=0.002 n=6)
+ChatPlacement/video/Send128-8        27.87Ki ± 0%   187.03Ki ± 0%   +571.09% (p=0.002 n=6)   27.61Ki ± 0%   -0.93% (p=0.002 n=6)
+ChatPlacement/chat/History16-8       115.3Ki ± 0%    280.2Ki ± 0%   +143.15% (p=0.002 n=6)   113.9Ki ± 0%   -1.20% (p=0.002 n=6)
+ChatPlacement/chat/Guest-8           6.461Ki ± 0%   82.967Ki ± 0%  +1184.04% (p=0.002 n=6)   6.047Ki ± 0%   -6.41% (p=0.002 n=6)
+ChatPlacement/chat/Export16-8        328.5Ki ± 0%   2141.9Ki ± 0%   +552.11% (p=0.002 n=6)   313.8Ki ± 0%   -4.45% (p=0.002 n=6)
+ChatPlacement/chat/Send128-8         43.07Ki ± 0%   283.54Ki ± 0%   +558.31% (p=0.002 n=6)   42.13Ki ± 0%   -2.19% (p=0.002 n=6)
+ChatPlacement/separate/History16-8   115.3Ki ± 0%    280.0Ki ± 0%   +142.91% (p=0.002 n=6)   113.9Ki ± 0%   -1.20% (p=0.002 n=6)
+ChatPlacement/separate/Guest-8       6.469Ki ± 0%   82.909Ki ± 0%  +1181.59% (p=0.002 n=6)   6.040Ki ± 1%   -6.63% (p=0.002 n=6)
+ChatPlacement/separate/Export16-8    328.2Ki ± 0%   2141.7Ki ± 0%   +552.64% (p=0.002 n=6)   313.5Ki ± 0%   -4.46% (p=0.002 n=6)
+ChatPlacement/separate/Send128-8     43.07Ki ± 0%   283.57Ki ± 0%   +558.38% (p=0.002 n=6)   42.15Ki ± 0%   -2.13% (p=0.002 n=6)
+ChatPlacement/both/History16-8       115.3Ki ± 0%    279.9Ki ± 0%   +142.65% (p=0.002 n=6)   114.0Ki ± 0%   -1.19% (p=0.002 n=6)
+ChatPlacement/both/Guest-8           6.461Ki ± 0%   82.924Ki ± 0%  +1183.46% (p=0.002 n=6)   6.039Ki ± 0%   -6.54% (p=0.002 n=6)
+ChatPlacement/both/Export16-8        328.2Ki ± 0%   2141.3Ki ± 0%   +552.52% (p=0.002 n=6)   313.6Ki ± 0%   -4.43% (p=0.002 n=6)
+ChatPlacement/both/Send128-8         43.08Ki ± 0%   283.64Ki ± 0%   +558.43% (p=0.002 n=6)   42.13Ki ± 0%   -2.21% (p=0.002 n=6)
+ChatPlacement/replicas/History16-8   115.3Ki ± 0%    280.0Ki ± 0%   +142.86% (p=0.002 n=6)   113.9Ki ± 0%   -1.17% (p=0.002 n=6)
+ChatPlacement/replicas/Guest-8       6.460Ki ± 0%   82.932Ki ± 0%  +1183.69% (p=0.002 n=6)   6.043Ki ± 0%   -6.45% (p=0.002 n=6)
+ChatPlacement/replicas/Export16-8    328.3Ki ± 0%   2142.1Ki ± 0%   +552.57% (p=0.002 n=6)   313.6Ki ± 0%   -4.47% (p=0.002 n=6)
+ChatPlacement/replicas/Send128-8     43.08Ki ± 0%   283.55Ki ± 0%   +558.15% (p=0.002 n=6)   42.14Ki ± 0%   -2.18% (p=0.002 n=6)
+ChatPlacement/busy/History16-8       62.24Ki ± 0%   143.68Ki ± 0%   +130.83% (p=0.002 n=6)   61.54Ki ± 0%   -1.13% (p=0.002 n=6)
+ChatPlacement/busy/Guest-8           6.468Ki ± 0%   82.958Ki ± 0%  +1182.63% (p=0.002 n=6)   6.042Ki ± 0%   -6.58% (p=0.002 n=6)
+ChatPlacement/busy/Export16-8        101.7Ki ± 0%   1043.0Ki ± 0%   +925.61% (p=0.002 n=6)   131.1Ki ± 0%  +28.91% (p=0.002 n=6)
+ChatPlacement/busy/Send128-8         27.90Ki ± 0%   187.08Ki ± 0%   +570.45% (p=0.002 n=6)   27.58Ki ± 0%   -1.15% (p=0.002 n=6)
+geomean                              43.16Ki         275.2Ki        +537.63%                 43.27Ki        +0.24%
+
+                                   │     ws      │               webrtc                │                quic                │
+                                   │  allocs/op  │  allocs/op   vs base                │  allocs/op   vs base               │
+ChatPlacement/mono/History16-8        432.0 ± 0%    709.0 ± 0%   +64.12% (p=0.002 n=6)    448.0 ± 0%   +3.70% (p=0.002 n=6)
+ChatPlacement/mono/Guest-8            96.00 ± 0%   371.00 ± 0%  +286.46% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/mono/Export16-8        1.217k ± 0%   4.266k ± 1%  +250.53% (p=0.002 n=6)   1.748k ± 0%  +43.59% (p=0.002 n=6)
+ChatPlacement/mono/Send128-8          390.0 ± 0%    946.0 ± 0%  +142.56% (p=0.002 n=6)    428.0 ± 0%   +9.74% (p=0.002 n=6)
+ChatPlacement/idle/History16-8        431.0 ± 0%    708.0 ± 0%   +64.27% (p=0.002 n=6)    448.0 ± 0%   +3.94% (p=0.002 n=6)
+ChatPlacement/idle/Guest-8            96.00 ± 0%   371.00 ± 0%  +286.46% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/idle/Export16-8        1.217k ± 0%   4.252k ± 0%  +249.34% (p=0.002 n=6)   1.747k ± 0%  +43.55% (p=0.002 n=6)
+ChatPlacement/idle/Send128-8          390.0 ± 1%    945.0 ± 0%  +142.31% (p=0.002 n=6)    428.0 ± 0%   +9.74% (p=0.002 n=6)
+ChatPlacement/video/History16-8       431.0 ± 0%    708.0 ± 0%   +64.27% (p=0.002 n=6)    447.5 ± 0%   +3.83% (p=0.002 n=6)
+ChatPlacement/video/Guest-8           96.00 ± 0%   371.00 ± 0%  +286.46% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/video/Export16-8       1.217k ± 0%   4.250k ± 0%  +249.22% (p=0.002 n=6)   1.746k ± 0%  +43.51% (p=0.002 n=6)
+ChatPlacement/video/Send128-8         390.0 ± 1%    945.0 ± 0%  +142.31% (p=0.002 n=6)    428.0 ± 0%   +9.74% (p=0.002 n=6)
+ChatPlacement/chat/History16-8        629.0 ± 0%   1182.0 ± 0%   +87.92% (p=0.002 n=6)    660.0 ± 0%   +4.93% (p=0.002 n=6)
+ChatPlacement/chat/Guest-8            96.00 ± 0%   371.00 ± 1%  +286.46% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/chat/Export16-8        2.774k ± 0%   8.391k ± 0%  +202.49% (p=0.002 n=6)   3.213k ± 0%  +15.83% (p=0.002 n=6)
+ChatPlacement/chat/Send128-8          526.0 ± 0%   1357.0 ± 0%  +157.98% (p=0.002 n=6)    578.0 ± 0%   +9.89% (p=0.002 n=6)
+ChatPlacement/separate/History16-8    629.0 ± 0%   1182.0 ± 0%   +87.92% (p=0.002 n=6)    660.0 ± 0%   +4.93% (p=0.002 n=6)
+ChatPlacement/separate/Guest-8        96.00 ± 0%   370.00 ± 0%  +285.42% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/separate/Export16-8    2.774k ± 0%   8.399k ± 0%  +202.76% (p=0.002 n=6)   3.211k ± 0%  +15.75% (p=0.002 n=6)
+ChatPlacement/separate/Send128-8      526.0 ± 0%   1357.5 ± 0%  +158.08% (p=0.002 n=6)    578.0 ± 0%   +9.89% (p=0.002 n=6)
+ChatPlacement/both/History16-8        629.0 ± 0%   1182.0 ± 0%   +87.92% (p=0.002 n=6)    660.0 ± 0%   +4.93% (p=0.002 n=6)
+ChatPlacement/both/Guest-8            96.00 ± 0%   370.50 ± 0%  +285.94% (p=0.002 n=6)   114.00 ± 1%  +18.75% (p=0.002 n=6)
+ChatPlacement/both/Export16-8        2.774k ± 0%   8.390k ± 1%  +202.45% (p=0.002 n=6)   3.212k ± 0%  +15.79% (p=0.002 n=6)
+ChatPlacement/both/Send128-8          526.0 ± 0%   1358.0 ± 0%  +158.17% (p=0.002 n=6)    578.0 ± 0%   +9.89% (p=0.002 n=6)
+ChatPlacement/replicas/History16-8    629.0 ± 0%   1182.0 ± 0%   +87.92% (p=0.002 n=6)    660.0 ± 0%   +4.93% (p=0.002 n=6)
+ChatPlacement/replicas/Guest-8        96.00 ± 0%   370.50 ± 0%  +285.94% (p=0.002 n=6)   113.50 ± 0%  +18.23% (p=0.002 n=6)
+ChatPlacement/replicas/Export16-8    2.774k ± 0%   8.393k ± 0%  +202.54% (p=0.002 n=6)   3.212k ± 0%  +15.79% (p=0.002 n=6)
+ChatPlacement/replicas/Send128-8      526.0 ± 0%   1357.0 ± 0%  +157.98% (p=0.002 n=6)    578.0 ± 0%   +9.89% (p=0.002 n=6)
+ChatPlacement/busy/History16-8        431.0 ± 0%    708.0 ± 0%   +64.27% (p=0.002 n=6)    447.5 ± 0%   +3.83% (p=0.002 n=6)
+ChatPlacement/busy/Guest-8            96.00 ± 0%   371.00 ± 0%  +286.46% (p=0.002 n=6)   113.50 ± 0%  +18.23% (p=0.002 n=6)
+ChatPlacement/busy/Export16-8        1.217k ± 0%   4.253k ± 0%  +249.42% (p=0.002 n=6)   1.746k ± 0%  +43.47% (p=0.002 n=6)
+ChatPlacement/busy/Send128-8          390.0 ± 1%    945.0 ± 0%  +142.31% (p=0.002 n=6)    428.0 ± 0%   +9.74% (p=0.002 n=6)
+geomean                               451.6        1.231k       +172.56%                  519.7       +15.06%

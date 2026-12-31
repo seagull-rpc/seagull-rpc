@@ -1,0 +1,13 @@
+// Package service implements the application RPCs and constructs their dependencies.
+package service
+
+// Factory belongs to this application. Add one method per public service.
+// Close() error releases shared resources on shutdown or failed startup.
+// NodeFlags(*flag.FlagSet) may declare application-specific flags on nodes.
+type Factory struct{}
+
+// NewFactory receives the node profile or "" for the server. Initialize
+// shared defaults here. Service methods run after node flags are parsed.
+func NewFactory(profile string) *Factory { return &Factory{} }
+
+//go:generate go tool seagull generate

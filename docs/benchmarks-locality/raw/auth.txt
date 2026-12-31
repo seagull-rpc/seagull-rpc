@@ -1,0 +1,36 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkPolicyCall/direct-8         	56560011	         7.279 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	59692803	         7.118 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	58585437	         7.330 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	55654002	         7.502 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	55247913	         7.253 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	59614371	         7.221 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	57558121	         7.471 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/direct-8         	55658523	         7.589 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	19861980	        18.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	24467773	        16.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	25437260	        17.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	25321732	        16.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	24007912	        17.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	25021498	        17.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	25554858	        16.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPolicyCall/interface-8      	24140565	        17.70 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAuthCheck/server-8          	    6816	     51363 ns/op	    1325 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    7651	     53620 ns/op	    1315 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    7902	     50955 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    8067	     51659 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    7789	     51892 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    7298	     51060 ns/op	    1311 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    8202	     55942 ns/op	    1309 B/op	      27 allocs/op
+BenchmarkAuthCheck/server-8          	    7790	     53810 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7435	     51048 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7926	     55134 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7460	     55634 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7948	     53281 ns/op	    1307 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7885	     51862 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7887	     54060 ns/op	    1308 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7866	     52492 ns/op	    1307 B/op	      27 allocs/op
+BenchmarkAuthCheck/node-8            	    7809	     53092 ns/op	    1308 B/op	      27 allocs/op

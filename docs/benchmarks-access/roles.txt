@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkRoleAccess/exact-8         	 5686885	        63.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5799384	        64.53 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5718189	        63.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5682218	        63.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5745338	        63.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5636344	        63.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/exact-8         	 5675106	        63.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3756174	        92.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3857418	        92.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3568610	        96.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3863055	        92.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3931050	        90.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3918495	        91.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/service-8       	 3605991	       105.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5435271	        71.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5448790	        66.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5440410	        66.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5379606	        66.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5440381	        66.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5433612	        66.09 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRoleAccess/denied-8        	 5419168	        66.22 ns/op	       0 B/op	       0 allocs/op
+PASS

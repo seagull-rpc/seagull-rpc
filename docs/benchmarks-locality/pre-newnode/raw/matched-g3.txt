@@ -1,0 +1,64 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	    9690	    106996 ns/op	      9346 RPC/s	         0 callbacks/op	    149370 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5218784 heap-B	         2.000 hops/op	    100343 p50-ns	    131900 p95-ns	    241116 p99-ns	   11131 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4446	    245004 ns/op	      4082 RPC/s	         0 callbacks/op	    334436 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2779064 heap-B	         4.000 hops/op	    234674 p50-ns	    287681 p95-ns	    488194 p99-ns	   25299 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2725	    411416 ns/op	      2431 RPC/s	         0 callbacks/op	    495905 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   2520952 heap-B	         2.000 hops/op	    407206 p50-ns	    483523 p95-ns	    608755 p99-ns	   16063 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1951	    561722 ns/op	      1780 RPC/s	         0 callbacks/op	    701767 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	   2105576 heap-B	         4.000 hops/op	    550604 p50-ns	    648304 p95-ns	    926521 p99-ns	   30176 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	    9854	    107832 ns/op	      9274 RPC/s	         0 callbacks/op	    151586 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5104800 heap-B	         2.000 hops/op	    100844 p50-ns	    133453 p95-ns	    246579 p99-ns	   11126 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4239	    246986 ns/op	      4049 RPC/s	         0 callbacks/op	    336733 cpu-ns/op	         0 db-conns	        41.00 goroutines	   3165856 heap-B	         4.000 hops/op	    235682 p50-ns	    295878 p95-ns	    531240 p99-ns	   25318 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2600	    406932 ns/op	      2457 RPC/s	         0 callbacks/op	    498795 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   3325824 heap-B	         2.000 hops/op	    400964 p50-ns	    483405 p95-ns	    540008 p99-ns	   16069 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1945	    562161 ns/op	      1779 RPC/s	         0 callbacks/op	    705033 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	   2532392 heap-B	         4.000 hops/op	    551689 p50-ns	    649247 p95-ns	    879918 p99-ns	   30177 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	   10000	    106316 ns/op	      9406 RPC/s	         0 callbacks/op	    148687 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5285224 heap-B	         2.000 hops/op	     99625 p50-ns	    130217 p95-ns	    242121 p99-ns	   11118 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4513	    244819 ns/op	      4085 RPC/s	         0 callbacks/op	    337076 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2212992 heap-B	         4.000 hops/op	    234112 p50-ns	    288694 p95-ns	    521391 p99-ns	   25294 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2666	    411366 ns/op	      2431 RPC/s	         0 callbacks/op	    498945 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   2784184 heap-B	         2.000 hops/op	    405927 p50-ns	    488809 p95-ns	    589726 p99-ns	   16062 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1993	    561819 ns/op	      1780 RPC/s	         0 callbacks/op	    702032 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	   1026264 heap-B	         4.000 hops/op	    550124 p50-ns	    649100 p95-ns	    929760 p99-ns	   30171 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	   10000	    108028 ns/op	      9257 RPC/s	         0 callbacks/op	    151421 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5146488 heap-B	         2.000 hops/op	    100661 p50-ns	    135548 p95-ns	    253454 p99-ns	   11121 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4520	    247788 ns/op	      4036 RPC/s	         0 callbacks/op	    338956 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2421480 heap-B	         4.000 hops/op	    235439 p50-ns	    304363 p95-ns	    501356 p99-ns	   25290 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2634	    410439 ns/op	      2436 RPC/s	         0 callbacks/op	    500164 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   1389880 heap-B	         2.000 hops/op	    406214 p50-ns	    481119 p95-ns	    573130 p99-ns	   16053 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    2036	    562488 ns/op	      1778 RPC/s	         0 callbacks/op	    700454 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	   2159272 heap-B	         4.000 hops/op	    551065 p50-ns	    648431 p95-ns	    899268 p99-ns	   30174 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	    9976	    108121 ns/op	      9249 RPC/s	         0 callbacks/op	    150714 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5426640 heap-B	         2.000 hops/op	    101182 p50-ns	    134990 p95-ns	    234482 p99-ns	   11119 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4230	    246545 ns/op	      4056 RPC/s	         0 callbacks/op	    335583 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2967336 heap-B	         4.000 hops/op	    234851 p50-ns	    302278 p95-ns	    492690 p99-ns	   25327 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2666	    411307 ns/op	      2431 RPC/s	         0 callbacks/op	    499146 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   2790568 heap-B	         2.000 hops/op	    405768 p50-ns	    485213 p95-ns	    587072 p99-ns	   16066 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1866	    566197 ns/op	      1766 RPC/s	         0 callbacks/op	    713734 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	    997208 heap-B	         4.000 hops/op	    553708 p50-ns	    666992 p95-ns	    930987 p99-ns	   30192 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	   10000	    106869 ns/op	      9357 RPC/s	         0 callbacks/op	    149553 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5741640 heap-B	         2.000 hops/op	    100037 p50-ns	    132878 p95-ns	    244979 p99-ns	   11120 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4538	    248299 ns/op	      4027 RPC/s	         0 callbacks/op	    340434 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2446760 heap-B	         4.000 hops/op	    236655 p50-ns	    295138 p95-ns	    533150 p99-ns	   25293 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2689	    416732 ns/op	      2400 RPC/s	         0 callbacks/op	    505725 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   1510512 heap-B	         2.000 hops/op	    409732 p50-ns	    507316 p95-ns	    631909 p99-ns	   16051 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    2004	    561158 ns/op	      1782 RPC/s	         0 callbacks/op	    700580 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	   2901368 heap-B	         4.000 hops/op	    550126 p50-ns	    655141 p95-ns	    865637 p99-ns	   30172 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	    9984	    107512 ns/op	      9301 RPC/s	         0 callbacks/op	    150540 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5196064 heap-B	         2.000 hops/op	    100794 p50-ns	    133360 p95-ns	    245195 p99-ns	   11121 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4258	    249495 ns/op	      4008 RPC/s	         0 callbacks/op	    341551 cpu-ns/op	         0 db-conns	        41.00 goroutines	   3118264 heap-B	         4.000 hops/op	    237076 p50-ns	    298440 p95-ns	    536423 p99-ns	   25330 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2706	    414709 ns/op	      2411 RPC/s	         0 callbacks/op	    507061 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   2868504 heap-B	         2.000 hops/op	    408438 p50-ns	    491567 p95-ns	    572083 p99-ns	   16058 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1939	    574240 ns/op	      1741 RPC/s	         0 callbacks/op	    721636 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	    862896 heap-B	         4.000 hops/op	    559975 p50-ns	    676146 p95-ns	    951201 p99-ns	   30159 B/op	     360 allocs/op
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/measurement
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMatched/ram/mono-8         	    9921	    107363 ns/op	      9314 RPC/s	         0 callbacks/op	    149907 cpu-ns/op	         0 db-conns	        22.00 goroutines	   5725944 heap-B	         2.000 hops/op	    100791 p50-ns	    133716 p95-ns	    237493 p99-ns	   11122 B/op	     116 allocs/op
+BenchmarkMatched/ram/local-tree-8   	    4504	    245758 ns/op	      4069 RPC/s	         0 callbacks/op	    334681 cpu-ns/op	         0 db-conns	        41.00 goroutines	   2587008 heap-B	         4.000 hops/op	    235423 p50-ns	    287254 p95-ns	    502446 p99-ns	   25301 B/op	     246 allocs/op
+BenchmarkMatched/sqlite/mono-8      	    2706	    412387 ns/op	      2425 RPC/s	         0 callbacks/op	    499765 cpu-ns/op	         1.000 db-conns	        23.00 goroutines	   2641704 heap-B	         2.000 hops/op	    406819 p50-ns	    485622 p95-ns	    623501 p99-ns	   16079 B/op	     229 allocs/op
+BenchmarkMatched/sqlite/local-tree-8         	    1962	    561978 ns/op	      1779 RPC/s	         0 callbacks/op	    701389 cpu-ns/op	         2.000 db-conns	        43.00 goroutines	    891448 heap-B	         4.000 hops/op	    548801 p50-ns	    654143 p95-ns	    957381 p99-ns	   30159 B/op	     360 allocs/op

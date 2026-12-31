@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkPlacementBaseline/mono/Send128-8 	    5328	    139225 ns/op	   22131 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    5830	    137890 ns/op	   22095 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    5736	    134633 ns/op	   22327 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    6270	    130546 ns/op	   21813 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    6451	    133951 ns/op	   22513 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    5941	    130554 ns/op	   22011 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    6027	    135362 ns/op	   21806 B/op	     234 allocs/op
+BenchmarkPlacementBaseline/mono/Send128-8 	    6028	    134281 ns/op	   21793 B/op	     234 allocs/op

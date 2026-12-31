@@ -1,0 +1,5 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkChatPlacement/chat/Send128-8 	   10000	    572493 ns/op	      1747 RPC/s	    572380 avg-ns	    999062 cpu-ns/op	         0 errors	        69.00 goroutines	   4300496 heap-B	         4.000 hops/op	         0 local/op	   1342338 max-ns	    549976 p50-ns	    654642 p95-ns	   1076414 p99-ns	         1.000 remote/op	   44138 B/op	     525 allocs/op

@@ -1,0 +1,5 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/cluster
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkWorkloadParallel/nodes=8/clients=100-8         	  233230	     29182 ns/op	   4.39 MB/s	     34267 RPC/s	   2917735 avg-ns	    227729 cpu-ns/op	         0 errors	      1739 goroutines	  15312128 heap-B	         4.000 hops/op	         0 local/op	  12553040 max-ns	   2587686 p50-ns	   5884321 p95-ns	   7305196 p99-ns	         1.000 remote/op	   24674 B/op	     237 allocs/op

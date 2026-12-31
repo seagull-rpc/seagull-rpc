@@ -1,0 +1,21 @@
+---
+name: seagull-contract
+description: Create or update Seagull RPC services, request types, access checks, streams, and per-client API selection.
+---
+
+# Change a contract
+
+Check service names in `internal/service/` and client names in `seagull/clients.json`. Choose the smallest client set needed. The example starts a new service with no selected clients.
+
+```sh
+go tool seagull service Notes --clients none
+go tool seagull contract Notes Save --guard Member
+```
+
+Define `Member` as an exported type in `contracts/` with a server-side check. Use `--roles reader,admin` for role rules and `--public` only when access is intentionally public. Use `--stream input` for uploads and `--stream duplex` for two-way streams.
+
+1. Replace placeholder fields and implement the operation in `internal/service/`. Keep domain behavior in the module and construct dependencies through the factory.
+2. Run `go tool seagull clients Notes.Save --clients <list>` to expose the method. Method rules override service rules. Use `inherit` to restore the service rule.
+3. Enforce access on the server. Check both allowed and denied calls, including the virtual client and node when applicable.
+4. List registered language drivers with `go tool rpcgen -languages`. Register missing drivers in `cmd/rpcgen/`.
+5. Run `go tool seagull generate`, `go tool seagull check`, and `go test ./...`. Check each affected client. Update generated files through their inputs.

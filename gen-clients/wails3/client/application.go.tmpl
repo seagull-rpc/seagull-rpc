@@ -1,0 +1,42 @@
+//go:build wails
+
+package desktop
+
+import (
+	"context"
+	"embed"
+	"flag"
+	"io/fs"
+	"log"
+
+	"github.com/wailsapp/wails/v3/pkg/application"
+)
+
+//go:embed all:frontend/dist
+var assets embed.FS
+
+func init() { application.RegisterEvent[Status]("home:changed") }
+
+// Run parses the command-line flags and runs the desktop event loop.
+func Run() {
+	url := flag.String("rpc", "ws://127.0.0.1:8787/rpc", "RPC address")
+	flag.Parse()
+	bundle, err := fs.Sub(assets, "frontend/dist")
+	if err != nil {
+		log.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	home := &Home{ctx: ctx, address: *url}
+	app := application.New(application.Options{
+		Name:       "Seagull",
+		Assets:     application.AssetOptions{Handler: application.BundledAssetFileServer(bundle)},
+		Services:   []application.Service{application.NewService(home)},
+		OnShutdown: func() { cancel(); home.shutdown() },
+	})
+	home.emit = func(view Status) { app.Event.Emit("home:changed", view) }
+	app.Window.NewWithOptions(application.WebviewWindowOptions{Title: "Seagull", Width: 1080, Height: 760, URL: "/"})
+	if err := app.Run(); err != nil {
+		log.Fatal(err)
+	}
+}

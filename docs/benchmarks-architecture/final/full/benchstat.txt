@@ -1,0 +1,1038 @@
+Monolith with identical operations and storage
+                 │     G1      │                 G2                 │                 G3                 │
+                 │   sec/op    │    sec/op     vs base              │    sec/op     vs base              │
+Matched/ram-8      99.40µ ± 1%   101.53µ ± 2%  +2.14% (p=0.007 n=8)   101.09µ ± 3%       ~ (p=0.065 n=8)
+Matched/sqlite-8   411.3µ ± 1%    410.9µ ± 1%       ~ (p=0.878 n=8)    410.8µ ± 2%       ~ (p=0.959 n=8)
+geomean            202.2µ         204.3µ       +1.02%                  203.8µ       +0.80%
+
+                 │      G1      │                 G2                 │                 G3                 │
+                 │     B/op     │     B/op      vs base              │     B/op      vs base              │
+Matched/ram-8      10.48Ki ± 0%   10.86Ki ± 0%  +3.64% (p=0.000 n=8)   10.86Ki ± 0%  +3.65% (p=0.000 n=8)
+Matched/sqlite-8   15.29Ki ± 0%   15.68Ki ± 0%  +2.53% (p=0.000 n=8)   15.69Ki ± 0%  +2.59% (p=0.000 n=8)
+geomean            12.66Ki        13.05Ki       +3.08%                 13.05Ki       +3.12%
+
+                 │     G1     │                G2                │                G3                │
+                 │ allocs/op  │ allocs/op   vs base              │ allocs/op   vs base              │
+Matched/ram-8      121.0 ± 0%   116.0 ± 0%  -4.13% (p=0.000 n=8)   116.0 ± 0%  -4.13% (p=0.000 n=8)
+Matched/sqlite-8   234.0 ± 0%   229.0 ± 0%  -2.14% (p=0.000 n=8)   229.0 ± 0%  -2.14% (p=0.000 n=8)
+geomean            168.3        163.0       -3.14%                 163.0       -3.14%
+
+Six crossings and four crossings
+                 │   G2-chat   │              G3-local              │
+                 │   sec/op    │   sec/op     vs base               │
+Matched/ram-8      355.4µ ± 2%   234.6µ ± 1%  -34.01% (p=0.000 n=8)
+Matched/sqlite-8   712.3µ ± 2%   554.1µ ± 3%  -22.21% (p=0.000 n=8)
+geomean            503.2µ        360.5µ       -28.35%
+
+                 │   G2-chat    │              G3-local               │
+                 │     B/op     │     B/op      vs base               │
+Matched/ram-8      36.74Ki ± 0%   24.70Ki ± 0%  -32.78% (p=0.000 n=8)
+Matched/sqlite-8   41.57Ki ± 0%   29.46Ki ± 0%  -29.15% (p=0.000 n=8)
+geomean            39.08Ki        26.97Ki       -30.99%
+
+                 │  G2-chat   │             G3-local              │
+                 │ allocs/op  │ allocs/op   vs base               │
+Matched/ram-8      373.0 ± 0%   246.0 ± 0%  -34.05% (p=0.000 n=8)
+Matched/sqlite-8   486.0 ± 0%   360.0 ± 0%  -25.93% (p=0.000 n=8)
+geomean            425.8        297.6       -30.10%
+
+Ten crossings and four crossings
+                 │  G2-split   │              G3-local              │
+                 │   sec/op    │   sec/op     vs base               │
+Matched/ram-8      585.4µ ± 2%   234.6µ ± 1%  -59.93% (p=0.000 n=8)
+Matched/sqlite-8   954.3µ ± 2%   554.1µ ± 3%  -41.94% (p=0.000 n=8)
+geomean            747.5µ        360.5µ       -51.77%
+
+                 │   G2-split   │              G3-local               │
+                 │     B/op     │     B/op      vs base               │
+Matched/ram-8      53.07Ki ± 0%   24.70Ki ± 0%  -53.47% (p=0.000 n=8)
+Matched/sqlite-8   58.14Ki ± 0%   29.46Ki ± 0%  -49.34% (p=0.000 n=8)
+geomean            55.55Ki        26.97Ki       -51.45%
+
+                 │  G2-split  │             G3-local              │
+                 │ allocs/op  │ allocs/op   vs base               │
+Matched/ram-8      591.0 ± 0%   246.0 ± 0%  -58.38% (p=0.000 n=8)
+Matched/sqlite-8   708.0 ± 0%   360.0 ± 0%  -49.15% (p=0.000 n=8)
+geomean            646.9        297.6       -53.99%
+
+Local execution and delegation of one root service
+                 │     G3      │              G3-local               │
+                 │   sec/op    │   sec/op     vs base                │
+Matched/ram-8      101.1µ ± 3%   234.6µ ± 1%  +132.03% (p=0.000 n=8)
+Matched/sqlite-8   410.8µ ± 2%   554.1µ ± 3%   +34.87% (p=0.000 n=8)
+geomean            203.8µ        360.5µ        +76.90%
+
+                 │      G3      │               G3-local               │
+                 │     B/op     │     B/op      vs base                │
+Matched/ram-8      10.86Ki ± 0%   24.70Ki ± 0%  +127.41% (p=0.000 n=8)
+Matched/sqlite-8   15.69Ki ± 0%   29.46Ki ± 0%   +87.78% (p=0.000 n=8)
+geomean            13.05Ki        26.97Ki       +106.65%
+
+                 │     G3     │              G3-local              │
+                 │ allocs/op  │ allocs/op   vs base                │
+Matched/ram-8      116.0 ± 0%   246.0 ± 0%  +112.07% (p=0.000 n=8)
+Matched/sqlite-8   229.0 ± 0%   360.0 ± 0%   +57.21% (p=0.000 n=8)
+geomean            163.0        297.6        +82.59%
+
+SQLite on the second filesystem, monolith
+                 │      G1       │               G2               │              G3              │
+                 │    sec/op     │    sec/op      vs base         │   sec/op     vs base         │
+Matched/sqlite-8   1.518m ± 217%   1.533m ± 218%  ~ (p=0.328 n=8)   1.529m ± 3%  ~ (p=0.878 n=8)
+
+                 │      G1      │                 G2                 │                 G3                 │
+                 │     B/op     │     B/op      vs base              │     B/op      vs base              │
+Matched/sqlite-8   15.31Ki ± 0%   15.68Ki ± 0%  +2.46% (p=0.000 n=8)   15.70Ki ± 0%  +2.54% (p=0.000 n=8)
+
+                 │     G1     │                G2                │                G3                │
+                 │ allocs/op  │ allocs/op   vs base              │ allocs/op   vs base              │
+Matched/sqlite-8   234.0 ± 0%   229.0 ± 0%  -2.14% (p=0.000 n=8)   229.0 ± 0%  -2.14% (p=0.000 n=8)
+
+SQLite on the second filesystem, one Chat node
+                 │    G2-chat    │              G3-local              │
+                 │    sec/op     │   sec/op     vs base               │
+Matched/sqlite-8   1.862m ± 180%   1.667m ± 2%  -10.50% (p=0.007 n=8)
+
+                 │   G2-chat    │              G3-local               │
+                 │     B/op     │     B/op      vs base               │
+Matched/sqlite-8   41.52Ki ± 0%   29.46Ki ± 0%  -29.05% (p=0.000 n=8)
+
+                 │  G2-chat   │             G3-local              │
+                 │ allocs/op  │ allocs/op   vs base               │
+Matched/sqlite-8   486.0 ± 0%   360.0 ± 0%  -25.93% (p=0.000 n=8)
+
+SQLite on the second filesystem, a separate Auth node in G2
+                 │   G2-split    │              G3-local              │
+                 │    sec/op     │   sec/op     vs base               │
+Matched/sqlite-8   2.092m ± 169%   1.667m ± 2%  -20.32% (p=0.005 n=8)
+
+                 │   G2-split   │              G3-local               │
+                 │     B/op     │     B/op      vs base               │
+Matched/sqlite-8   58.11Ki ± 0%   29.46Ki ± 0%  -49.30% (p=0.000 n=8)
+
+                 │  G2-split  │             G3-local              │
+                 │ allocs/op  │ allocs/op   vs base               │
+Matched/sqlite-8   707.5 ± 0%   360.0 ± 0%  -49.12% (p=0.000 n=8)
+
+Two filesystems, separate Chat binaries
+                                                 │   primary    │                 second                  │
+                                                 │    sec/op    │     sec/op      vs base                 │
+ChatSendProcesses/clients=10/nodes=0/key=room-8    379.8µ ±  3%   5004.6µ ±   3%  +1217.86% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=0/key=user-8    376.2µ ±  5%   2019.6µ ± 148%   +436.80% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=room-8    313.5µ ± 11%   4973.9µ ±   2%  +1486.35% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=user-8    316.4µ ± 26%   4874.5µ ±   6%  +1440.44% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=room-8    319.0µ ±  2%   4876.2µ ±  10%  +1428.55% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=user-8    559.6µ ± 13%   6486.2µ ±  10%  +1059.07% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=room-8   737.6µ ±  3%   5093.6µ ±   4%   +590.53% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=user-8   712.4µ ±  4%   4356.2µ ±  64%   +511.49% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=room-8   691.8µ ± 10%   4891.3µ ±   4%   +606.99% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=user-8   673.2µ ±  9%   4970.5µ ±   2%   +638.34% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=room-8   682.7µ ±  4%   4953.5µ ±   2%   +625.57% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=user-8   961.3µ ± 14%   6776.6µ ±   6%   +604.94% (p=0.002 n=6)
+geomean                                            521.7µ          4.775m          +815.20%
+
+                                                 │    primary    │                 second                  │
+                                                 │  rpc-p99-sec  │  rpc-p99-sec    vs base                 │
+ChatSendProcesses/clients=10/nodes=0/key=room-8    5.489m ±   6%    80.902m ± 13%  +1374.03% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=0/key=user-8    5.330m ±  19%    44.710m ± 70%   +738.91% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=room-8    3.416m ±  18%   103.424m ± 12%  +2928.01% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=user-8    3.515m ±  20%    95.691m ± 47%  +2622.19% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=room-8    3.565m ±   7%   100.115m ± 22%  +2707.90% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=user-8    23.57m ± 127%    385.77m ± 26%  +1536.66% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=room-8   5.951m ±  13%    78.973m ± 14%  +1227.07% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=user-8   5.378m ±   7%    72.426m ± 76%  +1246.62% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=room-8   7.167m ±  11%   102.748m ±  6%  +1333.60% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=user-8   6.679m ±  26%   101.859m ± 15%  +1425.17% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=room-8   6.743m ±  14%    98.614m ±  8%  +1362.51% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=user-8   37.55m ±  41%    372.15m ± 17%   +890.98% (p=0.002 n=6)
+geomean                                            6.890m            109.7m        +1492.11%
+
+                                                 │     primary      │                  second                   │
+                                                 │ delivery-p99-sec │ delivery-p99-sec  vs base                 │
+ChatSendProcesses/clients=10/nodes=0/key=room-8       7.756m ±   4%      91.556m ± 13%  +1080.38% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=0/key=user-8       7.775m ±  24%      53.244m ± 55%   +584.80% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=room-8       3.840m ±  17%     111.220m ± 13%  +2796.05% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=1/key=user-8       4.126m ±  15%      99.704m ± 48%  +2316.66% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=room-8       4.024m ±   9%     107.152m ± 18%  +2562.98% (p=0.002 n=6)
+ChatSendProcesses/clients=10/nodes=8/key=user-8       24.12m ± 123%      386.01m ± 26%  +1500.12% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=room-8      22.03m ±  78%       93.14m ± 15%   +322.83% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=0/key=user-8      17.13m ±  23%       90.50m ± 69%   +428.22% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=room-8      18.54m ±  51%      112.28m ±  8%   +505.72% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=1/key=user-8      15.77m ±  27%      118.19m ± 12%   +649.46% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=room-8      21.09m ±  22%      113.89m ±  7%   +440.14% (p=0.002 n=6)
+ChatSendProcesses/clients=100/nodes=8/key=user-8      40.78m ±  40%      391.63m ± 12%   +860.34% (p=0.002 n=6)
+geomean                                               11.99m              122.3m         +919.97%
+
+Full application at each revision, with different storage implementations
+                                      │     g1      │                 g2                 │                 g3                  │
+                                      │   sec/op    │   sec/op     vs base               │   sec/op     vs base                │
+PlacementBaseline/mono/HistoryEmpty-8   102.1µ ± 1%   101.9µ ± 1%        ~ (p=0.328 n=8)   315.0µ ± 2%  +208.45% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        123.3µ ± 4%   215.8µ ± 3%  +75.06% (p=0.000 n=8)   404.3µ ± 2%  +227.95% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   103.4µ ± 2%   102.5µ ± 1%        ~ (p=0.065 n=8)   314.0µ ± 1%  +203.58% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        126.3µ ± 3%   211.0µ ± 4%  +67.04% (p=0.000 n=8)   400.6µ ± 2%  +217.11% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   440.4µ ± 1%   351.4µ ± 1%  -20.21% (p=0.000 n=8)   466.4µ ± 1%    +5.90% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        505.9µ ± 1%   488.4µ ± 3%   -3.46% (p=0.010 n=8)   551.4µ ± 2%    +9.00% (p=0.000 n=8)
+geomean                                 182.3µ        208.3µ       +14.28%                 400.4µ       +119.68%
+
+                                      │      g1      │                 g2                  │                 g3                  │
+                                      │     B/op     │     B/op      vs base               │     B/op      vs base               │
+PlacementBaseline/mono/HistoryEmpty-8   7.181Ki ± 0%   6.917Ki ± 0%   -3.68% (p=0.000 n=8)   9.610Ki ± 0%  +33.83% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        21.47Ki ± 2%   22.90Ki ± 2%   +6.65% (p=0.000 n=8)   27.88Ki ± 0%  +29.86% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   7.309Ki ± 0%   6.918Ki ± 0%   -5.34% (p=0.000 n=8)   9.609Ki ± 0%  +31.48% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        21.60Ki ± 2%   22.94Ki ± 2%   +6.23% (p=0.000 n=8)   27.88Ki ± 0%  +29.09% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   31.14Ki ± 0%   24.45Ki ± 0%  -21.50% (p=0.000 n=8)   20.06Ki ± 0%  -35.57% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        55.03Ki ± 1%   50.10Ki ± 1%   -8.96% (p=0.000 n=8)   43.13Ki ± 0%  -21.63% (p=0.000 n=8)
+geomean                                 18.62Ki        17.70Ki        -4.93%                 19.90Ki        +6.86%
+
+                                      │     g1     │                g2                 │                g3                 │
+                                      │ allocs/op  │ allocs/op   vs base               │ allocs/op   vs base               │
+PlacementBaseline/mono/HistoryEmpty-8   114.0 ± 0%   106.0 ± 0%   -7.02% (p=0.000 n=8)   160.0 ± 0%  +40.35% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        249.0 ± 0%   263.0 ± 0%   +5.62% (p=0.000 n=8)   389.0 ± 0%  +56.22% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   116.0 ± 0%   106.0 ± 0%   -8.62% (p=0.000 n=8)   160.0 ± 0%  +37.93% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        251.0 ± 0%   264.0 ± 0%   +5.18% (p=0.000 n=8)   389.0 ± 0%  +54.98% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   463.0 ± 0%   337.0 ± 0%  -27.21% (p=0.000 n=8)   284.0 ± 0%  -38.66% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        630.0 ± 0%   525.0 ± 0%  -16.67% (p=0.000 n=8)   525.0 ± 0%  -16.67% (p=0.000 n=8)
+geomean                                 249.5        227.3        -8.88%                 288.6       +15.68%
+
+Full application, previous and newer revisions
+                                      │     g2      │                 g3                  │
+                                      │   sec/op    │   sec/op     vs base                │
+PlacementBaseline/mono/HistoryEmpty-8   101.9µ ± 1%   315.0µ ± 2%  +209.24% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        215.8µ ± 3%   404.3µ ± 2%   +87.34% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   102.5µ ± 1%   314.0µ ± 1%  +206.18% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        211.0µ ± 4%   400.6µ ± 2%   +89.84% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   351.4µ ± 1%   466.4µ ± 1%   +32.73% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        488.4µ ± 3%   551.4µ ± 2%   +12.90% (p=0.000 n=8)
+geomean                                 208.3µ        400.4µ        +92.23%
+
+                                      │      g2      │                 g3                  │
+                                      │     B/op     │     B/op      vs base               │
+PlacementBaseline/mono/HistoryEmpty-8   6.917Ki ± 0%   9.610Ki ± 0%  +38.94% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        22.90Ki ± 2%   27.88Ki ± 0%  +21.76% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   6.918Ki ± 0%   9.609Ki ± 0%  +38.90% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        22.94Ki ± 2%   27.88Ki ± 0%  +21.52% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   24.45Ki ± 0%   20.06Ki ± 0%  -17.93% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        50.10Ki ± 1%   43.13Ki ± 0%  -13.92% (p=0.000 n=8)
+geomean                                 17.70Ki        19.90Ki       +12.41%
+
+                                      │     g2     │                g3                 │
+                                      │ allocs/op  │ allocs/op   vs base               │
+PlacementBaseline/mono/HistoryEmpty-8   106.0 ± 0%   160.0 ± 0%  +50.94% (p=0.000 n=8)
+PlacementBaseline/mono/Send128-8        263.0 ± 0%   389.0 ± 0%  +47.91% (p=0.000 n=8)
+PlacementBaseline/idle/HistoryEmpty-8   106.0 ± 0%   160.0 ± 0%  +50.94% (p=0.000 n=8)
+PlacementBaseline/idle/Send128-8        264.0 ± 0%   389.0 ± 0%  +47.35% (p=0.000 n=8)
+PlacementBaseline/chat/HistoryEmpty-8   337.0 ± 0%   284.0 ± 0%  -15.73% (p=0.000 n=8)
+PlacementBaseline/chat/Send128-8        525.0 ± 0%   525.0 ± 0%        ~ (p=1.000 n=8)
+geomean                                 227.3        288.6       +26.94%
+
+Monolith build, local registration, absent nodes, and busy nodes
+                 │    pure     │               mono                │               idle                │               video               │               busy                │
+                 │   sec/op    │   sec/op     vs base              │   sec/op     vs base              │   sec/op     vs base              │   sec/op     vs base              │
+Chat/History16-8   496.3µ ± 1%   494.6µ ± 1%       ~ (p=1.000 n=6)   492.1µ ± 1%       ~ (p=0.818 n=6)   493.4µ ± 1%       ~ (p=1.000 n=6)   494.0µ ± 1%       ~ (p=0.240 n=6)
+Chat/Guest-8       95.83µ ± 2%   94.33µ ± 1%  -1.56% (p=0.002 n=6)   94.76µ ± 1%  -1.11% (p=0.004 n=6)   94.91µ ± 2%       ~ (p=0.065 n=6)   93.99µ ± 1%  -1.92% (p=0.002 n=6)
+Chat/Export16-8    689.3µ ± 3%   693.4µ ± 3%       ~ (p=1.000 n=6)   680.9µ ± 2%  -1.22% (p=0.041 n=6)   708.9µ ± 3%       ~ (p=0.065 n=6)   694.9µ ± 2%       ~ (p=0.937 n=6)
+Chat/Send128-8     400.8µ ± 1%   399.6µ ± 1%       ~ (p=0.699 n=6)   395.3µ ± 3%       ~ (p=0.132 n=6)   399.2µ ± 2%       ~ (p=0.394 n=6)   393.9µ ± 1%  -1.73% (p=0.009 n=6)
+geomean            338.6µ        337.2µ       -0.41%                 334.7µ       -1.14%                 339.3µ       +0.21%                 335.8µ       -0.83%
+
+                 │     pure     │                mono                │                idle                │               video                │                busy                │
+                 │     B/op     │     B/op      vs base              │     B/op      vs base              │     B/op      vs base              │     B/op      vs base              │
+Chat/History16-8   62.26Ki ± 0%   62.27Ki ± 0%       ~ (p=0.589 n=6)   62.29Ki ± 0%       ~ (p=0.084 n=6)   62.24Ki ± 0%  -0.03% (p=0.017 n=6)   62.26Ki ± 0%       ~ (p=0.515 n=6)
+Chat/Guest-8       6.469Ki ± 0%   6.468Ki ± 0%       ~ (p=0.292 n=6)   6.469Ki ± 0%       ~ (p=0.998 n=6)   6.469Ki ± 0%       ~ (p=0.537 n=6)   6.469Ki ± 0%       ~ (p=0.429 n=6)
+Chat/Export16-8    101.8Ki ± 0%   101.9Ki ± 0%       ~ (p=0.065 n=6)   101.9Ki ± 0%       ~ (p=0.071 n=6)   101.8Ki ± 0%       ~ (p=0.093 n=6)   101.8Ki ± 0%       ~ (p=0.853 n=6)
+Chat/Send128-8     27.91Ki ± 0%   27.90Ki ± 0%       ~ (p=0.058 n=6)   27.90Ki ± 0%       ~ (p=0.056 n=6)   27.90Ki ± 0%  -0.06% (p=0.030 n=6)   27.90Ki ± 0%       ~ (p=0.104 n=6)
+geomean            32.71Ki        32.71Ki       +0.01%                 32.71Ki       +0.02%                 32.70Ki       -0.01%                 32.70Ki       -0.02%
+
+                 │    pure     │                mono                 │                idle                 │                video                │                busy                 │
+                 │  allocs/op  │  allocs/op   vs base                │  allocs/op   vs base                │  allocs/op   vs base                │  allocs/op   vs base                │
+Chat/History16-8    431.0 ± 0%    431.0 ± 0%       ~ (p=1.000 n=6)      431.0 ± 0%       ~ (p=1.000 n=6)      431.0 ± 0%       ~ (p=1.000 n=6)      431.0 ± 0%       ~ (p=1.000 n=6)
+Chat/Guest-8        96.00 ± 0%    96.00 ± 0%       ~ (p=1.000 n=6) ¹    96.00 ± 0%       ~ (p=1.000 n=6) ¹    96.00 ± 0%       ~ (p=1.000 n=6) ¹    96.00 ± 0%       ~ (p=1.000 n=6) ¹
+Chat/Export16-8    1.217k ± 0%   1.217k ± 0%       ~ (p=1.000 n=6) ¹   1.217k ± 0%       ~ (p=1.000 n=6) ¹   1.217k ± 0%       ~ (p=1.000 n=6) ¹   1.217k ± 0%       ~ (p=1.000 n=6) ¹
+Chat/Send128-8      390.0 ± 0%    390.0 ± 0%       ~ (p=1.000 n=6) ¹    390.0 ± 0%       ~ (p=1.000 n=6) ¹    390.0 ± 0%       ~ (p=1.000 n=6) ¹    390.0 ± 0%       ~ (p=1.000 n=6) ¹
+geomean             374.3         374.3       +0.00%                    374.3       +0.00%                    374.3       +0.00%                    374.3       +0.00%
+¹ all samples are equal
+
+Chat delegation and availability of other nodes
+                 │    chat     │               both                │             separate              │             replicas              │
+                 │   sec/op    │   sec/op     vs base              │   sec/op     vs base              │   sec/op     vs base              │
+Chat/History16-8   744.2µ ± 0%   746.4µ ± 1%       ~ (p=0.310 n=6)   742.9µ ± 2%       ~ (p=0.589 n=6)   742.2µ ± 1%       ~ (p=0.394 n=6)
+Chat/Guest-8       93.97µ ± 2%   92.81µ ± 3%       ~ (p=0.180 n=6)   93.61µ ± 2%       ~ (p=0.699 n=6)   93.33µ ± 2%       ~ (p=0.394 n=6)
+Chat/Export16-8    2.010m ± 1%   1.984m ± 1%  -1.28% (p=0.002 n=6)   2.011m ± 1%       ~ (p=0.937 n=6)   1.966m ± 1%  -2.17% (p=0.002 n=6)
+Chat/Send128-8     542.5µ ± 1%   541.6µ ± 1%       ~ (p=0.937 n=6)   544.9µ ± 1%       ~ (p=0.699 n=6)   545.0µ ± 1%       ~ (p=0.394 n=6)
+geomean            525.5µ        522.3µ       -0.60%                 525.4µ       -0.01%                 522.0µ       -0.67%
+
+                 │     chat     │                both                │              separate              │              replicas              │
+                 │     B/op     │     B/op      vs base              │     B/op      vs base              │     B/op      vs base              │
+Chat/History16-8   115.3Ki ± 0%   115.3Ki ± 0%       ~ (p=0.485 n=6)   115.3Ki ± 0%       ~ (p=0.180 n=6)   115.3Ki ± 0%       ~ (p=0.818 n=6)
+Chat/Guest-8       6.467Ki ± 0%   6.465Ki ± 0%       ~ (p=0.236 n=6)   6.466Ki ± 0%       ~ (p=0.149 n=6)   6.464Ki ± 0%  -0.05% (p=0.048 n=6)
+Chat/Export16-8    328.4Ki ± 0%   328.3Ki ± 0%       ~ (p=0.394 n=6)   328.4Ki ± 0%       ~ (p=0.937 n=6)   328.1Ki ± 0%       ~ (p=0.093 n=6)
+Chat/Send128-8     43.07Ki ± 0%   43.09Ki ± 0%       ~ (p=0.058 n=6)   43.09Ki ± 0%       ~ (p=0.180 n=6)   43.08Ki ± 0%       ~ (p=0.589 n=6)
+geomean            56.98Ki        56.98Ki       -0.01%                 56.98Ki       +0.00%                 56.97Ki       -0.03%
+
+                 │    chat     │                both                 │              separate               │              replicas               │
+                 │  allocs/op  │  allocs/op   vs base                │  allocs/op   vs base                │  allocs/op   vs base                │
+Chat/History16-8    629.0 ± 0%    629.0 ± 0%       ~ (p=1.000 n=6)      629.0 ± 0%       ~ (p=1.000 n=6)      629.0 ± 0%       ~ (p=1.000 n=6)
+Chat/Guest-8        96.00 ± 0%    96.00 ± 0%       ~ (p=1.000 n=6) ¹    96.00 ± 0%       ~ (p=1.000 n=6) ¹    96.00 ± 0%       ~ (p=1.000 n=6) ¹
+Chat/Export16-8    2.774k ± 0%   2.774k ± 0%       ~ (p=1.000 n=6)     2.774k ± 0%       ~ (p=1.000 n=6)     2.774k ± 0%       ~ (p=1.000 n=6) ¹
+Chat/Send128-8      525.5 ± 0%    526.0 ± 0%       ~ (p=0.182 n=6)      526.0 ± 0%       ~ (p=0.182 n=6)      526.0 ± 0%       ~ (p=0.545 n=6)
+geomean             544.7         544.8       +0.02%                    544.8       +0.02%                    544.8       +0.02%
+¹ all samples are equal
+
+One Chat node before and after moving data to SQLite
+                 │     G2      │                 G3                 │
+                 │   sec/op    │   sec/op     vs base               │
+Chat/History16-8   608.2µ ± 1%   744.2µ ± 0%  +22.35% (p=0.002 n=6)
+Chat/Guest-8       95.64µ ± 1%   93.97µ ± 2%   -1.74% (p=0.026 n=6)
+Chat/Export16-8    1.963m ± 2%   2.010m ± 1%   +2.40% (p=0.002 n=6)
+Chat/Send128-8     474.7µ ± 1%   542.5µ ± 1%  +14.29% (p=0.002 n=6)
+geomean            482.5µ        525.5µ        +8.91%
+
+                 │      G2      │                 G3                  │
+                 │     B/op     │     B/op      vs base               │
+Chat/History16-8   154.4Ki ± 0%   115.3Ki ± 0%  -25.35% (p=0.002 n=6)
+Chat/Guest-8       6.464Ki ± 0%   6.467Ki ± 0%   +0.05% (p=0.015 n=6)
+Chat/Export16-8    369.1Ki ± 0%   328.4Ki ± 0%  -11.03% (p=0.002 n=6)
+Chat/Send128-8     50.12Ki ± 1%   43.07Ki ± 0%  -14.06% (p=0.002 n=6)
+geomean            65.55Ki        56.98Ki       -13.07%
+
+                 │     G2      │                  G3                  │
+                 │  allocs/op  │  allocs/op   vs base                 │
+Chat/History16-8    559.0 ± 0%    629.0 ± 0%  +12.52% (p=0.002 n=6)
+Chat/Guest-8        96.00 ± 0%    96.00 ± 0%        ~ (p=1.000 n=6) ¹
+Chat/Export16-8    2.706k ± 0%   2.774k ± 0%   +2.51% (p=0.002 n=6)
+Chat/Send128-8      525.0 ± 0%    525.5 ± 0%        ~ (p=0.182 n=6)
+geomean             525.5         544.7        +3.66%
+¹ all samples are equal
+
+Cost of 1 and 50 local steps
+                               │   steps-1   │              steps-50               │
+                               │   sec/op    │    sec/op     vs base               │
+LocalTree/monolith/private=0-8   91.87µ ± 1%   105.12µ ± 2%  +14.42% (p=0.002 n=6)
+LocalTree/monolith/private=1-8   92.76µ ± 2%   103.85µ ± 1%  +11.95% (p=0.002 n=6)
+LocalTree/monolith/private=2-8   93.41µ ± 1%   104.59µ ± 3%  +11.97% (p=0.002 n=6)
+LocalTree/gateway/private=0-8    92.99µ ± 1%   105.67µ ± 2%  +13.64% (p=0.002 n=6)
+LocalTree/gateway/private=1-8    92.97µ ± 2%   105.89µ ± 2%  +13.90% (p=0.002 n=6)
+LocalTree/gateway/private=2-8    93.68µ ± 1%   104.65µ ± 1%  +11.71% (p=0.002 n=6)
+LocalTree/node/private=0-8       216.9µ ± 1%    225.2µ ± 1%   +3.82% (p=0.002 n=6)
+LocalTree/node/private=1-8       334.6µ ± 2%    353.6µ ± 6%   +5.67% (p=0.002 n=6)
+LocalTree/node/private=2-8       444.4µ ± 2%    463.4µ ± 1%   +4.26% (p=0.002 n=6)
+geomean                          140.1µ         154.2µ       +10.07%
+
+                               │   steps-1    │              steps-50              │
+                               │     B/op     │     B/op      vs base              │
+LocalTree/monolith/private=0-8   6.489Ki ± 0%   6.488Ki ± 0%       ~ (p=1.000 n=6)
+LocalTree/monolith/private=1-8   6.487Ki ± 0%   6.489Ki ± 0%  +0.03% (p=0.009 n=6)
+LocalTree/monolith/private=2-8   6.489Ki ± 0%   6.489Ki ± 0%       ~ (p=0.736 n=6)
+LocalTree/gateway/private=0-8    6.489Ki ± 0%   6.487Ki ± 0%       ~ (p=0.128 n=6)
+LocalTree/gateway/private=1-8    6.490Ki ± 0%   6.487Ki ± 0%       ~ (p=0.076 n=6)
+LocalTree/gateway/private=2-8    6.488Ki ± 0%   6.488Ki ± 0%       ~ (p=0.632 n=6)
+LocalTree/node/private=0-8       15.61Ki ± 0%   15.61Ki ± 0%       ~ (p=0.981 n=6)
+LocalTree/node/private=1-8       23.47Ki ± 0%   23.47Ki ± 0%       ~ (p=0.262 n=6)
+LocalTree/node/private=2-8       30.96Ki ± 0%   30.96Ki ± 0%       ~ (p=0.900 n=6)
+geomean                          9.817Ki        9.816Ki       -0.01%
+
+                               │  steps-1   │              steps-50              │
+                               │ allocs/op  │ allocs/op   vs base                │
+LocalTree/monolith/private=0-8   98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/monolith/private=1-8   98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/monolith/private=2-8   98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/gateway/private=0-8    98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/gateway/private=1-8    98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/gateway/private=2-8    98.00 ± 0%   98.00 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/node/private=0-8       215.0 ± 0%   215.0 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/node/private=1-8       326.0 ± 0%   326.0 ± 0%       ~ (p=1.000 n=6) ¹
+LocalTree/node/private=2-8       434.0 ± 0%   434.0 ± 0%       ~ (p=1.000 n=6) ¹
+geomean                          144.2        144.2       +0.00%
+¹ all samples are equal
+
+Concurrent posts with a shared key and with an author key
+                                       │     room     │                user                 │
+                                       │    sec/op    │    sec/op     vs base               │
+ChatSendParallel/clients=1/nodes=0-8     595.6µ ±  3%   586.2µ ±  3%        ~ (p=0.132 n=6)
+ChatSendParallel/clients=1/nodes=1-8     756.7µ ±  2%   748.0µ ±  1%        ~ (p=0.132 n=6)
+ChatSendParallel/clients=1/nodes=2-8     742.6µ ±  1%   755.4µ ±  4%   +1.71% (p=0.009 n=6)
+ChatSendParallel/clients=1/nodes=4-8     771.5µ ±  7%   768.7µ ±  2%        ~ (p=0.310 n=6)
+ChatSendParallel/clients=1/nodes=8-8     762.9µ ±  1%   764.5µ ±  1%        ~ (p=0.394 n=6)
+ChatSendParallel/clients=10/nodes=0-8    374.6µ ± 18%   371.5µ ± 11%        ~ (p=0.937 n=6)
+ChatSendParallel/clients=10/nodes=1-8    359.5µ ±  9%   355.7µ ±  8%        ~ (p=0.394 n=6)
+ChatSendParallel/clients=10/nodes=2-8    353.8µ ±  6%   461.2µ ± 12%  +30.36% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=4-8    353.7µ ±  8%   504.6µ ± 18%  +42.67% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=8-8    352.9µ ±  7%   513.1µ ± 14%  +45.40% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=0-8    511.5µ ±  7%   522.5µ ±  5%        ~ (p=0.394 n=6)
+ChatSendParallel/clients=50/nodes=1-8    464.7µ ±  7%   456.7µ ±  3%        ~ (p=0.485 n=6)
+ChatSendParallel/clients=50/nodes=2-8    468.2µ ± 10%   509.0µ ±  9%   +8.72% (p=0.009 n=6)
+ChatSendParallel/clients=50/nodes=4-8    447.4µ ± 14%   608.9µ ± 16%  +36.08% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=8-8    463.5µ ±  8%   737.9µ ± 15%  +59.20% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=0-8   748.4µ ±  7%   728.0µ ±  5%        ~ (p=0.240 n=6)
+ChatSendParallel/clients=100/nodes=1-8   701.7µ ±  5%   693.6µ ± 10%        ~ (p=0.818 n=6)
+ChatSendParallel/clients=100/nodes=2-8   712.2µ ±  6%   763.1µ ±  3%   +7.14% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=4-8   719.5µ ±  3%   799.7µ ±  8%  +11.14% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=8-8   710.2µ ±  3%   979.4µ ±  4%  +37.90% (p=0.002 n=6)
+ChatSendParallel/clients=500/nodes=0-8   3.081m ±  4%   3.050m ±  4%        ~ (p=0.394 n=6)
+ChatSendParallel/clients=500/nodes=1-8   3.019m ±  3%   3.103m ±  1%   +2.80% (p=0.041 n=6)
+ChatSendParallel/clients=500/nodes=2-8   3.049m ±  6%   3.230m ±  4%   +5.91% (p=0.015 n=6)
+ChatSendParallel/clients=500/nodes=4-8   3.094m ±  5%   3.397m ±  9%   +9.79% (p=0.004 n=6)
+ChatSendParallel/clients=500/nodes=8-8   3.038m ±  3%   3.654m ±  8%  +20.26% (p=0.002 n=6)
+geomean                                  768.3µ         853.7µ        +11.11%
+
+                                       │     room      │                  user                  │
+                                       │  rpc-p99-sec  │  rpc-p99-sec    vs base                │
+ChatSendParallel/clients=1/nodes=0-8      702.1µ ± 14%    696.2µ ±  16%         ~ (p=0.818 n=6)
+ChatSendParallel/clients=1/nodes=1-8     1008.1µ ± 12%    966.3µ ±  12%         ~ (p=0.132 n=6)
+ChatSendParallel/clients=1/nodes=2-8      997.9µ ±  5%    997.1µ ±  14%         ~ (p=0.818 n=6)
+ChatSendParallel/clients=1/nodes=4-8      1.052m ± 12%    1.037m ±   4%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=1/nodes=8-8      1.025m ±  6%    1.019m ±   7%         ~ (p=1.000 n=6)
+ChatSendParallel/clients=10/nodes=0-8     5.392m ± 11%    5.312m ±  14%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=10/nodes=1-8     6.578m ± 16%    6.582m ±  10%         ~ (p=1.000 n=6)
+ChatSendParallel/clients=10/nodes=2-8     6.435m ± 12%   15.448m ±  30%  +140.07% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=4-8     6.116m ± 14%   27.262m ±  75%  +345.75% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=8-8     6.292m ±  6%   22.209m ±  81%  +252.98% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=0-8     4.668m ± 10%    4.894m ±  11%         ~ (p=0.180 n=6)
+ChatSendParallel/clients=50/nodes=1-8     5.144m ± 13%    5.039m ±  11%         ~ (p=0.310 n=6)
+ChatSendParallel/clients=50/nodes=2-8     5.135m ± 10%    7.178m ±  35%   +39.78% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=4-8     5.183m ± 14%   18.624m ± 121%  +259.32% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=8-8     5.601m ±  5%   30.003m ±  68%  +435.69% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=0-8    5.844m ± 17%    5.650m ±  20%         ~ (p=0.310 n=6)
+ChatSendParallel/clients=100/nodes=1-8    7.089m ± 14%    6.854m ±  15%         ~ (p=0.310 n=6)
+ChatSendParallel/clients=100/nodes=2-8    7.646m ± 12%    8.935m ±  19%   +16.86% (p=0.009 n=6)
+ChatSendParallel/clients=100/nodes=4-8    7.337m ± 19%   17.973m ±  26%  +144.97% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=8-8    7.058m ± 13%   22.568m ±  85%  +219.77% (p=0.002 n=6)
+ChatSendParallel/clients=500/nodes=0-8    22.04m ± 15%    24.85m ±  20%         ~ (p=0.132 n=6)
+ChatSendParallel/clients=500/nodes=1-8    33.88m ± 20%    31.33m ±  16%         ~ (p=0.485 n=6)
+ChatSendParallel/clients=500/nodes=2-8    30.98m ± 28%    33.74m ±  12%         ~ (p=0.240 n=6)
+ChatSendParallel/clients=500/nodes=4-8    31.90m ±  7%    44.88m ±  14%   +40.68% (p=0.002 n=6)
+ChatSendParallel/clients=500/nodes=8-8    30.67m ± 11%    44.28m ±  56%   +44.39% (p=0.002 n=6)
+geomean                                   5.727m          8.492m          +48.27%
+
+                                       │       room       │                   user                   │
+                                       │ delivery-p99-sec │ delivery-p99-sec  vs base                │
+ChatSendParallel/clients=1/nodes=0-8        918.3µ ±  13%      937.1µ ±  12%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=1/nodes=1-8        1.188m ±   4%      1.162m ±   3%         ~ (p=0.310 n=6)
+ChatSendParallel/clients=1/nodes=2-8        1.206m ±   5%      1.214m ±  16%         ~ (p=0.818 n=6)
+ChatSendParallel/clients=1/nodes=4-8        1.222m ±  10%      1.242m ±   5%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=1/nodes=8-8        1.230m ±   4%      1.226m ±   6%         ~ (p=0.699 n=6)
+ChatSendParallel/clients=10/nodes=0-8       7.446m ±  14%      6.945m ±  16%         ~ (p=0.240 n=6)
+ChatSendParallel/clients=10/nodes=1-8       6.990m ±  13%      6.837m ±  10%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=10/nodes=2-8       6.790m ±  12%     15.614m ±  29%  +129.95% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=4-8       6.539m ±  12%     27.519m ±  75%  +320.87% (p=0.002 n=6)
+ChatSendParallel/clients=10/nodes=8-8       6.598m ±   7%     22.882m ±  77%  +246.78% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=0-8       10.40m ± 118%      15.38m ±  16%         ~ (p=0.065 n=6)
+ChatSendParallel/clients=50/nodes=1-8       8.514m ±  31%      7.660m ±  25%         ~ (p=0.394 n=6)
+ChatSendParallel/clients=50/nodes=2-8       7.489m ±  18%      9.868m ±  24%   +31.77% (p=0.026 n=6)
+ChatSendParallel/clients=50/nodes=4-8       8.259m ±  55%     20.022m ± 118%  +142.41% (p=0.002 n=6)
+ChatSendParallel/clients=50/nodes=8-8       7.635m ±  29%     31.529m ±  70%  +312.94% (p=0.002 n=6)
+ChatSendParallel/clients=100/nodes=0-8      23.25m ±  47%      17.92m ±  41%         ~ (p=0.240 n=6)
+ChatSendParallel/clients=100/nodes=1-8      17.82m ±  42%      18.90m ±  61%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=100/nodes=2-8      18.42m ±  23%      13.48m ± 121%         ~ (p=0.394 n=6)
+ChatSendParallel/clients=100/nodes=4-8      20.16m ±  48%      20.77m ±  24%         ~ (p=0.818 n=6)
+ChatSendParallel/clients=100/nodes=8-8      17.45m ±  23%      27.23m ±  65%   +56.06% (p=0.002 n=6)
+ChatSendParallel/clients=500/nodes=0-8      76.29m ±  24%      61.26m ±  62%         ~ (p=0.394 n=6)
+ChatSendParallel/clients=500/nodes=1-8      66.48m ±  24%      58.60m ±  89%         ~ (p=0.589 n=6)
+ChatSendParallel/clients=500/nodes=2-8      57.67m ±  36%      52.75m ±  67%         ~ (p=0.589 n=6)
+ChatSendParallel/clients=500/nodes=4-8      65.20m ±  34%      64.42m ±  34%         ~ (p=0.937 n=6)
+ChatSendParallel/clients=500/nodes=8-8      72.42m ±  24%      67.81m ±  34%         ~ (p=0.589 n=6)
+geomean                                     9.700m             12.21m          +25.88%
+
+Concurrent Chat.Send in one process and with separate binaries
+                                        │    shared    │              processes              │
+                                        │    sec/op    │    sec/op     vs base               │
+ChatSend/clients=1/nodes=0/key=room-8     595.6µ ±  3%   588.1µ ±  1%        ~ (p=0.394 n=6)
+ChatSend/clients=1/nodes=0/key=user-8     586.2µ ±  3%   584.5µ ±  3%        ~ (p=0.818 n=6)
+ChatSend/clients=1/nodes=1/key=room-8     756.7µ ±  2%   797.3µ ±  7%   +5.36% (p=0.002 n=6)
+ChatSend/clients=1/nodes=1/key=user-8     748.0µ ±  1%   805.2µ ±  6%   +7.65% (p=0.002 n=6)
+ChatSend/clients=1/nodes=2/key=room-8     742.6µ ±  1%   805.4µ ±  2%   +8.45% (p=0.002 n=6)
+ChatSend/clients=1/nodes=2/key=user-8     755.4µ ±  4%   801.6µ ±  3%   +6.13% (p=0.002 n=6)
+ChatSend/clients=1/nodes=4/key=room-8     771.5µ ±  7%   805.8µ ±  2%        ~ (p=0.065 n=6)
+ChatSend/clients=1/nodes=4/key=user-8     768.7µ ±  2%   804.4µ ±  3%   +4.65% (p=0.002 n=6)
+ChatSend/clients=1/nodes=8/key=room-8     762.9µ ±  1%   807.6µ ±  1%   +5.86% (p=0.002 n=6)
+ChatSend/clients=1/nodes=8/key=user-8     764.5µ ±  1%   812.1µ ±  5%   +6.23% (p=0.002 n=6)
+ChatSend/clients=10/nodes=0/key=room-8    374.6µ ± 18%   379.8µ ±  3%        ~ (p=0.394 n=6)
+ChatSend/clients=10/nodes=0/key=user-8    371.5µ ± 11%   376.2µ ±  5%        ~ (p=0.180 n=6)
+ChatSend/clients=10/nodes=1/key=room-8    359.5µ ±  9%   313.5µ ± 11%  -12.78% (p=0.002 n=6)
+ChatSend/clients=10/nodes=1/key=user-8    355.7µ ±  8%   316.4µ ± 26%        ~ (p=0.310 n=6)
+ChatSend/clients=10/nodes=2/key=room-8    353.8µ ±  6%   324.9µ ± 12%   -8.18% (p=0.026 n=6)
+ChatSend/clients=10/nodes=2/key=user-8    461.2µ ± 12%   426.3µ ± 17%        ~ (p=0.093 n=6)
+ChatSend/clients=10/nodes=4/key=room-8    353.7µ ±  8%   334.2µ ± 28%        ~ (p=0.065 n=6)
+ChatSend/clients=10/nodes=4/key=user-8    504.6µ ± 18%   528.2µ ± 16%        ~ (p=0.394 n=6)
+ChatSend/clients=10/nodes=8/key=room-8    352.9µ ±  7%   319.0µ ±  2%   -9.59% (p=0.002 n=6)
+ChatSend/clients=10/nodes=8/key=user-8    513.1µ ± 14%   559.6µ ± 13%        ~ (p=0.180 n=6)
+ChatSend/clients=50/nodes=0/key=room-8    511.5µ ±  7%   494.3µ ±  3%        ~ (p=0.310 n=6)
+ChatSend/clients=50/nodes=0/key=user-8    522.5µ ±  5%   514.3µ ±  4%        ~ (p=0.589 n=6)
+ChatSend/clients=50/nodes=1/key=room-8    464.7µ ±  7%   441.5µ ±  8%        ~ (p=0.180 n=6)
+ChatSend/clients=50/nodes=1/key=user-8    456.7µ ±  3%   416.8µ ±  9%   -8.74% (p=0.015 n=6)
+ChatSend/clients=50/nodes=2/key=room-8    468.2µ ± 10%   440.3µ ±  8%        ~ (p=0.240 n=6)
+ChatSend/clients=50/nodes=2/key=user-8    509.0µ ±  9%   535.9µ ±  7%   +5.28% (p=0.041 n=6)
+ChatSend/clients=50/nodes=4/key=room-8    447.4µ ± 14%   461.9µ ±  4%        ~ (p=0.699 n=6)
+ChatSend/clients=50/nodes=4/key=user-8    608.9µ ± 16%   637.1µ ±  7%        ~ (p=0.240 n=6)
+ChatSend/clients=50/nodes=8/key=room-8    463.5µ ±  8%   450.0µ ±  8%        ~ (p=0.180 n=6)
+ChatSend/clients=50/nodes=8/key=user-8    737.9µ ± 15%   693.6µ ± 29%        ~ (p=0.818 n=6)
+ChatSend/clients=100/nodes=0/key=room-8   748.4µ ±  7%   737.6µ ±  3%        ~ (p=0.589 n=6)
+ChatSend/clients=100/nodes=0/key=user-8   728.0µ ±  5%   712.4µ ±  4%        ~ (p=0.699 n=6)
+ChatSend/clients=100/nodes=1/key=room-8   701.7µ ±  5%   691.8µ ± 10%        ~ (p=0.937 n=6)
+ChatSend/clients=100/nodes=1/key=user-8   693.6µ ± 10%   673.2µ ±  9%        ~ (p=0.394 n=6)
+ChatSend/clients=100/nodes=2/key=room-8   712.2µ ±  6%   680.2µ ±  6%        ~ (p=0.180 n=6)
+ChatSend/clients=100/nodes=2/key=user-8   763.1µ ±  3%   746.2µ ±  5%        ~ (p=0.394 n=6)
+ChatSend/clients=100/nodes=4/key=room-8   719.5µ ±  3%   684.0µ ±  5%   -4.94% (p=0.026 n=6)
+ChatSend/clients=100/nodes=4/key=user-8   799.7µ ±  8%   877.0µ ±  6%   +9.67% (p=0.015 n=6)
+ChatSend/clients=100/nodes=8/key=room-8   710.2µ ±  3%   682.7µ ±  4%   -3.87% (p=0.026 n=6)
+ChatSend/clients=100/nodes=8/key=user-8   979.4µ ±  4%   961.3µ ± 14%        ~ (p=1.000 n=6)
+ChatSend/clients=500/nodes=0/key=room-8   3.081m ±  4%   3.064m ±  2%        ~ (p=1.000 n=6)
+ChatSend/clients=500/nodes=0/key=user-8   3.050m ±  4%   3.021m ±  4%        ~ (p=1.000 n=6)
+ChatSend/clients=500/nodes=1/key=room-8   3.019m ±  3%   2.997m ±  4%        ~ (p=0.699 n=6)
+ChatSend/clients=500/nodes=1/key=user-8   3.103m ±  1%   3.053m ±  2%   -1.62% (p=0.015 n=6)
+ChatSend/clients=500/nodes=2/key=room-8   3.049m ±  6%   3.180m ±  7%        ~ (p=0.180 n=6)
+ChatSend/clients=500/nodes=2/key=user-8   3.230m ±  4%   3.135m ±  4%   -2.92% (p=0.015 n=6)
+ChatSend/clients=500/nodes=4/key=room-8   3.094m ±  5%   3.008m ±  5%        ~ (p=0.132 n=6)
+ChatSend/clients=500/nodes=4/key=user-8   3.397m ±  9%   3.203m ±  5%   -5.69% (p=0.015 n=6)
+ChatSend/clients=500/nodes=8/key=room-8   3.038m ±  3%   3.051m ±  6%        ~ (p=0.589 n=6)
+ChatSend/clients=500/nodes=8/key=user-8   3.654m ±  8%   3.398m ±  5%   -7.00% (p=0.002 n=6)
+geomean                                   809.9µ         801.5µ         -1.04%
+
+                                        │     shared     │               processes                │
+                                        │  rpc-p99-sec   │  rpc-p99-sec    vs base                │
+ChatSend/clients=1/nodes=0/key=room-8      702.1µ ±  14%    680.4µ ±  12%    -3.08% (p=0.041 n=6)
+ChatSend/clients=1/nodes=0/key=user-8      696.2µ ±  16%    683.3µ ±  16%         ~ (p=1.000 n=6)
+ChatSend/clients=1/nodes=1/key=room-8     1008.1µ ±  12%    958.3µ ±  10%         ~ (p=0.180 n=6)
+ChatSend/clients=1/nodes=1/key=user-8      966.3µ ±  12%    874.9µ ±  17%         ~ (p=0.394 n=6)
+ChatSend/clients=1/nodes=2/key=room-8      997.9µ ±   5%    900.8µ ±   1%    -9.73% (p=0.002 n=6)
+ChatSend/clients=1/nodes=2/key=user-8      997.1µ ±  14%    904.3µ ±   5%         ~ (p=0.065 n=6)
+ChatSend/clients=1/nodes=4/key=room-8     1052.3µ ±  12%    879.9µ ±   9%   -16.39% (p=0.004 n=6)
+ChatSend/clients=1/nodes=4/key=user-8     1037.0µ ±   4%    906.9µ ±   6%   -12.55% (p=0.002 n=6)
+ChatSend/clients=1/nodes=8/key=room-8     1025.3µ ±   6%    909.9µ ±   8%   -11.26% (p=0.004 n=6)
+ChatSend/clients=1/nodes=8/key=user-8     1019.3µ ±   7%    960.9µ ±   6%    -5.73% (p=0.041 n=6)
+ChatSend/clients=10/nodes=0/key=room-8     5.392m ±  11%    5.489m ±   6%         ~ (p=0.937 n=6)
+ChatSend/clients=10/nodes=0/key=user-8     5.312m ±  14%    5.330m ±  19%         ~ (p=0.818 n=6)
+ChatSend/clients=10/nodes=1/key=room-8     6.578m ±  16%    3.416m ±  18%   -48.08% (p=0.002 n=6)
+ChatSend/clients=10/nodes=1/key=user-8     6.582m ±  10%    3.515m ±  20%   -46.59% (p=0.002 n=6)
+ChatSend/clients=10/nodes=2/key=room-8     6.435m ±  12%    3.781m ±  34%   -41.23% (p=0.002 n=6)
+ChatSend/clients=10/nodes=2/key=user-8     15.45m ±  30%    11.45m ±  66%         ~ (p=0.240 n=6)
+ChatSend/clients=10/nodes=4/key=room-8     6.116m ±  14%    3.645m ±  30%   -40.40% (p=0.002 n=6)
+ChatSend/clients=10/nodes=4/key=user-8     27.26m ±  75%    20.12m ±  37%         ~ (p=0.093 n=6)
+ChatSend/clients=10/nodes=8/key=room-8     6.292m ±   6%    3.565m ±   7%   -43.33% (p=0.002 n=6)
+ChatSend/clients=10/nodes=8/key=user-8     22.21m ±  81%    23.57m ± 127%         ~ (p=1.000 n=6)
+ChatSend/clients=50/nodes=0/key=room-8     4.668m ±  10%    4.717m ±   9%         ~ (p=0.589 n=6)
+ChatSend/clients=50/nodes=0/key=user-8     4.894m ±  11%    4.817m ±  12%         ~ (p=0.394 n=6)
+ChatSend/clients=50/nodes=1/key=room-8     5.144m ±  13%    4.702m ±  21%         ~ (p=0.180 n=6)
+ChatSend/clients=50/nodes=1/key=user-8     5.039m ±  11%    4.449m ±  21%   -11.70% (p=0.041 n=6)
+ChatSend/clients=50/nodes=2/key=room-8     5.135m ±  10%    5.119m ±  15%         ~ (p=0.699 n=6)
+ChatSend/clients=50/nodes=2/key=user-8     7.178m ±  35%   14.357m ±  32%  +100.01% (p=0.002 n=6)
+ChatSend/clients=50/nodes=4/key=room-8     5.183m ±  14%    4.549m ±  22%         ~ (p=0.093 n=6)
+ChatSend/clients=50/nodes=4/key=user-8     18.62m ± 121%    19.67m ±  19%         ~ (p=0.937 n=6)
+ChatSend/clients=50/nodes=8/key=room-8     5.601m ±   5%    4.780m ±  29%         ~ (p=0.065 n=6)
+ChatSend/clients=50/nodes=8/key=user-8     30.00m ±  68%    33.24m ±  30%         ~ (p=0.589 n=6)
+ChatSend/clients=100/nodes=0/key=room-8    5.844m ±  17%    5.951m ±  13%         ~ (p=0.818 n=6)
+ChatSend/clients=100/nodes=0/key=user-8    5.650m ±  20%    5.378m ±   7%         ~ (p=0.240 n=6)
+ChatSend/clients=100/nodes=1/key=room-8    7.089m ±  14%    7.167m ±  11%         ~ (p=0.818 n=6)
+ChatSend/clients=100/nodes=1/key=user-8    6.854m ±  15%    6.679m ±  26%         ~ (p=0.589 n=6)
+ChatSend/clients=100/nodes=2/key=room-8    7.646m ±  12%    6.848m ±   5%         ~ (p=0.065 n=6)
+ChatSend/clients=100/nodes=2/key=user-8    8.935m ±  19%    9.774m ±  24%         ~ (p=0.485 n=6)
+ChatSend/clients=100/nodes=4/key=room-8    7.337m ±  19%    6.960m ±  31%         ~ (p=0.485 n=6)
+ChatSend/clients=100/nodes=4/key=user-8    17.97m ±  26%    23.45m ±  57%   +30.47% (p=0.041 n=6)
+ChatSend/clients=100/nodes=8/key=room-8    7.058m ±  13%    6.743m ±  14%         ~ (p=0.240 n=6)
+ChatSend/clients=100/nodes=8/key=user-8    22.57m ±  85%    37.55m ±  41%         ~ (p=0.132 n=6)
+ChatSend/clients=500/nodes=0/key=room-8    22.04m ±  15%    22.98m ±  23%         ~ (p=0.394 n=6)
+ChatSend/clients=500/nodes=0/key=user-8    24.85m ±  20%    21.68m ±  11%   -12.75% (p=0.041 n=6)
+ChatSend/clients=500/nodes=1/key=room-8    33.88m ±  20%    31.73m ±  13%         ~ (p=0.394 n=6)
+ChatSend/clients=500/nodes=1/key=user-8    31.33m ±  16%    30.27m ±  21%         ~ (p=0.589 n=6)
+ChatSend/clients=500/nodes=2/key=room-8    30.98m ±  28%    32.09m ±   9%         ~ (p=0.310 n=6)
+ChatSend/clients=500/nodes=2/key=user-8    33.74m ±  12%    33.13m ±  17%         ~ (p=0.818 n=6)
+ChatSend/clients=500/nodes=4/key=room-8    31.90m ±   7%    30.68m ±  11%         ~ (p=0.310 n=6)
+ChatSend/clients=500/nodes=4/key=user-8    44.88m ±  14%    32.37m ±  48%   -27.86% (p=0.026 n=6)
+ChatSend/clients=500/nodes=8/key=room-8    30.67m ±  11%    28.28m ± 146%         ~ (p=0.310 n=6)
+ChatSend/clients=500/nodes=8/key=user-8    44.28m ±  56%    33.21m ±  10%   -24.99% (p=0.002 n=6)
+geomean                                    6.974m           6.402m           -8.20%
+
+                                        │      shared      │                processes                │
+                                        │ delivery-p99-sec │ delivery-p99-sec  vs base               │
+ChatSend/clients=1/nodes=0/key=room-8        918.3µ ±  13%      862.6µ ±  14%        ~ (p=0.310 n=6)
+ChatSend/clients=1/nodes=0/key=user-8        937.1µ ±  12%      871.8µ ±  14%        ~ (p=0.394 n=6)
+ChatSend/clients=1/nodes=1/key=room-8        1.188m ±   4%      1.141m ±  10%        ~ (p=0.132 n=6)
+ChatSend/clients=1/nodes=1/key=user-8        1.162m ±   3%      1.114m ±  10%        ~ (p=0.065 n=6)
+ChatSend/clients=1/nodes=2/key=room-8        1.206m ±   5%      1.103m ±   5%   -8.51% (p=0.004 n=6)
+ChatSend/clients=1/nodes=2/key=user-8        1.214m ±  16%      1.116m ±   5%        ~ (p=0.065 n=6)
+ChatSend/clients=1/nodes=4/key=room-8        1.222m ±  10%      1.115m ±   9%   -8.73% (p=0.009 n=6)
+ChatSend/clients=1/nodes=4/key=user-8        1.242m ±   5%      1.102m ±   6%  -11.20% (p=0.002 n=6)
+ChatSend/clients=1/nodes=8/key=room-8        1.230m ±   4%      1.134m ±   4%   -7.80% (p=0.002 n=6)
+ChatSend/clients=1/nodes=8/key=user-8        1.226m ±   6%      1.137m ±  14%        ~ (p=0.132 n=6)
+ChatSend/clients=10/nodes=0/key=room-8       7.446m ±  14%      7.756m ±   4%        ~ (p=0.310 n=6)
+ChatSend/clients=10/nodes=0/key=user-8       6.945m ±  16%      7.775m ±  24%        ~ (p=0.589 n=6)
+ChatSend/clients=10/nodes=1/key=room-8       6.990m ±  13%      3.840m ±  17%  -45.06% (p=0.002 n=6)
+ChatSend/clients=10/nodes=1/key=user-8       6.837m ±  10%      4.126m ±  15%  -39.66% (p=0.002 n=6)
+ChatSend/clients=10/nodes=2/key=room-8       6.790m ±  12%      4.184m ±  27%  -38.38% (p=0.002 n=6)
+ChatSend/clients=10/nodes=2/key=user-8       15.61m ±  29%      11.97m ±  61%        ~ (p=0.180 n=6)
+ChatSend/clients=10/nodes=4/key=room-8       6.539m ±  12%      4.145m ±  23%  -36.61% (p=0.002 n=6)
+ChatSend/clients=10/nodes=4/key=user-8       27.52m ±  75%      20.57m ±  35%        ~ (p=0.093 n=6)
+ChatSend/clients=10/nodes=8/key=room-8       6.598m ±   7%      4.024m ±   9%  -39.02% (p=0.002 n=6)
+ChatSend/clients=10/nodes=8/key=user-8       22.88m ±  77%      24.12m ± 123%        ~ (p=1.000 n=6)
+ChatSend/clients=50/nodes=0/key=room-8      10.401m ± 118%      9.558m ±  24%        ~ (p=0.310 n=6)
+ChatSend/clients=50/nodes=0/key=user-8       15.38m ±  16%      14.52m ±  27%        ~ (p=0.394 n=6)
+ChatSend/clients=50/nodes=1/key=room-8       8.514m ±  31%      7.854m ±  55%        ~ (p=0.699 n=6)
+ChatSend/clients=50/nodes=1/key=user-8       7.660m ±  25%      6.263m ±  18%  -18.24% (p=0.041 n=6)
+ChatSend/clients=50/nodes=2/key=room-8       7.489m ±  18%      7.652m ±  27%        ~ (p=0.818 n=6)
+ChatSend/clients=50/nodes=2/key=user-8       9.868m ±  24%     16.614m ±  36%  +68.36% (p=0.026 n=6)
+ChatSend/clients=50/nodes=4/key=room-8       8.259m ±  55%      7.456m ±  17%        ~ (p=0.180 n=6)
+ChatSend/clients=50/nodes=4/key=user-8       20.02m ± 118%      21.08m ±  17%        ~ (p=0.937 n=6)
+ChatSend/clients=50/nodes=8/key=room-8       7.635m ±  29%      7.713m ±  18%        ~ (p=0.818 n=6)
+ChatSend/clients=50/nodes=8/key=user-8       31.53m ±  70%      34.42m ±  30%        ~ (p=0.589 n=6)
+ChatSend/clients=100/nodes=0/key=room-8      23.25m ±  47%      22.03m ±  78%        ~ (p=1.000 n=6)
+ChatSend/clients=100/nodes=0/key=user-8      17.92m ±  41%      17.13m ±  23%        ~ (p=0.485 n=6)
+ChatSend/clients=100/nodes=1/key=room-8      17.82m ±  42%      18.54m ±  51%        ~ (p=0.699 n=6)
+ChatSend/clients=100/nodes=1/key=user-8      18.90m ±  61%      15.77m ±  27%        ~ (p=0.485 n=6)
+ChatSend/clients=100/nodes=2/key=room-8      18.42m ±  23%      16.37m ±  29%        ~ (p=0.485 n=6)
+ChatSend/clients=100/nodes=2/key=user-8      13.48m ± 121%      14.54m ±  96%        ~ (p=0.699 n=6)
+ChatSend/clients=100/nodes=4/key=room-8      20.16m ±  48%      16.47m ±  86%        ~ (p=0.065 n=6)
+ChatSend/clients=100/nodes=4/key=user-8      20.77m ±  24%      26.63m ±  47%  +28.22% (p=0.041 n=6)
+ChatSend/clients=100/nodes=8/key=room-8      17.45m ±  23%      21.09m ±  22%        ~ (p=0.093 n=6)
+ChatSend/clients=100/nodes=8/key=user-8      27.23m ±  65%      40.78m ±  40%        ~ (p=0.240 n=6)
+ChatSend/clients=500/nodes=0/key=room-8      76.29m ±  24%      65.18m ±  35%        ~ (p=0.240 n=6)
+ChatSend/clients=500/nodes=0/key=user-8      61.26m ±  62%      74.03m ± 106%        ~ (p=0.310 n=6)
+ChatSend/clients=500/nodes=1/key=room-8      66.48m ±  24%      55.88m ± 103%        ~ (p=0.589 n=6)
+ChatSend/clients=500/nodes=1/key=user-8      58.60m ±  89%      70.28m ±  34%        ~ (p=0.240 n=6)
+ChatSend/clients=500/nodes=2/key=room-8      57.67m ±  36%      60.80m ± 120%        ~ (p=0.394 n=6)
+ChatSend/clients=500/nodes=2/key=user-8      52.75m ±  67%      56.62m ±  78%        ~ (p=0.589 n=6)
+ChatSend/clients=500/nodes=4/key=room-8      65.20m ±  34%      64.40m ± 149%        ~ (p=0.937 n=6)
+ChatSend/clients=500/nodes=4/key=user-8      64.42m ±  34%      72.59m ±  31%        ~ (p=0.699 n=6)
+ChatSend/clients=500/nodes=8/key=room-8      72.42m ±  24%      84.90m ±  27%        ~ (p=0.180 n=6)
+ChatSend/clients=500/nodes=8/key=user-8      67.81m ±  34%      52.02m ±  17%        ~ (p=0.065 n=6)
+geomean                                      10.88m             10.26m          -5.75%
+
+Chat.Send in separate processes, eight requests and one slot per participant
+                                    │    eight     │                burst                │
+                                    │    sec/op    │    sec/op     vs base               │
+Chat/clients=10/nodes=0/key=room-8    379.8µ ±  3%   361.0µ ±  3%   -4.94% (p=0.002 n=6)
+Chat/clients=10/nodes=0/key=user-8    376.2µ ±  5%   362.7µ ±  3%   -3.59% (p=0.004 n=6)
+Chat/clients=10/nodes=1/key=room-8    313.5µ ± 11%   313.9µ ±  2%        ~ (p=1.000 n=6)
+Chat/clients=10/nodes=1/key=user-8    316.4µ ± 26%   368.6µ ± 14%        ~ (p=0.065 n=6)
+Chat/clients=10/nodes=2/key=room-8    324.9µ ± 12%   324.3µ ± 18%        ~ (p=0.818 n=6)
+Chat/clients=10/nodes=2/key=user-8    426.3µ ± 17%   428.9µ ±  6%        ~ (p=0.937 n=6)
+Chat/clients=10/nodes=4/key=room-8    334.2µ ± 28%   389.7µ ± 19%        ~ (p=0.180 n=6)
+Chat/clients=10/nodes=4/key=user-8    528.2µ ± 16%   528.2µ ±  8%        ~ (p=0.699 n=6)
+Chat/clients=10/nodes=8/key=room-8    319.0µ ±  2%   313.4µ ± 27%        ~ (p=0.485 n=6)
+Chat/clients=10/nodes=8/key=user-8    559.6µ ± 13%   530.9µ ±  9%        ~ (p=0.485 n=6)
+Chat/clients=50/nodes=0/key=room-8    494.3µ ±  3%   370.0µ ± 15%  -25.14% (p=0.002 n=6)
+Chat/clients=50/nodes=0/key=user-8    514.3µ ±  4%   397.3µ ± 12%  -22.74% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=room-8    441.5µ ±  8%   350.2µ ± 17%  -20.66% (p=0.004 n=6)
+Chat/clients=50/nodes=1/key=user-8    416.8µ ±  9%   357.9µ ±  6%  -14.14% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=room-8    440.3µ ±  8%   346.4µ ± 14%  -21.32% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=user-8    535.9µ ±  7%   458.4µ ±  4%  -14.46% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=room-8    461.9µ ±  4%   379.0µ ±  8%  -17.95% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=user-8    637.1µ ±  7%   481.7µ ± 13%  -24.40% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=room-8    450.0µ ±  8%   370.9µ ± 13%  -17.58% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=user-8    693.6µ ± 29%   508.3µ ± 19%  -26.71% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=room-8   737.6µ ±  3%   530.9µ ± 14%  -28.03% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=user-8   712.4µ ±  4%   523.4µ ±  9%  -26.53% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=room-8   691.8µ ± 10%   463.1µ ± 10%  -33.06% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=user-8   673.2µ ±  9%   470.6µ ±  7%  -30.09% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=room-8   680.2µ ±  6%   466.1µ ± 14%  -31.47% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=user-8   746.2µ ±  5%   462.9µ ±  9%  -37.97% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=room-8   684.0µ ±  5%   434.9µ ± 11%  -36.42% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=user-8   877.0µ ±  6%   502.4µ ± 15%  -42.71% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=room-8   682.7µ ±  4%   472.6µ ±  7%  -30.78% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=user-8   961.3µ ± 14%   572.7µ ± 17%  -40.43% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=room-8   3.064m ±  2%   2.298m ± 11%  -25.01% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=user-8   3.021m ±  4%   2.356m ±  5%  -22.01% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=room-8   2.997m ±  4%   2.087m ± 14%  -30.37% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=user-8   3.053m ±  2%   2.186m ±  8%  -28.40% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=room-8   3.180m ±  7%   2.094m ± 13%  -34.15% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=user-8   3.135m ±  4%   2.351m ± 11%  -25.00% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=room-8   3.008m ±  5%   2.318m ±  4%  -22.93% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=user-8   3.203m ±  5%   2.166m ±  9%  -32.38% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=room-8   3.051m ±  6%   2.047m ±  5%  -32.90% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=user-8   3.398m ±  5%   2.047m ± 13%  -39.76% (p=0.002 n=6)
+geomean                               813.4µ         636.7µ        -21.73%
+
+                                    │     eight     │                 burst                  │
+                                    │  rpc-p99-sec  │  rpc-p99-sec   vs base                 │
+Chat/clients=10/nodes=0/key=room-8    5.489m ±   6%    6.567m ± 15%    +19.65% (p=0.002 n=6)
+Chat/clients=10/nodes=0/key=user-8    5.330m ±  19%    6.642m ± 19%    +24.63% (p=0.015 n=6)
+Chat/clients=10/nodes=1/key=room-8    3.416m ±  18%    4.119m ±  5%    +20.60% (p=0.002 n=6)
+Chat/clients=10/nodes=1/key=user-8    3.515m ±  20%    5.059m ± 10%    +43.91% (p=0.002 n=6)
+Chat/clients=10/nodes=2/key=room-8    3.781m ±  34%    4.328m ± 24%    +14.45% (p=0.041 n=6)
+Chat/clients=10/nodes=2/key=user-8    11.45m ±  66%    10.91m ± 53%          ~ (p=0.589 n=6)
+Chat/clients=10/nodes=4/key=room-8    3.645m ±  30%    5.576m ± 21%    +52.95% (p=0.004 n=6)
+Chat/clients=10/nodes=4/key=user-8    20.12m ±  37%    26.37m ± 45%          ~ (p=0.065 n=6)
+Chat/clients=10/nodes=8/key=room-8    3.565m ±   7%    4.413m ± 27%    +23.78% (p=0.002 n=6)
+Chat/clients=10/nodes=8/key=user-8    23.57m ± 127%    25.26m ± 36%          ~ (p=0.485 n=6)
+Chat/clients=50/nodes=0/key=room-8    4.717m ±   9%   26.412m ± 18%   +459.97% (p=0.002 n=6)
+Chat/clients=50/nodes=0/key=user-8    4.817m ±  12%   36.156m ± 16%   +650.62% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=room-8    4.702m ±  21%   30.041m ± 34%   +538.84% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=user-8    4.449m ±  21%   26.171m ± 32%   +488.25% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=room-8    5.119m ±  15%   30.696m ± 27%   +499.69% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=user-8    14.36m ±  32%    69.73m ± 35%   +385.70% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=room-8    4.549m ±  22%   31.864m ± 21%   +600.40% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=user-8    19.67m ±  19%    97.18m ± 27%   +394.02% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=room-8    4.780m ±  29%   38.141m ± 34%   +697.86% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=user-8    33.24m ±  30%   110.12m ± 38%   +231.31% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=room-8   5.951m ±  13%   70.603m ± 42%  +1086.43% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=user-8   5.378m ±   7%   58.232m ± 34%   +982.72% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=room-8   7.167m ±  11%   61.925m ± 22%   +764.01% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=user-8   6.679m ±  26%   55.803m ± 47%   +735.56% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=room-8   6.848m ±   5%   61.786m ± 25%   +802.22% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=user-8   9.774m ±  24%   64.835m ± 85%   +563.33% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=room-8   6.960m ±  31%   57.075m ± 28%   +720.05% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=user-8   23.45m ±  57%   106.06m ± 55%   +352.31% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=room-8   6.743m ±  14%   70.053m ± 27%   +938.94% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=user-8   37.55m ±  41%   130.99m ± 36%   +248.81% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=room-8   22.98m ±  23%   387.04m ± 26%  +1584.57% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=user-8   21.68m ±  11%   363.55m ± 31%  +1576.63% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=room-8   31.73m ±  13%   265.70m ± 63%   +737.45% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=user-8   30.27m ±  21%   262.11m ± 71%   +766.00% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=room-8   32.09m ±   9%   217.07m ± 57%   +576.36% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=user-8   33.13m ±  17%   310.14m ± 26%   +836.20% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=room-8   30.68m ±  11%   383.00m ± 31%  +1148.53% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=user-8   32.37m ±  48%   315.56m ± 25%   +874.76% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=room-8   28.28m ± 146%   258.71m ± 25%   +814.69% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=user-8   33.21m ±  10%   252.49m ±  9%   +660.19% (p=0.002 n=6)
+geomean                               10.58m           51.24m         +384.52%
+
+                                    │      eight       │                   burst                   │
+                                    │ delivery-p99-sec │ delivery-p99-sec  vs base                 │
+Chat/clients=10/nodes=0/key=room-8       7.756m ±   4%       8.463m ± 10%     +9.11% (p=0.041 n=6)
+Chat/clients=10/nodes=0/key=user-8       7.775m ±  24%       8.020m ± 14%          ~ (p=0.180 n=6)
+Chat/clients=10/nodes=1/key=room-8       3.840m ±  17%       4.583m ±  4%    +19.34% (p=0.002 n=6)
+Chat/clients=10/nodes=1/key=user-8       4.126m ±  15%       5.448m ± 12%    +32.06% (p=0.002 n=6)
+Chat/clients=10/nodes=2/key=room-8       4.184m ±  27%       4.705m ± 23%          ~ (p=0.065 n=6)
+Chat/clients=10/nodes=2/key=user-8       11.97m ±  61%       11.54m ± 51%          ~ (p=0.589 n=6)
+Chat/clients=10/nodes=4/key=room-8       4.145m ±  23%       5.902m ± 21%    +42.39% (p=0.004 n=6)
+Chat/clients=10/nodes=4/key=user-8       20.57m ±  35%       26.61m ± 48%          ~ (p=0.093 n=6)
+Chat/clients=10/nodes=8/key=room-8       4.024m ±   9%       4.744m ± 29%    +17.90% (p=0.002 n=6)
+Chat/clients=10/nodes=8/key=user-8       24.12m ± 123%       25.86m ± 34%          ~ (p=0.589 n=6)
+Chat/clients=50/nodes=0/key=room-8       9.558m ±  24%      36.399m ± 35%   +280.85% (p=0.002 n=6)
+Chat/clients=50/nodes=0/key=user-8       14.52m ±  27%       45.48m ± 11%   +213.11% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=room-8       7.854m ±  55%      41.148m ± 27%   +423.91% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=user-8       6.263m ±  18%      42.345m ± 21%   +576.15% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=room-8       7.652m ±  27%      42.833m ± 25%   +459.80% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=user-8       16.61m ±  36%       71.06m ± 31%   +327.72% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=room-8       7.456m ±  17%      45.766m ± 11%   +513.82% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=user-8       21.08m ±  17%      100.76m ± 28%   +378.02% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=room-8       7.713m ±  18%      45.788m ± 12%   +493.61% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=user-8       34.42m ±  30%      111.49m ± 37%   +223.94% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=room-8      22.03m ±  78%      115.87m ± 23%   +426.00% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=user-8      17.13m ±  23%      100.51m ± 23%   +486.65% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=room-8      18.54m ±  51%      105.39m ± 13%   +468.55% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=user-8      15.77m ±  27%      109.16m ± 10%   +592.21% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=room-8      16.37m ±  29%      113.87m ± 29%   +595.72% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=user-8      14.54m ±  96%      100.76m ± 34%   +593.05% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=room-8      16.47m ±  86%       94.79m ± 21%   +475.34% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=user-8      26.63m ±  47%      122.32m ± 36%   +359.40% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=room-8      21.09m ±  22%      110.07m ± 16%   +422.02% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=user-8      40.78m ±  40%      144.59m ± 31%   +254.56% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=room-8      65.18m ±  35%     1147.54m ± 11%  +1660.64% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=user-8      74.03m ± 106%     1176.56m ±  5%  +1489.34% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=room-8      55.88m ± 103%     1038.97m ± 14%  +1759.35% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=user-8      70.28m ±  34%     1091.39m ±  8%  +1452.83% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=room-8      60.80m ± 120%     1045.71m ± 13%  +1619.85% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=user-8      56.62m ±  78%     1174.06m ± 11%  +1973.46% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=room-8      64.40m ± 149%     1157.48m ±  4%  +1697.40% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=user-8      72.59m ±  31%     1081.88m ±  9%  +1390.45% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=room-8      84.90m ±  27%     1020.76m ±  5%  +1102.34% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=user-8      52.02m ±  17%     1022.35m ± 12%  +1865.18% (p=0.002 n=6)
+geomean                                  18.07m              86.14m         +376.59%
+
+                                    │       eight       │                   burst                    │
+                                    │ recipient-p99-sec │ recipient-p99-sec  vs base                 │
+Chat/clients=10/nodes=0/key=room-8        7.218m ±   8%        8.029m ± 13%    +11.23% (p=0.009 n=6)
+Chat/clients=10/nodes=0/key=user-8        6.949m ±  15%        7.824m ±  9%    +12.60% (p=0.015 n=6)
+Chat/clients=10/nodes=1/key=room-8        3.715m ±  18%        4.496m ±  4%    +21.01% (p=0.004 n=6)
+Chat/clients=10/nodes=1/key=user-8        4.004m ±  16%        5.379m ± 11%    +34.36% (p=0.002 n=6)
+Chat/clients=10/nodes=2/key=room-8        4.145m ±  28%        4.655m ± 22%    +12.30% (p=0.041 n=6)
+Chat/clients=10/nodes=2/key=user-8        11.94m ±  61%        11.45m ± 52%          ~ (p=0.589 n=6)
+Chat/clients=10/nodes=4/key=room-8        3.948m ±  29%        5.812m ± 21%    +47.20% (p=0.004 n=6)
+Chat/clients=10/nodes=4/key=user-8        20.57m ±  35%        26.61m ± 48%          ~ (p=0.093 n=6)
+Chat/clients=10/nodes=8/key=room-8        3.931m ±   7%        4.670m ± 29%    +18.80% (p=0.002 n=6)
+Chat/clients=10/nodes=8/key=user-8        24.12m ± 123%        25.86m ± 34%          ~ (p=0.589 n=6)
+Chat/clients=50/nodes=0/key=room-8        7.544m ±  14%       33.710m ± 39%   +346.85% (p=0.002 n=6)
+Chat/clients=50/nodes=0/key=user-8        8.102m ±  33%       42.640m ± 12%   +426.27% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=room-8        6.292m ±  34%       35.325m ± 30%   +461.42% (p=0.002 n=6)
+Chat/clients=50/nodes=1/key=user-8        4.798m ±  19%       38.546m ± 25%   +703.44% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=room-8        5.664m ±   9%       36.842m ± 21%   +550.48% (p=0.002 n=6)
+Chat/clients=50/nodes=2/key=user-8        16.16m ±  37%        70.83m ± 33%   +338.33% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=room-8        5.449m ±  20%       40.948m ±  9%   +651.46% (p=0.002 n=6)
+Chat/clients=50/nodes=4/key=user-8        20.33m ±  18%       100.47m ± 29%   +394.25% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=room-8        6.007m ±  13%       40.203m ±  9%   +569.29% (p=0.002 n=6)
+Chat/clients=50/nodes=8/key=user-8        34.24m ±  30%       110.81m ± 38%   +223.67% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=room-8       9.537m ± 132%      107.349m ± 28%  +1025.65% (p=0.002 n=6)
+Chat/clients=100/nodes=0/key=user-8       9.416m ±  57%       92.797m ± 13%   +885.49% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=room-8       9.711m ±  22%       89.999m ± 20%   +826.80% (p=0.002 n=6)
+Chat/clients=100/nodes=1/key=user-8       9.683m ±  32%       95.070m ± 15%   +881.82% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=room-8       8.755m ±  14%       94.552m ± 29%   +979.96% (p=0.002 n=6)
+Chat/clients=100/nodes=2/key=user-8       10.99m ±  78%        86.80m ± 42%   +689.45% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=room-8       8.917m ±  13%       81.526m ± 33%   +814.25% (p=0.002 n=6)
+Chat/clients=100/nodes=4/key=user-8       24.67m ±  51%       113.92m ± 45%   +361.78% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=room-8       9.705m ±  21%       97.540m ± 13%   +905.06% (p=0.002 n=6)
+Chat/clients=100/nodes=8/key=user-8       39.22m ±  42%       134.26m ± 36%   +242.32% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=room-8       39.40m ±  37%      1138.57m ± 11%  +2789.76% (p=0.002 n=6)
+Chat/clients=500/nodes=0/key=user-8       40.27m ±  68%      1167.80m ±  5%  +2799.69% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=room-8       33.61m ±  80%      1028.88m ± 15%  +2961.42% (p=0.002 n=6)
+Chat/clients=500/nodes=1/key=user-8       37.71m ±  31%      1082.06m ±  8%  +2769.64% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=room-8       38.37m ±  89%      1036.84m ± 13%  +2602.04% (p=0.002 n=6)
+Chat/clients=500/nodes=2/key=user-8       36.10m ±   8%      1165.30m ± 11%  +3127.98% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=room-8       36.56m ± 131%      1149.64m ±  4%  +3044.69% (p=0.002 n=6)
+Chat/clients=500/nodes=4/key=user-8       38.31m ±  56%      1072.66m ±  9%  +2700.14% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=room-8       40.30m ±  58%      1011.30m ±  5%  +2409.16% (p=0.002 n=6)
+Chat/clients=500/nodes=8/key=user-8       37.61m ±  10%      1013.01m ± 13%  +2593.58% (p=0.002 n=6)
+geomean                                   13.06m               81.45m         +523.42%
+
+Node count, chat-parallel
+                                        │   nodes-0    │               nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                        │    sec/op    │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │
+ChatSendParallel/clients=1/key=room-8     595.6µ ±  3%   756.7µ ±  2%  +27.05% (p=0.002 n=6)   742.6µ ±  1%  +24.68% (p=0.002 n=6)   771.5µ ±  7%  +29.52% (p=0.002 n=6)   762.9µ ±  1%  +28.08% (p=0.002 n=6)
+ChatSendParallel/clients=1/key=user-8     586.2µ ±  3%   748.0µ ±  1%  +27.61% (p=0.002 n=6)   755.4µ ±  4%  +28.86% (p=0.002 n=6)   768.7µ ±  2%  +31.13% (p=0.002 n=6)   764.5µ ±  1%  +30.42% (p=0.002 n=6)
+ChatSendParallel/clients=10/key=room-8    374.6µ ± 18%   359.5µ ±  9%        ~ (p=0.180 n=6)   353.8µ ±  6%   -5.54% (p=0.041 n=6)   353.7µ ±  8%   -5.57% (p=0.026 n=6)   352.9µ ±  7%        ~ (p=0.132 n=6)
+ChatSendParallel/clients=10/key=user-8    371.5µ ± 11%   355.7µ ±  8%   -4.25% (p=0.041 n=6)   461.2µ ± 12%  +24.15% (p=0.002 n=6)   504.6µ ± 18%  +35.83% (p=0.002 n=6)   513.1µ ± 14%  +38.11% (p=0.002 n=6)
+ChatSendParallel/clients=50/key=room-8    511.5µ ±  7%   464.7µ ±  7%   -9.14% (p=0.004 n=6)   468.2µ ± 10%   -8.46% (p=0.015 n=6)   447.4µ ± 14%  -12.52% (p=0.015 n=6)   463.5µ ±  8%   -9.37% (p=0.009 n=6)
+ChatSendParallel/clients=50/key=user-8    522.5µ ±  5%   456.7µ ±  3%  -12.58% (p=0.002 n=6)   509.0µ ±  9%        ~ (p=0.394 n=6)   608.9µ ± 16%  +16.53% (p=0.002 n=6)   737.9µ ± 15%  +41.24% (p=0.002 n=6)
+ChatSendParallel/clients=100/key=room-8   748.4µ ±  7%   701.7µ ±  5%   -6.24% (p=0.026 n=6)   712.2µ ±  6%   -4.83% (p=0.026 n=6)   719.5µ ±  3%        ~ (p=0.132 n=6)   710.2µ ±  3%   -5.10% (p=0.041 n=6)
+ChatSendParallel/clients=100/key=user-8   728.0µ ±  5%   693.6µ ± 10%        ~ (p=0.310 n=6)   763.1µ ±  3%   +4.82% (p=0.015 n=6)   799.7µ ±  8%   +9.85% (p=0.002 n=6)   979.4µ ±  4%  +34.53% (p=0.002 n=6)
+ChatSendParallel/clients=500/key=room-8   3.081m ±  4%   3.019m ±  3%        ~ (p=0.394 n=6)   3.049m ±  6%        ~ (p=0.818 n=6)   3.094m ±  5%        ~ (p=0.699 n=6)   3.038m ±  3%        ~ (p=0.589 n=6)
+ChatSendParallel/clients=500/key=user-8   3.050m ±  4%   3.103m ±  1%   +1.75% (p=0.009 n=6)   3.230m ±  4%   +5.90% (p=0.002 n=6)   3.397m ±  9%  +11.38% (p=0.002 n=6)   3.654m ±  8%  +19.82% (p=0.002 n=6)
+geomean                                   762.5µ         766.5µ         +0.52%                 806.7µ         +5.80%                 839.7µ        +10.12%                 880.1µ        +15.42%
+
+                                        │   nodes-0    │              nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                        │    RPC/s     │    RPC/s     vs base               │    RPC/s      vs base               │    RPC/s      vs base               │    RPC/s      vs base               │
+ChatSendParallel/clients=1/key=room-8     1.679k ±  3%   1.321k ± 2%  -21.29% (p=0.002 n=6)   1.347k ±  1%  -19.80% (p=0.002 n=6)   1.296k ±  7%  -22.78% (p=0.002 n=6)   1.311k ±  1%  -21.92% (p=0.002 n=6)
+ChatSendParallel/clients=1/key=user-8     1.706k ±  3%   1.337k ± 1%  -21.63% (p=0.002 n=6)   1.323k ±  3%  -22.42% (p=0.002 n=6)   1.301k ±  2%  -23.74% (p=0.002 n=6)   1.308k ±  1%  -23.30% (p=0.002 n=6)
+ChatSendParallel/clients=10/key=room-8    2.671k ± 15%   2.782k ± 8%        ~ (p=0.180 n=6)   2.826k ±  6%   +5.84% (p=0.041 n=6)   2.828k ±  7%   +5.88% (p=0.026 n=6)   2.837k ±  7%        ~ (p=0.132 n=6)
+ChatSendParallel/clients=10/key=user-8    2.692k ± 10%   2.812k ± 7%   +4.46% (p=0.041 n=6)   2.169k ± 10%  -19.43% (p=0.002 n=6)   1.982k ± 16%  -26.37% (p=0.002 n=6)   1.949k ± 12%  -27.60% (p=0.002 n=6)
+ChatSendParallel/clients=50/key=room-8    1.956k ±  6%   2.152k ± 7%  +10.05% (p=0.004 n=6)   2.136k ± 11%   +9.23% (p=0.015 n=6)   2.235k ± 12%  +14.29% (p=0.015 n=6)   2.158k ±  7%  +10.33% (p=0.009 n=6)
+ChatSendParallel/clients=50/key=user-8    1.914k ±  6%   2.189k ± 3%  +14.39% (p=0.002 n=6)   1.965k ±  8%        ~ (p=0.394 n=6)   1.643k ± 14%  -14.16% (p=0.002 n=6)   1.355k ± 18%  -29.21% (p=0.002 n=6)
+ChatSendParallel/clients=100/key=room-8   1.337k ±  7%   1.425k ± 5%   +6.58% (p=0.026 n=6)   1.404k ±  7%   +5.01% (p=0.026 n=6)   1.390k ±  3%        ~ (p=0.132 n=6)   1.409k ±  3%   +5.35% (p=0.041 n=6)
+ChatSendParallel/clients=100/key=user-8   1.374k ±  5%   1.442k ± 9%        ~ (p=0.310 n=6)   1.310k ±  3%   -4.62% (p=0.015 n=6)   1.251k ±  7%   -8.95% (p=0.002 n=6)   1.021k ±  4%  -25.69% (p=0.002 n=6)
+ChatSendParallel/clients=500/key=room-8    324.6 ±  4%    331.2 ± 3%        ~ (p=0.394 n=6)    328.0 ±  6%        ~ (p=0.818 n=6)    323.2 ±  5%        ~ (p=0.699 n=6)    329.1 ±  3%        ~ (p=0.513 n=6)
+ChatSendParallel/clients=500/key=user-8    327.9 ±  5%    322.3 ± 1%   -1.71% (p=0.009 n=6)    309.6 ±  4%   -5.57% (p=0.002 n=6)    294.4 ±  8%  -10.20% (p=0.002 n=6)    273.7 ±  8%  -16.53% (p=0.002 n=6)
+geomean                                   1.312k         1.305k        -0.53%                 1.240k         -5.49%                 1.191k         -9.19%                 1.136k        -13.36%
+
+                                        │   nodes-0    │               nodes-1                │                nodes-2                │                nodes-4                 │                nodes-8                │
+                                        │ rpc-p99-sec  │  rpc-p99-sec   vs base               │  rpc-p99-sec   vs base                │  rpc-p99-sec    vs base                │  rpc-p99-sec   vs base                │
+ChatSendParallel/clients=1/key=room-8     702.1µ ± 14%   1008.1µ ± 12%  +43.59% (p=0.002 n=6)    997.9µ ±  5%   +42.13% (p=0.002 n=6)   1052.3µ ±  12%   +49.89% (p=0.002 n=6)   1025.3µ ±  6%   +46.05% (p=0.002 n=6)
+ChatSendParallel/clients=1/key=user-8     696.2µ ± 16%    966.3µ ± 12%  +38.80% (p=0.002 n=6)    997.1µ ± 14%   +43.23% (p=0.002 n=6)   1037.0µ ±   4%   +48.95% (p=0.002 n=6)   1019.3µ ±  7%   +46.41% (p=0.002 n=6)
+ChatSendParallel/clients=10/key=room-8    5.392m ± 11%    6.578m ± 16%  +22.00% (p=0.015 n=6)    6.435m ± 12%   +19.33% (p=0.009 n=6)    6.116m ±  14%   +13.42% (p=0.009 n=6)    6.292m ±  6%   +16.69% (p=0.004 n=6)
+ChatSendParallel/clients=10/key=user-8    5.312m ± 14%    6.582m ± 10%  +23.91% (p=0.004 n=6)   15.448m ± 30%  +190.82% (p=0.002 n=6)   27.262m ±  75%  +413.25% (p=0.002 n=6)   22.209m ± 81%  +318.11% (p=0.002 n=6)
+ChatSendParallel/clients=50/key=room-8    4.668m ± 10%    5.144m ± 13%  +10.20% (p=0.015 n=6)    5.135m ± 10%   +10.01% (p=0.015 n=6)    5.183m ±  14%         ~ (p=0.065 n=6)    5.601m ±  5%   +19.98% (p=0.002 n=6)
+ChatSendParallel/clients=50/key=user-8    4.894m ± 11%    5.039m ± 11%        ~ (p=0.589 n=6)    7.178m ± 35%   +46.67% (p=0.002 n=6)   18.624m ± 121%  +280.52% (p=0.002 n=6)   30.003m ± 68%  +513.04% (p=0.002 n=6)
+ChatSendParallel/clients=100/key=room-8   5.844m ± 17%    7.089m ± 14%  +21.30% (p=0.004 n=6)    7.646m ± 12%   +30.83% (p=0.004 n=6)    7.337m ±  19%   +25.54% (p=0.009 n=6)    7.058m ± 13%   +20.76% (p=0.009 n=6)
+ChatSendParallel/clients=100/key=user-8   5.650m ± 20%    6.854m ± 15%  +21.32% (p=0.015 n=6)    8.935m ± 19%   +58.14% (p=0.002 n=6)   17.973m ±  26%  +218.10% (p=0.002 n=6)   22.568m ± 85%  +299.43% (p=0.002 n=6)
+ChatSendParallel/clients=500/key=room-8   22.04m ± 15%    33.88m ± 20%  +53.77% (p=0.002 n=6)    30.98m ± 28%   +40.58% (p=0.004 n=6)    31.90m ±   7%   +44.77% (p=0.002 n=6)    30.67m ± 11%   +39.18% (p=0.002 n=6)
+ChatSendParallel/clients=500/key=user-8   24.85m ± 20%    31.33m ± 16%  +26.08% (p=0.004 n=6)    33.74m ± 12%   +35.78% (p=0.002 n=6)    44.88m ±  14%   +80.58% (p=0.002 n=6)    44.28m ± 56%   +78.19% (p=0.002 n=6)
+geomean                                   4.745m          5.958m        +25.58%                  6.943m         +46.33%                  8.955m          +88.73%                  9.386m         +97.82%
+
+                                        │     nodes-0      │                 nodes-1                 │                 nodes-2                  │                 nodes-4                  │                 nodes-8                  │
+                                        │ delivery-p99-sec │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base                │ delivery-p99-sec  vs base                │ delivery-p99-sec  vs base                │
+ChatSendParallel/clients=1/key=room-8        918.3µ ±  13%      1187.6µ ±  4%  +29.32% (p=0.002 n=6)     1205.7µ ±   5%   +31.29% (p=0.002 n=6)     1221.7µ ±  10%   +33.03% (p=0.002 n=6)      1230.0µ ±  4%   +33.94% (p=0.002 n=6)
+ChatSendParallel/clients=1/key=user-8        937.1µ ±  12%      1162.1µ ±  3%  +24.02% (p=0.002 n=6)     1214.2µ ±  16%   +29.58% (p=0.002 n=6)     1241.6µ ±   5%   +32.49% (p=0.002 n=6)      1226.0µ ±  6%   +30.83% (p=0.002 n=6)
+ChatSendParallel/clients=10/key=room-8       7.446m ±  14%       6.990m ± 13%        ~ (p=0.093 n=6)      6.790m ±  12%    -8.82% (p=0.015 n=6)      6.539m ±  12%   -12.19% (p=0.009 n=6)       6.598m ±  7%   -11.39% (p=0.009 n=6)
+ChatSendParallel/clients=10/key=user-8       6.945m ±  16%       6.837m ± 10%        ~ (p=0.818 n=6)     15.614m ±  29%  +124.83% (p=0.002 n=6)     27.519m ±  75%  +296.27% (p=0.002 n=6)      22.882m ± 77%  +229.49% (p=0.002 n=6)
+ChatSendParallel/clients=50/key=room-8      10.401m ± 118%       8.514m ± 31%  -18.15% (p=0.026 n=6)      7.489m ±  18%   -28.00% (p=0.002 n=6)      8.259m ±  55%   -20.59% (p=0.041 n=6)       7.635m ± 29%   -26.59% (p=0.015 n=6)
+ChatSendParallel/clients=50/key=user-8      15.385m ±  16%       7.660m ± 25%  -50.21% (p=0.002 n=6)      9.868m ±  24%   -35.86% (p=0.002 n=6)     20.022m ± 118%         ~ (p=0.180 n=6)      31.529m ± 70%  +104.94% (p=0.002 n=6)
+ChatSendParallel/clients=100/key=room-8      23.25m ±  47%       17.82m ± 42%        ~ (p=0.240 n=6)      18.42m ±  23%         ~ (p=0.093 n=6)      20.16m ±  48%         ~ (p=0.589 n=6)       17.45m ± 23%         ~ (p=0.093 n=6)
+ChatSendParallel/clients=100/key=user-8      17.92m ±  41%       18.90m ± 61%        ~ (p=0.937 n=6)      13.48m ± 121%         ~ (p=0.394 n=6)      20.77m ±  24%         ~ (p=0.699 n=6)       27.23m ± 65%   +51.93% (p=0.002 n=6)
+ChatSendParallel/clients=500/key=room-8      76.29m ±  24%       66.48m ± 24%        ~ (p=0.485 n=6)      57.67m ±  36%         ~ (p=0.093 n=6)      65.20m ±  34%         ~ (p=0.394 n=6)       72.42m ± 24%         ~ (p=0.394 n=6)
+ChatSendParallel/clients=500/key=user-8      61.26m ±  62%       58.60m ± 89%        ~ (p=0.937 n=6)      52.75m ±  67%         ~ (p=0.394 n=6)      64.42m ±  34%         ~ (p=0.818 n=6)       67.81m ± 34%         ~ (p=0.818 n=6)
+geomean                                      10.33m              9.444m         -8.59%                    9.858m           -4.59%                    12.30m          +19.06%                     12.90m         +24.87%
+
+Node count, chat-processes
+                                         │   nodes-0   │               nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                         │   sec/op    │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │
+ChatSendProcesses/clients=1/key=room-8     588.1µ ± 1%   797.3µ ±  7%  +35.57% (p=0.002 n=6)   805.4µ ±  2%  +36.95% (p=0.002 n=6)   805.8µ ±  2%  +37.02% (p=0.002 n=6)   807.6µ ±  1%  +37.32% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     584.5µ ± 3%   805.2µ ±  6%  +37.76% (p=0.002 n=6)   801.6µ ±  3%  +37.15% (p=0.002 n=6)   804.4µ ±  3%  +37.61% (p=0.002 n=6)   812.1µ ±  5%  +38.93% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    379.8µ ± 3%   313.5µ ± 11%  -17.43% (p=0.002 n=6)   324.9µ ± 12%  -14.45% (p=0.002 n=6)   334.2µ ± 28%        ~ (p=0.065 n=6)   319.0µ ±  2%  -16.00% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8    376.2µ ± 5%   316.4µ ± 26%        ~ (p=0.065 n=6)   426.3µ ± 17%  +13.30% (p=0.002 n=6)   528.2µ ± 16%  +40.40% (p=0.002 n=6)   559.6µ ± 13%  +48.74% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    494.3µ ± 3%   441.5µ ±  8%  -10.69% (p=0.002 n=6)   440.3µ ±  8%  -10.93% (p=0.002 n=6)   461.9µ ±  4%   -6.54% (p=0.002 n=6)   450.0µ ±  8%   -8.97% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=user-8    514.3µ ± 4%   416.8µ ±  9%  -18.95% (p=0.002 n=6)   535.9µ ±  7%   +4.21% (p=0.041 n=6)   637.1µ ±  7%  +23.89% (p=0.002 n=6)   693.6µ ± 29%  +34.87% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   737.6µ ± 3%   691.8µ ± 10%        ~ (p=0.065 n=6)   680.2µ ±  6%   -7.78% (p=0.009 n=6)   684.0µ ±  5%   -7.27% (p=0.004 n=6)   682.7µ ±  4%   -7.45% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=user-8   712.4µ ± 4%   673.2µ ±  9%   -5.50% (p=0.041 n=6)   746.2µ ±  5%   +4.75% (p=0.015 n=6)   877.0µ ±  6%  +23.11% (p=0.002 n=6)   961.3µ ± 14%  +34.94% (p=0.002 n=6)
+ChatSendProcesses/clients=500/key=room-8   3.064m ± 2%   2.997m ±  4%        ~ (p=0.093 n=6)   3.180m ±  7%        ~ (p=0.132 n=6)   3.008m ±  5%        ~ (p=0.240 n=6)   3.051m ±  6%        ~ (p=0.699 n=6)
+ChatSendProcesses/clients=500/key=user-8   3.021m ± 4%   3.053m ±  2%        ~ (p=0.589 n=6)   3.135m ±  4%        ~ (p=0.093 n=6)   3.203m ±  5%   +6.03% (p=0.004 n=6)   3.398m ±  5%  +12.48% (p=0.002 n=6)
+geomean                                    755.7µ        741.0µ         -1.94%                 799.5µ         +5.80%                 849.0µ        +12.35%                 870.1µ        +15.14%
+
+                                         │   nodes-0   │               nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                         │    RPC/s    │    RPC/s      vs base               │    RPC/s      vs base               │    RPC/s      vs base               │    RPC/s      vs base               │
+ChatSendProcesses/clients=1/key=room-8     1.700k ± 1%   1.254k ±  7%  -26.23% (p=0.002 n=6)   1.242k ±  2%  -26.96% (p=0.002 n=6)   1.241k ±  2%  -27.02% (p=0.002 n=6)   1.238k ±  1%  -27.17% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     1.711k ± 3%   1.242k ±  6%  -27.41% (p=0.002 n=6)   1.248k ±  3%  -27.09% (p=0.002 n=6)   1.244k ±  3%  -27.32% (p=0.002 n=6)   1.232k ±  5%  -28.00% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    2.633k ± 3%   3.189k ± 10%  +21.14% (p=0.002 n=6)   3.079k ± 10%  +16.92% (p=0.002 n=6)   2.992k ± 22%        ~ (p=0.065 n=6)   3.135k ±  2%  +19.07% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8    2.658k ± 5%   3.160k ± 21%        ~ (p=0.058 n=6)   2.346k ± 14%  -11.74% (p=0.002 n=6)   1.893k ± 20%  -28.78% (p=0.002 n=6)   1.787k ± 11%  -32.77% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    2.023k ± 2%   2.266k ±  9%  +12.01% (p=0.002 n=6)   2.271k ±  7%  +12.26% (p=0.002 n=6)   2.167k ±  4%   +7.09% (p=0.002 n=6)   2.224k ±  7%   +9.91% (p=0.004 n=6)
+ChatSendProcesses/clients=50/key=user-8    1.946k ± 4%   2.401k ±  8%  +23.39% (p=0.002 n=6)   1.866k ±  7%   -4.09% (p=0.041 n=6)   1.569k ±  7%  -19.33% (p=0.002 n=6)   1.442k ± 22%  -25.88% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   1.355k ± 3%   1.446k ±  9%        ~ (p=0.065 n=6)   1.470k ±  6%   +8.45% (p=0.009 n=6)   1.462k ±  5%   +7.89% (p=0.006 n=6)   1.465k ±  4%   +8.08% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=user-8   1.403k ± 4%   1.486k ±  8%   +5.84% (p=0.035 n=6)   1.341k ±  5%   -4.45% (p=0.015 n=6)   1.141k ±  6%  -18.74% (p=0.002 n=6)   1.042k ± 13%  -25.75% (p=0.002 n=6)
+ChatSendProcesses/clients=500/key=room-8    326.4 ± 2%    333.7 ±  4%        ~ (p=0.084 n=6)    314.6 ±  8%        ~ (p=0.121 n=6)    332.4 ±  5%        ~ (p=0.221 n=6)    327.8 ±  5%        ~ (p=0.667 n=6)
+ChatSendProcesses/clients=500/key=user-8    331.0 ± 4%    327.5 ±  2%        ~ (p=0.558 n=6)    318.9 ±  4%        ~ (p=0.093 n=6)    312.2 ±  5%   -5.69% (p=0.004 n=6)    294.2 ±  5%  -11.12% (p=0.002 n=6)
+geomean                                    1.323k        1.350k         +1.99%                 1.251k         -5.48%                 1.178k        -10.98%                 1.150k        -13.12%
+
+                                         │   nodes-0    │               nodes-1               │                nodes-2                │                nodes-4                │                nodes-8                 │
+                                         │ rpc-p99-sec  │ rpc-p99-sec   vs base               │  rpc-p99-sec   vs base                │  rpc-p99-sec   vs base                │  rpc-p99-sec    vs base                │
+ChatSendProcesses/clients=1/key=room-8     680.4µ ± 12%   958.3µ ± 10%  +40.84% (p=0.002 n=6)    900.8µ ±  1%   +32.38% (p=0.002 n=6)    879.9µ ±  9%   +29.32% (p=0.002 n=6)    909.9µ ±   8%   +33.72% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     683.3µ ± 16%   874.9µ ± 17%  +28.04% (p=0.002 n=6)    904.3µ ±  5%   +32.34% (p=0.002 n=6)    906.9µ ±  6%   +32.71% (p=0.002 n=6)    960.9µ ±   6%   +40.62% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    5.489m ±  6%   3.416m ± 18%  -37.77% (p=0.002 n=6)    3.781m ± 34%   -31.10% (p=0.002 n=6)    3.645m ± 30%   -33.58% (p=0.002 n=6)    3.565m ±   7%   -35.04% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8    5.330m ± 19%   3.515m ± 20%  -34.04% (p=0.002 n=6)   11.455m ± 66%  +114.93% (p=0.002 n=6)   20.121m ± 37%  +277.53% (p=0.002 n=6)   23.570m ± 127%  +342.26% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    4.717m ±  9%   4.702m ± 21%        ~ (p=0.937 n=6)    5.119m ± 15%         ~ (p=0.589 n=6)    4.549m ± 22%         ~ (p=0.394 n=6)    4.780m ±  29%         ~ (p=0.937 n=6)
+ChatSendProcesses/clients=50/key=user-8    4.817m ± 12%   4.449m ± 21%        ~ (p=0.485 n=6)   14.357m ± 32%  +198.06% (p=0.002 n=6)   19.672m ± 19%  +308.39% (p=0.002 n=6)   33.239m ±  30%  +590.06% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   5.951m ± 13%   7.167m ± 11%  +20.44% (p=0.002 n=6)    6.848m ±  5%   +15.08% (p=0.002 n=6)    6.960m ± 31%   +16.96% (p=0.015 n=6)    6.743m ±  14%   +13.31% (p=0.026 n=6)
+ChatSendProcesses/clients=100/key=user-8   5.378m ±  7%   6.679m ± 26%  +24.17% (p=0.002 n=6)    9.774m ± 24%   +81.73% (p=0.002 n=6)   23.449m ± 57%  +335.98% (p=0.002 n=6)   37.553m ±  41%  +598.23% (p=0.002 n=6)
+ChatSendProcesses/clients=500/key=room-8   22.98m ± 23%   31.73m ± 13%  +38.09% (p=0.009 n=6)    32.09m ±  9%   +39.69% (p=0.002 n=6)    30.68m ± 11%   +33.52% (p=0.015 n=6)    28.28m ± 146%         ~ (p=0.065 n=6)
+ChatSendProcesses/clients=500/key=user-8   21.68m ± 11%   30.27m ± 21%  +39.59% (p=0.002 n=6)    33.13m ± 17%   +52.78% (p=0.002 n=6)    32.37m ± 48%   +49.30% (p=0.002 n=6)    33.21m ±  10%   +53.18% (p=0.002 n=6)
+geomean                                    4.669m         4.996m         +6.99%                  6.708m         +43.66%                  7.814m         +67.35%                  8.798m          +88.41%
+
+                                         │     nodes-0      │                 nodes-1                 │                 nodes-2                 │                 nodes-4                  │                 nodes-8                  │
+                                         │ delivery-p99-sec │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base                │ delivery-p99-sec  vs base                │
+ChatSendProcesses/clients=1/key=room-8        862.6µ ±  14%     1141.3µ ±  10%  +32.30% (p=0.002 n=6)     1103.0µ ±   5%  +27.87% (p=0.002 n=6)     1115.0µ ±   9%   +29.26% (p=0.002 n=6)     1134.1µ ±   4%   +31.48% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8        871.8µ ±  14%     1114.1µ ±  10%  +27.79% (p=0.002 n=6)     1116.2µ ±   5%  +28.04% (p=0.002 n=6)     1102.4µ ±   6%   +26.46% (p=0.002 n=6)     1137.4µ ±  14%   +30.47% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8       7.756m ±   4%      3.840m ±  17%  -50.49% (p=0.002 n=6)      4.184m ±  27%  -46.06% (p=0.002 n=6)      4.145m ±  23%   -46.56% (p=0.002 n=6)      4.024m ±   9%   -48.12% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8       7.775m ±  24%      4.126m ±  15%  -46.94% (p=0.002 n=6)     11.969m ±  61%  +53.94% (p=0.026 n=6)     20.572m ±  35%  +164.58% (p=0.002 n=6)     24.124m ± 123%  +210.27% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8       9.558m ±  24%      7.854m ±  55%        ~ (p=0.180 n=6)      7.652m ±  27%  -19.94% (p=0.026 n=6)      7.456m ±  17%   -21.99% (p=0.004 n=6)      7.713m ±  18%   -19.29% (p=0.009 n=6)
+ChatSendProcesses/clients=50/key=user-8      14.525m ±  27%      6.263m ±  18%  -56.88% (p=0.002 n=6)     16.614m ±  36%        ~ (p=0.589 n=6)     21.079m ±  17%   +45.12% (p=0.009 n=6)     34.418m ±  30%  +136.96% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8      22.03m ±  78%      18.54m ±  51%        ~ (p=0.589 n=6)      16.37m ±  29%        ~ (p=0.240 n=6)      16.47m ±  86%         ~ (p=0.394 n=6)      21.09m ±  22%         ~ (p=0.699 n=6)
+ChatSendProcesses/clients=100/key=user-8      17.13m ±  23%      15.77m ±  27%        ~ (p=0.699 n=6)      14.54m ±  96%        ~ (p=0.394 n=6)      26.63m ±  47%   +55.41% (p=0.015 n=6)      40.78m ±  40%  +138.02% (p=0.002 n=6)
+ChatSendProcesses/clients=500/key=room-8      65.18m ±  35%      55.88m ± 103%        ~ (p=0.937 n=6)      60.80m ± 120%        ~ (p=0.699 n=6)      64.40m ± 149%         ~ (p=0.589 n=6)      84.90m ±  27%   +30.26% (p=0.041 n=6)
+ChatSendProcesses/clients=500/key=user-8      74.03m ± 106%      70.28m ±  34%        ~ (p=0.589 n=6)      56.62m ±  78%        ~ (p=0.065 n=6)      72.59m ±  31%         ~ (p=0.699 n=6)      52.02m ±  17%   -29.73% (p=0.004 n=6)
+geomean                                       10.14m             8.046m         -20.63%                    9.567m          -5.63%                    11.29m          +11.41%                    12.89m          +27.11%
+
+Node count, chat-burst
+                                         │   nodes-0    │               nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                         │    sec/op    │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │    sec/op     vs base               │
+ChatSendProcesses/clients=1/key=room-8     578.3µ ±  1%   798.1µ ±  1%  +38.03% (p=0.002 n=6)   793.5µ ±  1%  +37.23% (p=0.002 n=6)   804.2µ ±  1%  +39.08% (p=0.002 n=6)   809.1µ ±  8%  +39.93% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     578.2µ ±  1%   797.4µ ±  2%  +37.91% (p=0.002 n=6)   799.2µ ±  3%  +38.22% (p=0.002 n=6)   791.6µ ±  5%  +36.91% (p=0.002 n=6)   818.2µ ±  2%  +41.50% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    361.0µ ±  3%   313.9µ ±  2%  -13.04% (p=0.002 n=6)   324.3µ ± 18%        ~ (p=0.065 n=6)   389.7µ ± 19%        ~ (p=0.065 n=6)   313.4µ ± 27%        ~ (p=0.093 n=6)
+ChatSendProcesses/clients=10/key=user-8    362.7µ ±  3%   368.6µ ± 14%        ~ (p=0.394 n=6)   428.9µ ±  6%  +18.25% (p=0.002 n=6)   528.2µ ±  8%  +45.61% (p=0.002 n=6)   530.9µ ±  9%  +46.37% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    370.0µ ± 15%   350.2µ ± 17%        ~ (p=0.093 n=6)   346.4µ ± 14%   -6.38% (p=0.041 n=6)   379.0µ ±  8%        ~ (p=0.937 n=6)   370.9µ ± 13%        ~ (p=0.818 n=6)
+ChatSendProcesses/clients=50/key=user-8    397.3µ ± 12%   357.9µ ±  6%   -9.93% (p=0.002 n=6)   458.4µ ±  4%  +15.37% (p=0.009 n=6)   481.7µ ± 13%  +21.23% (p=0.009 n=6)   508.3µ ± 19%  +27.94% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   530.9µ ± 14%   463.1µ ± 10%  -12.77% (p=0.026 n=6)   466.1µ ± 14%  -12.20% (p=0.026 n=6)   434.9µ ± 11%  -18.08% (p=0.004 n=6)   472.6µ ±  7%  -10.99% (p=0.026 n=6)
+ChatSendProcesses/clients=100/key=user-8   523.4µ ±  9%   470.6µ ±  7%  -10.07% (p=0.009 n=6)   462.9µ ±  9%  -11.55% (p=0.015 n=6)   502.4µ ± 15%        ~ (p=0.818 n=6)   572.7µ ± 17%   +9.42% (p=0.041 n=6)
+ChatSendProcesses/clients=500/key=room-8   2.298m ± 11%   2.087m ± 14%        ~ (p=0.132 n=6)   2.094m ± 13%        ~ (p=0.240 n=6)   2.318m ±  4%        ~ (p=0.818 n=6)   2.047m ±  5%  -10.91% (p=0.004 n=6)
+ChatSendProcesses/clients=500/key=user-8   2.356m ±  5%   2.186m ±  8%   -7.23% (p=0.041 n=6)   2.351m ± 11%        ~ (p=0.699 n=6)   2.166m ±  9%   -8.06% (p=0.015 n=6)   2.047m ± 13%  -13.11% (p=0.015 n=6)
+geomean                                    628.9µ         625.6µ         -0.54%                 656.5µ         +4.39%                 694.9µ        +10.49%                 687.4µ         +9.30%
+
+                                         │   nodes-0    │               nodes-1               │               nodes-2               │               nodes-4               │               nodes-8               │
+                                         │    RPC/s     │    RPC/s      vs base               │    RPC/s      vs base               │    RPC/s      vs base               │    RPC/s      vs base               │
+ChatSendProcesses/clients=1/key=room-8     1.730k ±  1%   1.252k ±  2%  -27.58% (p=0.002 n=6)   1.260k ±  1%  -27.12% (p=0.002 n=6)   1.244k ±  1%  -28.10% (p=0.002 n=6)   1.236k ±  8%  -28.53% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     1.730k ±  1%   1.254k ±  2%  -27.49% (p=0.002 n=6)   1.251k ±  3%  -27.67% (p=0.002 n=6)   1.263k ±  4%  -26.97% (p=0.002 n=6)   1.222k ±  2%  -29.31% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    2.770k ±  3%   3.186k ±  2%  +15.00% (p=0.002 n=6)   3.086k ± 15%        ~ (p=0.065 n=6)   2.568k ± 23%        ~ (p=0.065 n=6)   3.191k ± 21%        ~ (p=0.093 n=6)
+ChatSendProcesses/clients=10/key=user-8    2.757k ±  3%   2.713k ± 15%        ~ (p=0.394 n=6)   2.332k ±  6%  -15.45% (p=0.002 n=6)   1.895k ±  8%  -31.26% (p=0.002 n=6)   1.890k ±  9%  -31.46% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    2.703k ± 13%   2.856k ± 15%        ~ (p=0.093 n=6)   2.886k ± 12%   +6.81% (p=0.041 n=6)   2.645k ±  8%        ~ (p=0.937 n=6)   2.696k ± 12%        ~ (p=0.818 n=6)
+ChatSendProcesses/clients=50/key=user-8    2.517k ± 11%   2.795k ±  7%  +11.03% (p=0.002 n=6)   2.182k ±  4%  -13.31% (p=0.009 n=6)   2.077k ± 15%  -17.48% (p=0.009 n=6)   1.968k ± 16%  -21.83% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   1.884k ± 17%   2.160k ± 11%  +14.68% (p=0.017 n=6)   2.145k ± 16%  +13.85% (p=0.026 n=6)   2.300k ± 13%  +22.05% (p=0.004 n=6)   2.116k ±  6%  +12.34% (p=0.026 n=6)
+ChatSendProcesses/clients=100/key=user-8   1.911k ± 10%   2.125k ±  7%  +11.20% (p=0.009 n=6)   2.165k ±  9%  +13.29% (p=0.015 n=6)   1.990k ± 13%        ~ (p=0.818 n=6)   1.746k ± 20%   -8.61% (p=0.041 n=6)
+ChatSendProcesses/clients=500/key=room-8    435.1 ± 11%    479.2 ± 12%        ~ (p=0.132 n=6)    477.5 ± 11%        ~ (p=0.240 n=6)    431.4 ±  4%        ~ (p=0.818 n=6)    488.5 ±  5%  +12.25% (p=0.004 n=6)
+ChatSendProcesses/clients=500/key=user-8    424.7 ±  5%    457.8 ±  7%   +7.78% (p=0.041 n=6)    425.2 ± 13%        ~ (p=0.699 n=6)    461.6 ±  8%   +8.70% (p=0.015 n=6)    488.5 ± 11%  +15.02% (p=0.015 n=6)
+geomean                                    1.590k         1.599k         +0.54%                 1.524k         -4.19%                 1.440k         -9.46%                 1.455k         -8.48%
+
+                                         │   nodes-0    │               nodes-1               │               nodes-2                │                nodes-4                │                nodes-8                │
+                                         │ rpc-p99-sec  │ rpc-p99-sec   vs base               │  rpc-p99-sec   vs base               │  rpc-p99-sec   vs base                │  rpc-p99-sec   vs base                │
+ChatSendProcesses/clients=1/key=room-8     641.7µ ± 33%   909.6µ ±  8%  +41.74% (p=0.004 n=6)    894.8µ ±  8%  +39.44% (p=0.004 n=6)    935.6µ ±  4%   +45.80% (p=0.002 n=6)    926.3µ ± 22%   +44.34% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8     706.6µ ± 18%   918.9µ ± 11%  +30.05% (p=0.004 n=6)    928.6µ ±  7%  +31.42% (p=0.002 n=6)    944.1µ ±  9%   +33.62% (p=0.002 n=6)    964.9µ ±  6%   +36.55% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8    6.567m ± 15%   4.119m ±  5%  -37.28% (p=0.002 n=6)    4.328m ± 24%  -34.10% (p=0.002 n=6)    5.576m ± 21%   -15.10% (p=0.002 n=6)    4.413m ± 27%   -32.80% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8    6.642m ± 19%   5.059m ± 10%  -23.84% (p=0.004 n=6)   10.909m ± 53%  +64.24% (p=0.002 n=6)   26.373m ± 45%  +297.06% (p=0.002 n=6)   25.261m ± 36%  +280.32% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8    26.41m ± 18%   30.04m ± 34%        ~ (p=0.310 n=6)    30.70m ± 27%        ~ (p=0.818 n=6)    31.86m ± 21%   +20.64% (p=0.026 n=6)    38.14m ± 34%   +44.41% (p=0.026 n=6)
+ChatSendProcesses/clients=50/key=user-8    36.16m ± 16%   26.17m ± 32%  -27.62% (p=0.004 n=6)    69.73m ± 35%  +92.87% (p=0.002 n=6)    97.18m ± 27%  +168.78% (p=0.002 n=6)   110.12m ± 38%  +204.58% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   70.60m ± 42%   61.92m ± 22%        ~ (p=0.394 n=6)    61.79m ± 25%        ~ (p=0.485 n=6)    57.07m ± 28%         ~ (p=0.699 n=6)    70.05m ± 27%         ~ (p=0.937 n=6)
+ChatSendProcesses/clients=100/key=user-8   58.23m ± 34%   55.80m ± 47%        ~ (p=0.937 n=6)    64.83m ± 85%        ~ (p=0.310 n=6)   106.06m ± 55%   +82.13% (p=0.002 n=6)   130.99m ± 36%  +124.95% (p=0.002 n=6)
+ChatSendProcesses/clients=500/key=room-8   387.0m ± 26%   265.7m ± 63%        ~ (p=0.065 n=6)    217.1m ± 57%  -43.92% (p=0.009 n=6)    383.0m ± 31%         ~ (p=0.818 n=6)    258.7m ± 25%   -33.16% (p=0.004 n=6)
+ChatSendProcesses/clients=500/key=user-8   363.6m ± 31%   262.1m ± 71%        ~ (p=0.065 n=6)    310.1m ± 26%        ~ (p=0.589 n=6)    315.6m ± 25%         ~ (p=0.310 n=6)    252.5m ±  9%   -30.55% (p=0.009 n=6)
+geomean                                    20.13m         17.86m        -11.30%                  21.65m         +7.56%                  27.98m         +39.00%                  27.54m         +36.80%
+
+                                         │     nodes-0      │                 nodes-1                 │                 nodes-2                 │                 nodes-4                  │                 nodes-8                  │
+                                         │ delivery-p99-sec │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base                │ delivery-p99-sec  vs base                │
+ChatSendProcesses/clients=1/key=room-8         896.7µ ± 15%      1077.7µ ±  5%  +20.18% (p=0.002 n=6)      1095.5µ ±  8%  +22.17% (p=0.002 n=6)      1137.4µ ±  8%   +26.84% (p=0.002 n=6)      1147.3µ ± 18%   +27.95% (p=0.002 n=6)
+ChatSendProcesses/clients=1/key=user-8         885.6µ ± 14%      1114.8µ ±  8%  +25.89% (p=0.002 n=6)      1120.9µ ±  5%  +26.58% (p=0.002 n=6)      1146.7µ ±  7%   +29.49% (p=0.002 n=6)      1178.6µ ±  9%   +33.09% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=room-8        8.463m ± 10%       4.583m ±  4%  -45.85% (p=0.002 n=6)       4.705m ± 23%  -44.40% (p=0.002 n=6)       5.902m ± 21%   -30.26% (p=0.002 n=6)       4.744m ± 29%   -43.95% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8        8.020m ± 14%       5.448m ± 12%  -32.06% (p=0.002 n=6)      11.545m ± 51%  +43.95% (p=0.002 n=6)      26.611m ± 48%  +231.83% (p=0.002 n=6)      25.864m ± 34%  +222.50% (p=0.002 n=6)
+ChatSendProcesses/clients=50/key=room-8        36.40m ± 35%       41.15m ± 27%        ~ (p=0.485 n=6)       42.83m ± 25%        ~ (p=0.310 n=6)       45.77m ± 11%   +25.73% (p=0.041 n=6)       45.79m ± 12%   +25.79% (p=0.041 n=6)
+ChatSendProcesses/clients=50/key=user-8        45.48m ± 11%       42.35m ± 21%        ~ (p=0.132 n=6)       71.06m ± 31%  +56.26% (p=0.004 n=6)      100.76m ± 28%  +121.56% (p=0.002 n=6)      111.49m ± 37%  +145.16% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8      115.87m ± 23%      105.39m ± 13%        ~ (p=0.132 n=6)      113.87m ± 29%        ~ (p=0.240 n=6)       94.79m ± 21%         ~ (p=0.065 n=6)      110.07m ± 16%         ~ (p=0.394 n=6)
+ChatSendProcesses/clients=100/key=user-8       100.5m ± 23%       109.2m ± 10%        ~ (p=0.699 n=6)       100.8m ± 34%        ~ (p=0.818 n=6)       122.3m ± 36%         ~ (p=0.065 n=6)       144.6m ± 31%   +43.85% (p=0.041 n=6)
+ChatSendProcesses/clients=500/key=room-8        1.148 ± 11%        1.039 ± 14%        ~ (p=0.132 n=6)        1.046 ± 13%        ~ (p=0.240 n=6)        1.157 ±  4%         ~ (p=0.818 n=6)        1.021 ±  5%   -11.05% (p=0.004 n=6)
+ChatSendProcesses/clients=500/key=user-8        1.177 ±  5%        1.091 ±  8%   -7.24% (p=0.041 n=6)        1.174 ± 11%        ~ (p=0.699 n=6)        1.082 ±  9%    -8.05% (p=0.015 n=6)        1.022 ± 12%   -13.11% (p=0.015 n=6)
+geomean                                        32.71m             30.44m         -6.96%                     35.13m         +7.38%                     41.09m         +25.61%                     41.19m         +25.93%
+
+Node count, chat-disk
+                                         │    nodes-0    │              nodes-1               │               nodes-8                │
+                                         │    sec/op     │   sec/op     vs base               │    sec/op     vs base                │
+ChatSendProcesses/clients=10/key=room-8    5.005m ±   3%   4.974m ± 2%        ~ (p=0.310 n=6)   4.876m ± 10%         ~ (p=0.093 n=6)
+ChatSendProcesses/clients=10/key=user-8    2.020m ± 148%   4.875m ± 6%        ~ (p=0.240 n=6)   6.486m ± 10%  +221.16% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   5.094m ±   4%   4.891m ± 4%   -3.97% (p=0.041 n=6)   4.954m ±  2%         ~ (p=0.093 n=6)
+ChatSendProcesses/clients=100/key=user-8   4.356m ±  64%   4.971m ± 2%        ~ (p=0.394 n=6)   6.777m ±  6%   +55.56% (p=0.002 n=6)
+geomean                                    3.870m          4.927m       +27.33%                 5.708m         +47.50%
+
+                                         │   nodes-0    │              nodes-1              │              nodes-8               │
+                                         │    RPC/s     │   RPC/s     vs base               │    RPC/s     vs base               │
+ChatSendProcesses/clients=10/key=room-8    199.8 ±   3%   201.1 ± 2%        ~ (p=0.310 n=6)   205.1 ±  9%        ~ (p=0.104 n=6)
+ChatSendProcesses/clients=10/key=user-8    531.5 ±  62%   205.1 ± 6%        ~ (p=0.240 n=6)   154.2 ± 11%  -70.99% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   196.4 ±   4%   204.4 ± 4%   +4.13% (p=0.041 n=6)   201.8 ±  2%        ~ (p=0.093 n=6)
+ChatSendProcesses/clients=100/key=user-8   233.7 ± 172%   201.1 ± 2%        ~ (p=0.394 n=6)   147.6 ±  5%  -36.85% (p=0.002 n=6)
+geomean                                    264.2          202.9       -23.19%                 175.2        -33.70%
+
+                                         │   nodes-0    │                nodes-1                │                nodes-8                │
+                                         │ rpc-p99-sec  │  rpc-p99-sec   vs base                │  rpc-p99-sec   vs base                │
+ChatSendProcesses/clients=10/key=room-8    80.90m ± 13%   103.42m ± 12%   +27.84% (p=0.004 n=6)   100.11m ± 22%   +23.75% (p=0.002 n=6)
+ChatSendProcesses/clients=10/key=user-8    44.71m ± 70%    95.69m ± 47%  +114.03% (p=0.015 n=6)   385.77m ± 26%  +762.82% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8   78.97m ± 14%   102.75m ±  6%   +30.11% (p=0.002 n=6)    98.61m ±  8%   +24.87% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=user-8   72.43m ± 76%   101.86m ± 15%   +40.64% (p=0.002 n=6)   372.15m ± 17%  +413.83% (p=0.002 n=6)
+geomean                                    67.44m          100.9m         +49.58%                  194.0m        +187.70%
+
+                                         │     nodes-0      │                 nodes-1                 │                 nodes-8                  │
+                                         │ delivery-p99-sec │ delivery-p99-sec  vs base               │ delivery-p99-sec  vs base                │
+ChatSendProcesses/clients=10/key=room-8        91.56m ± 13%      111.22m ± 13%  +21.48% (p=0.002 n=6)      107.15m ± 18%   +17.03% (p=0.015 n=6)
+ChatSendProcesses/clients=10/key=user-8        53.24m ± 55%       99.70m ± 48%  +87.26% (p=0.015 n=6)      386.01m ± 26%  +624.98% (p=0.002 n=6)
+ChatSendProcesses/clients=100/key=room-8       93.14m ± 15%      112.28m ±  8%  +20.54% (p=0.004 n=6)      113.89m ±  7%   +22.27% (p=0.004 n=6)
+ChatSendProcesses/clients=100/key=user-8       90.50m ± 69%      118.19m ± 12%  +30.60% (p=0.002 n=6)      391.63m ± 12%  +332.73% (p=0.002 n=6)
+geomean                                        80.06m             110.1m        +37.56%                     207.2m        +158.85%
+
+Queue memory for one subscriber
+        │  values-64  │            pointers-64             │            pointers-512            │
+        │   sec/op    │   sec/op     vs base               │   sec/op     vs base               │
+Queue-8   497.0n ± 3%   184.4n ± 2%  -62.90% (p=0.000 n=8)   914.6n ± 6%  +84.03% (p=0.000 n=8)
+
+        │  values-64  │            pointers-64            │            pointers-512             │
+        │    B/op     │    B/op     vs base               │    B/op      vs base                │
+Queue-8   2416.0 ± 0%   624.0 ± 0%  -74.17% (p=0.000 n=8)   4976.0 ± 0%  +105.96% (p=0.000 n=8)
+
+        │ values-64  │          pointers-64          │         pointers-512          │
+        │ allocs/op  │ allocs/op   vs base           │ allocs/op   vs base           │
+Queue-8   2.000 ± 0%   2.000 ± 0%  ~ (p=1.000 n=8) ¹   2.000 ± 0%  ~ (p=1.000 n=8) ¹
+¹ all samples are equal
+
+Computation in separate processes
+                               │   nodes-0    │              nodes-1               │               nodes-2               │               nodes-4                │
+                               │    RPC/s     │    RPC/s     vs base               │    RPC/s      vs base               │    RPC/s      vs base                │
+ComputeProcesses/cpu=0-2          25.97k ± 0%   15.95k ± 1%  -38.59% (p=0.001 n=7)    15.35k ± 2%  -40.90% (p=0.001 n=7)    15.45k ± 1%   -40.49% (p=0.001 n=7)
+ComputeProcesses/cpu=10000-2      22.35k ± 2%   15.57k ± 2%  -30.36% (p=0.001 n=7)    15.40k ± 3%  -31.11% (p=0.001 n=7)    15.10k ± 6%   -32.45% (p=0.001 n=7)
+ComputeProcesses/cpu=25000-2      18.55k ± 1%   12.86k ± 1%  -30.71% (p=0.001 n=7)    15.40k ± 1%  -17.02% (p=0.001 n=7)    15.06k ± 3%   -18.84% (p=0.001 n=7)
+ComputeProcesses/cpu=50000-2     14.600k ± 1%   9.510k ± 1%  -34.86% (p=0.001 n=7)   15.155k ± 2%   +3.80% (p=0.001 n=7)   14.961k ± 3%    +2.47% (p=0.007 n=7)
+ComputeProcesses/cpu=75000-2     11.996k ± 1%   7.279k ± 1%  -39.32% (p=0.001 n=7)   13.508k ± 3%  +12.60% (p=0.001 n=7)   15.160k ± 3%   +26.38% (p=0.001 n=7)
+ComputeProcesses/cpu=100000-2    10.140k ± 1%   5.902k ± 0%  -41.79% (p=0.001 n=7)   11.383k ± 0%  +12.26% (p=0.001 n=7)   15.098k ± 2%   +48.90% (p=0.001 n=7)
+ComputeProcesses/cpu=250000-2     5.257k ± 1%   2.753k ± 0%  -47.63% (p=0.001 n=7)    5.521k ± 0%   +5.02% (p=0.001 n=7)   10.536k ± 1%  +100.42% (p=0.001 n=7)
+ComputeProcesses/cpu=500000-2     2.917k ± 1%   1.397k ± 0%  -52.11% (p=0.001 n=7)    2.911k ± 0%        ~ (p=0.246 n=7)    5.860k ± 0%  +100.89% (p=0.001 n=7)
+ComputeProcesses/cpu=1000000-2    1547.0 ± 0%    740.4 ± 0%  -52.14% (p=0.001 n=7)    1494.0 ± 1%   -3.43% (p=0.001 n=7)    3044.0 ± 1%   +96.77% (p=0.001 n=7)
+ComputeProcesses/cpu=2000000-2     797.0 ± 1%    390.7 ± 0%  -50.98% (p=0.001 n=7)     761.4 ± 2%   -4.47% (p=0.001 n=7)    1551.0 ± 0%   +94.60% (p=0.001 n=7)
+geomean                           7.175k        4.132k       -42.41%                  6.592k        -8.12%                  9.005k        +25.51%
+
+                               │   nodes-0    │               nodes-1               │               nodes-2               │               nodes-4               │
+                               │   p99-sec    │   p99-sec     vs base               │   p99-sec     vs base               │   p99-sec     vs base               │
+ComputeProcesses/cpu=0-2          1.917m ± 1%    2.530m ± 1%  +31.99% (p=0.001 n=7)    2.628m ± 2%  +37.12% (p=0.001 n=7)   2.662m ±  2%  +38.87% (p=0.001 n=7)
+ComputeProcesses/cpu=10000-2      2.085m ± 2%    2.582m ± 2%  +23.80% (p=0.001 n=7)    2.608m ± 2%  +25.05% (p=0.001 n=7)   2.669m ± 10%  +27.99% (p=0.001 n=7)
+ComputeProcesses/cpu=25000-2      2.308m ± 1%    2.633m ± 1%  +14.05% (p=0.001 n=7)    2.635m ± 1%  +14.14% (p=0.001 n=7)   2.694m ±  3%  +16.73% (p=0.001 n=7)
+ComputeProcesses/cpu=50000-2      2.660m ± 2%    2.963m ± 4%  +11.39% (p=0.001 n=7)    2.645m ± 3%        ~ (p=0.902 n=7)   2.688m ±  3%        ~ (p=0.383 n=7)
+ComputeProcesses/cpu=75000-2      3.063m ± 3%    3.256m ± 3%   +6.30% (p=0.001 n=7)    2.710m ± 7%  -11.53% (p=0.001 n=7)   2.629m ±  3%  -14.16% (p=0.001 n=7)
+ComputeProcesses/cpu=100000-2     3.456m ± 1%    3.588m ± 2%   +3.82% (p=0.001 n=7)    2.862m ± 1%  -17.17% (p=0.001 n=7)   2.636m ±  2%  -23.72% (p=0.001 n=7)
+ComputeProcesses/cpu=250000-2     6.467m ± 1%    6.746m ± 1%   +4.32% (p=0.001 n=7)    3.947m ± 2%  -38.96% (p=0.001 n=7)   3.095m ±  4%  -52.14% (p=0.001 n=7)
+ComputeProcesses/cpu=500000-2    11.875m ± 4%   12.913m ± 2%   +8.74% (p=0.001 n=7)    6.530m ± 4%  -45.01% (p=0.001 n=7)   4.216m ±  2%  -64.50% (p=0.001 n=7)
+ComputeProcesses/cpu=1000000-2   22.770m ± 1%   23.536m ± 1%   +3.37% (p=0.001 n=7)   12.486m ± 2%  -45.16% (p=0.001 n=7)   6.845m ±  4%  -69.94% (p=0.001 n=7)
+ComputeProcesses/cpu=2000000-2    45.57m ± 3%    44.52m ± 1%   -2.32% (p=0.017 n=7)    24.07m ± 1%  -47.19% (p=0.001 n=7)   13.09m ±  2%  -71.27% (p=0.001 n=7)
+geomean                           5.390m         5.936m       +10.13%                  4.424m       -17.93%                 3.648m        -32.33%
+
+Synthetic requests with a shared CPU budget
+                               │   nodes-0   │              nodes-1               │              nodes-2               │              nodes-4               │              nodes-8               │
+                               │    RPC/s    │    RPC/s     vs base               │    RPC/s     vs base               │    RPC/s     vs base               │    RPC/s     vs base               │
+WorkloadParallel/clients=1-8     9.934k ± 2%   4.243k ± 2%  -57.29% (p=0.001 n=7)   4.233k ± 3%  -57.39% (p=0.001 n=7)   4.280k ± 1%  -56.92% (p=0.001 n=7)   4.226k ± 1%  -57.46% (p=0.001 n=7)
+WorkloadParallel/clients=10-8    74.70k ± 3%   28.70k ± 1%  -61.59% (p=0.001 n=7)   31.21k ± 1%  -58.22% (p=0.001 n=7)   31.87k ± 1%  -57.33% (p=0.001 n=7)   32.65k ± 1%  -56.29% (p=0.001 n=7)
+WorkloadParallel/clients=50-8    80.62k ± 1%   34.86k ± 0%  -56.76% (p=0.001 n=7)   37.65k ± 1%  -53.29% (p=0.001 n=7)   37.39k ± 0%  -53.62% (p=0.001 n=7)   36.83k ± 3%  -54.31% (p=0.001 n=7)
+WorkloadParallel/clients=100-8   82.16k ± 1%   35.09k ± 1%  -57.30% (p=0.001 n=7)   37.85k ± 1%  -53.93% (p=0.001 n=7)   37.90k ± 1%  -53.87% (p=0.001 n=7)   37.46k ± 2%  -54.41% (p=0.001 n=7)
+WorkloadParallel/clients=500-8   75.20k ± 1%   31.16k ± 1%  -58.57% (p=0.001 n=7)   33.92k ± 0%  -54.89% (p=0.001 n=7)   34.08k ± 1%  -54.68% (p=0.001 n=7)   33.90k ± 1%  -54.91% (p=0.001 n=7)
+geomean                          51.71k        21.54k       -58.34%                 22.96k       -55.59%                 23.11k       -55.31%                 23.01k       -55.50%
+
+                               │   nodes-0   │               nodes-1                │               nodes-2                │               nodes-4                │                nodes-8                │
+                               │   p99-sec   │   p99-sec     vs base                │   p99-sec     vs base                │   p99-sec     vs base                │    p99-sec     vs base                │
+WorkloadParallel/clients=1-8     161.0µ ± 3%    525.1µ ± 7%  +226.20% (p=0.001 n=7)    485.8µ ± 5%  +201.78% (p=0.001 n=7)    489.1µ ± 7%  +203.83% (p=0.001 n=7)    451.1µ ± 11%  +180.24% (p=0.001 n=7)
+WorkloadParallel/clients=10-8    765.5µ ± 2%   1584.8µ ± 2%  +107.03% (p=0.001 n=7)   1548.2µ ± 1%  +102.25% (p=0.001 n=7)   1697.2µ ± 1%  +121.72% (p=0.001 n=7)   1758.0µ ±  1%  +129.66% (p=0.001 n=7)
+WorkloadParallel/clients=50-8    2.354m ± 1%    3.172m ± 1%   +34.76% (p=0.001 n=7)    3.483m ± 2%   +47.99% (p=0.001 n=7)    3.757m ± 1%   +59.65% (p=0.001 n=7)    3.961m ±  6%   +68.31% (p=0.001 n=7)
+WorkloadParallel/clients=100-8   4.333m ± 1%    4.951m ± 2%   +14.26% (p=0.001 n=7)    5.855m ± 2%   +35.11% (p=0.001 n=7)    6.560m ± 2%   +51.39% (p=0.001 n=7)    7.026m ±  5%   +62.14% (p=0.001 n=7)
+WorkloadParallel/clients=500-8   19.32m ± 3%    22.04m ± 8%   +14.05% (p=0.001 n=7)    27.43m ± 2%   +41.94% (p=0.001 n=7)    31.73m ± 2%   +64.20% (p=0.001 n=7)    35.05m ±  6%   +81.38% (p=0.001 n=7)
+geomean                          1.893m         3.104m        +63.99%                  3.348m        +76.90%                  3.652m        +92.94%                  3.782m         +99.82%

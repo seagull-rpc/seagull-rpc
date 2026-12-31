@@ -1,0 +1,16 @@
+---
+name: seagull-trace
+description: Trace a Seagull action from its UI handler through the generated client, contract, service, and module to its response or callback.
+---
+
+# Follow an action to its result
+
+1. Find the handler in the relevant `clients/apps/` directory. Identify the client and the operation it invokes.
+2. Check `seagull/clients.json` and the generated API. Locate the service and method, then confirm access in server code.
+3. Match request and response types in `contracts/` to the implementation under `internal/service/`. Follow its factory through the domain module and store. Check `internal/generated/dependencies.json` for node placement.
+4. In a Wails client, follow the generated binding to a registered local Go method. That method owns the workflow and calls the generated Go RPC client.
+5. Trace the result back to the view. Check responses, reverse RPC calls, queued events, and cancellation. Verify the behavior on a disconnect or session change.
+
+Use CodeGraphContext MCP to trace callers and callees. Check the checkout path and index freshness with `list_indexed_repositories`. Start with `find_code` on a specific symbol and follow direct calls with `analyze_code_relationships`. Across RPC, match the method name in the generated client and the server registration. Verify the path in source. Use source search and Go references when the graph is unavailable, stale, or missing an interface implementation.
+
+Report the chain with file paths, symbols, any process boundary, and a test that covers the action. Distinguish observed behavior from assumptions.

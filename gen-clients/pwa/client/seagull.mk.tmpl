@@ -1,0 +1,14 @@
+.PHONY: [[.Name]] [[.Name]]-ui
+NPM_DEPS ?= install
+[[if .SDKVersion]]# npm resolves the browser SDK even when installing another workspace.
+SEAGULL_NPM_REMOTE ?= --allow-remote=root
+[[end]]
+.NOTPARALLEL: [[.Name]]
+SERVER_TARGET := [[.Name]]
+
+[[.Name]]-ui:
+	npm --prefix clients $(NPM_DEPS) $(SEAGULL_NPM_REMOTE) -w apps/[[.Name]] -w shared --strict-peer-deps --no-audit --no-fund
+	npm --prefix clients run build -w apps/[[.Name]]
+
+[[.Name]]: generate [[.Name]]-ui
+	GOFLAGS="$(GOFLAGS) -tags=pwa" go tool seagull build

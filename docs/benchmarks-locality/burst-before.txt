@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/client
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkChatSendProcesses/clients=500/nodes=0/key=user-8         	--- FAIL: BenchmarkChatSendProcesses/clients=500/nodes=0/key=user-8
+    chat_parallel_benchmark_test.go:313: 494 errors; first: operation 187: websocket: close 1006 (abnormal closure): unexpected EOF
+BenchmarkChatSendProcesses/clients=500/nodes=1/key=user-8         	--- FAIL: BenchmarkChatSendProcesses/clients=500/nodes=1/key=user-8
+    chat_parallel_benchmark_test.go:313: 499 errors; first: operation 364: websocket: close 1006 (abnormal closure): unexpected EOF
+BenchmarkChatSendProcesses/clients=500/nodes=8/key=user-8         	--- FAIL: BenchmarkChatSendProcesses/clients=500/nodes=8/key=user-8
+    chat_parallel_benchmark_test.go:313: 499 errors; first: operation 84: websocket: close 1006 (abnormal closure): unexpected EOF
+--- FAIL: BenchmarkChatSendProcesses
+FAIL
+exit status 1
+FAIL	seagull_example/internal/client	103.719s
+FAIL

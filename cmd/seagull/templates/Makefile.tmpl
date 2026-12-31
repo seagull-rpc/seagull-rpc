@@ -1,0 +1,18 @@
+.DEFAULT_GOAL := build
+.PHONY: build server generate check
+.NOTPARALLEL: build
+
+SERVER_TARGET := server
+CLIENT_TARGETS :=
+include $(wildcard clients/apps/*/seagull.mk)
+
+build: $(SERVER_TARGET) $(CLIENT_TARGETS)
+
+server:
+	go tool seagull build
+
+generate:
+	go tool seagull generate
+
+check:
+	go tool seagull check

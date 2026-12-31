@@ -1,0 +1,101 @@
+                  │ before.stats │            after.stats             │
+                  │    sec/op    │   sec/op     vs base               │
+MonoSend128-8       403.6µ ±  2%   398.5µ ± 3%       ~ (p=0.143 n=12)
+IdleSend128-8       405.7µ ±  2%   400.5µ ± 2%       ~ (p=0.219 n=12)
+VideoSend128-8      409.4µ ±  2%   406.1µ ± 1%       ~ (p=0.478 n=12)
+ChatSend128-8       565.5µ ±  1%   562.5µ ± 1%       ~ (p=0.178 n=12)
+SeparateSend128-8   569.7µ ±  2%   557.6µ ± 3%       ~ (p=0.114 n=12)
+BothSend128-8       564.5µ ±  1%   564.1µ ± 1%       ~ (p=0.713 n=12)
+ReplicasSend128-8   566.2µ ±  1%   563.0µ ± 2%       ~ (p=0.443 n=12)
+BusySend128-8       403.1µ ±  3%   401.7µ ± 3%       ~ (p=0.347 n=12)
+PacedQUIC-8         16.67m ±  0%   16.66m ± 0%       ~ (p=0.514 n=12)
+WSToQUIC-8          3.565m ± 13%   3.445m ± 4%       ~ (p=0.093 n=6)
+WebRTCToQUIC-8      6.969m ± 11%   6.776m ± 5%       ~ (p=0.180 n=6)
+geomean             1.013m         1.001m       -1.21%
+
+                  │ before.stats │            after.stats             │
+                  │    RPC/s     │    RPC/s     vs base               │
+MonoSend128-8       2.478k ±  2%   2.510k ± 2%       ~ (p=0.139 n=12)
+IdleSend128-8       2.465k ±  2%   2.497k ± 2%       ~ (p=0.219 n=12)
+VideoSend128-8      2.442k ±  2%   2.462k ± 1%       ~ (p=0.451 n=12)
+ChatSend128-8       1.768k ±  1%   1.778k ± 1%       ~ (p=0.173 n=12)
+SeparateSend128-8   1.756k ±  2%   1.794k ± 3%       ~ (p=0.117 n=12)
+BothSend128-8       1.771k ±  1%   1.773k ± 1%       ~ (p=0.660 n=12)
+ReplicasSend128-8   1.766k ±  1%   1.776k ± 2%       ~ (p=0.451 n=12)
+BusySend128-8       2.481k ±  3%   2.490k ± 3%       ~ (p=0.347 n=12)
+PacedQUIC-8          60.00 ±  0%    60.03 ± 0%       ~ (p=0.716 n=12)
+WSToQUIC-8           280.5 ± 11%    290.3 ± 4%       ~ (p=0.093 n=6)
+WebRTCToQUIC-8       143.5 ± 10%    147.6 ± 5%       ~ (p=0.180 n=6)
+geomean              987.2          999.3       +1.22%
+
+                  │ before.stats  │            after.stats             │
+                  │  cpu-sec/op   │ cpu-sec/op   vs base               │
+MonoSend128-8        751.0µ ±  3%   741.8µ ± 4%       ~ (p=0.319 n=12)
+IdleSend128-8        757.4µ ±  3%   747.1µ ± 2%       ~ (p=0.478 n=12)
+VideoSend128-8       765.5µ ±  2%   765.1µ ± 1%       ~ (p=0.713 n=12)
+ChatSend128-8        988.8µ ±  2%   981.1µ ± 1%       ~ (p=0.443 n=12)
+SeparateSend128-8   1003.1µ ±  2%   975.3µ ± 4%       ~ (p=0.242 n=12)
+BothSend128-8        987.3µ ±  1%   988.5µ ± 1%       ~ (p=0.713 n=12)
+ReplicasSend128-8   1000.4µ ±  2%   992.0µ ± 3%       ~ (p=0.755 n=12)
+BusySend128-8        756.2µ ±  4%   757.7µ ± 4%       ~ (p=0.671 n=12)
+PacedQUIC-8          84.57m ±  2%   86.89m ± 1%  +2.74% (p=0.006 n=12)
+WSToQUIC-8           28.19m ± 12%   27.21m ± 3%       ~ (p=0.093 n=6)
+WebRTCToQUIC-8       55.64m ± 11%   54.08m ± 5%       ~ (p=0.180 n=6)
+geomean              2.637m         2.612m       -0.95%
+
+                  │ before.stats │            after.stats             │
+                  │   p95-sec    │   p95-sec    vs base               │
+MonoSend128-8        490.4µ ± 5%   470.9µ ± 4%       ~ (p=0.410 n=12)
+IdleSend128-8        490.7µ ± 5%   476.7µ ± 7%       ~ (p=0.242 n=12)
+VideoSend128-8       490.2µ ± 3%   499.8µ ± 3%       ~ (p=0.630 n=12)
+ChatSend128-8        720.2µ ± 8%   693.0µ ± 4%       ~ (p=0.242 n=12)
+SeparateSend128-8    709.8µ ± 4%   677.0µ ± 8%  -4.62% (p=0.045 n=12)
+BothSend128-8        702.4µ ± 3%   699.4µ ± 4%       ~ (p=1.000 n=12)
+ReplicasSend128-8    704.0µ ± 7%   707.4µ ± 5%       ~ (p=1.000 n=12)
+BusySend128-8        491.4µ ± 6%   496.4µ ± 5%       ~ (p=0.887 n=12)
+geomean              589.8µ        580.7µ       -1.55%
+
+                  │ before.stats  │             after.stats              │
+                  │     B/op      │     B/op       vs base               │
+MonoSend128-8       28.03Ki ±  0%   28.03Ki ±  0%       ~ (p=0.831 n=12)
+IdleSend128-8       28.02Ki ±  0%   28.04Ki ±  0%       ~ (p=0.124 n=12)
+VideoSend128-8      28.03Ki ±  0%   28.04Ki ±  0%  +0.05% (p=0.008 n=12)
+ChatSend128-8       43.29Ki ±  0%   43.30Ki ±  0%       ~ (p=0.068 n=12)
+SeparateSend128-8   43.29Ki ±  0%   43.30Ki ±  0%       ~ (p=0.325 n=12)
+BothSend128-8       43.27Ki ±  0%   43.30Ki ±  0%  +0.07% (p=0.018 n=12)
+ReplicasSend128-8   43.30Ki ±  0%   43.30Ki ±  0%       ~ (p=0.766 n=12)
+BusySend128-8       28.04Ki ±  0%   28.05Ki ±  0%       ~ (p=0.124 n=12)
+PacedQUIC-8         3.679Mi ±  0%   3.679Mi ±  0%       ~ (p=0.378 n=12)
+WSToQUIC-8          3.005Mi ± 18%   3.150Mi ± 27%       ~ (p=0.240 n=6)
+WebRTCToQUIC-8      5.039Mi ±  1%   5.063Mi ± 11%       ~ (p=0.589 n=6)
+geomean             126.2Ki         126.9Ki        +0.49%
+
+                  │ before.stats │             after.stats              │
+                  │  allocs/op   │  allocs/op   vs base                 │
+MonoSend128-8         390.0 ± 0%    390.0 ± 0%       ~ (p=0.478 n=12)
+IdleSend128-8         390.0 ± 0%    390.0 ± 0%       ~ (p=1.000 n=12)
+VideoSend128-8        390.0 ± 0%    390.0 ± 0%       ~ (p=0.590 n=12)
+ChatSend128-8         526.0 ± 0%    526.0 ± 0%       ~ (p=1.000 n=12) ¹
+SeparateSend128-8     526.0 ± 0%    526.0 ± 0%       ~ (p=1.000 n=12) ¹
+BothSend128-8         526.0 ± 0%    526.0 ± 0%       ~ (p=1.000 n=12) ¹
+ReplicasSend128-8     526.0 ± 0%    526.0 ± 0%       ~ (p=1.000 n=12)
+BusySend128-8         390.0 ± 0%    390.0 ± 0%       ~ (p=0.217 n=12)
+PacedQUIC-8          56.79k ± 0%   56.76k ± 0%       ~ (p=0.451 n=12)
+WSToQUIC-8           33.96k ± 2%   33.62k ± 1%       ~ (p=0.310 n=6)
+WebRTCToQUIC-8       68.52k ± 1%   67.12k ± 4%       ~ (p=0.394 n=6)
+geomean              1.642k        1.637k       -0.28%
+¹ all samples are equal
+
+               │ before.stats │             after.stats             │
+               │ rpc-p95-sec  │ rpc-p95-sec   vs base               │
+PacedQUIC-8      10.89m ± 23%   11.94m ± 12%       ~ (p=0.630 n=12)
+WSToQUIC-8       27.87m ± 10%   26.76m ± 14%       ~ (p=0.394 n=6)
+WebRTCToQUIC-8   61.89m ± 14%   58.46m ± 44%       ~ (p=0.065 n=6)
+geomean          26.58m         26.54m        -0.17%
+
+               │   before.stats   │               after.stats               │
+               │ delivery-p95-sec │ delivery-p95-sec  vs base               │
+PacedQUIC-8          32.43m ± 11%        32.96m ± 9%       ~ (p=0.514 n=12)
+WSToQUIC-8           42.34m ±  9%        40.90m ± 9%       ~ (p=0.065 n=6)
+WebRTCToQUIC-8       104.3m ± 16%        104.3m ± 4%       ~ (p=0.818 n=6)
+geomean              52.31m              52.00m       -0.59%

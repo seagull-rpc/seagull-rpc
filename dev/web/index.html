@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Seagull · Admin panel</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <div class="rail">
+    <a class="logo" href="#overview" aria-label="Seagull overview">
+      <svg viewBox="0 0 38 32" aria-hidden="true"><path d="M1 10Q12 9 18 16Q23 5 37 3Q28 8 21 23L17 25Q12 15 1 10Z"/><path d="M3 17Q9 18 14 24L12 28Z"/></svg>
+      Seagull
+    </a>
+    <nav aria-label="Admin panel">
+      <span class="nav-group">Monitoring</span>
+      <button id="overviewTab" title="Overview" data-view="overview" aria-controls="overview" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg><span>Overview</span></button>
+      <button id="tracesTab" title="Requests" data-view="traces" aria-controls="traces" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Requests</span></button>
+      <button id="stagesTab" title="Metrics" data-view="stages" aria-controls="stages" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/></svg><span>Metrics</span></button>
+      <button id="logsTab" title="Logs" data-view="logs" aria-controls="logs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg><span>Logs</span></button>
+      <span class="nav-group">Connections</span>
+      <button id="sessionsTab" title="Sessions" data-view="sessions" aria-controls="sessions" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a6 5 0 0 1 6-5h1a6 5 0 0 1 6 5v1M13 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0m4-3a3.5 3.5 0 0 1 0 6.5m1 3a5 5 0 0 1 3 5v1"/></svg><span>Sessions</span></button>
+      <button id="nodesTab" title="Nodes" data-view="nodes" aria-controls="nodes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm0 11h16a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Zm3-7.5h.1m0 11h.1"/></svg><span>Nodes</span></button>
+      <button id="keysTab" title="Key rotation" data-view="keys" aria-controls="keys" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10a5.5 5.5 0 1 1 1.5 1.5L11 15H8v3H5v3H2v-4Zm5-3h.1"/></svg><span>Key rotation</span></button>
+    </nav>
+    <div class="local">Local panel<code id="host"></code></div>
+  </div>
+  <header>
+    <h1 id="title">Overview</h1>
+    <div class="live"><span id="status" role="status">Connecting…</span><button id="live" title="Pause updates">Pause</button></div>
+  </header>
+  <main>
+    <div id="problem" role="alert" hidden></div>
+    <section id="overview" aria-label="System status"></section>
+    <section id="traces" class="screen" hidden>
+      <aside>
+        <div class="search">
+          <div class="line"><h3>Trace history</h3><span id="total"></span></div>
+          <input type="search" id="query" placeholder="Method, session, user, or ID" aria-label="Search by method, session, user, or ID">
+          <label><input type="checkbox" id="errors"> With errors</label>
+          <label><input type="checkbox" id="callbacks"> With reverse RPCs</label>
+        </div>
+        <div id="list" aria-label="Request list"></div>
+        <div id="limits" class="muted"></div>
+      </aside>
+      <article id="detail"></article>
+    </section>
+    <section id="stages" hidden>
+      <div id="counters"></div>
+      <div class="line"><h2>Request stages</h2><span id="updated"></span></div>
+      <p>Server and connected OTLP sources. Includes calls outside the trace sample.</p>
+      <div id="filters">
+        <label>Side<select id="side"></select></label>
+        <label>Channel<select id="channel"></select></label>
+        <label>Direction<select id="flow"></select></label>
+        <label>Sort by<select id="sort"><option value="TotalNS">Total time</option><option value="Mean">Mean time</option><option value="Count">Count</option><option value="MaxNS">Maximum</option></select></label>
+      </div>
+      <div class="scroll"><table><thead><tr><th>Stage</th><th>Path</th><th>Samples</th><th>Mean</th><th>p95 ≤</th><th>Max</th><th>Total</th><th>In → out</th></tr></thead><tbody id="metrics"></tbody></table></div>
+      <p class="note">p95 is the upper bound of a histogram bucket. Total time includes parallel work and can exceed elapsed time. Frame writes include socket writes. Waiting for a response includes remote execution.</p>
+    </section>
+    <section id="logs" hidden>
+      <div class="toolbar">
+        <input type="search" id="logQuery" placeholder="Message, method, session, or ID" aria-label="Search logs">
+        <select id="level" aria-label="Log level"><option value="">All levels</option><option value="ERROR">Errors</option><option value="WARN">Warnings</option><option value="INFO">Info</option><option value="DEBUG">Debug</option></select>
+        <select id="logSide" aria-label="Log source"><option value="">All sources</option></select>
+      </div>
+      <div id="logContent"></div>
+    </section>
+    <section id="sessions" hidden>
+      <div class="toolbar">
+        <input type="search" id="sessionQuery" placeholder="Session, user, role, or transport" aria-label="Search sessions">
+        <select id="sessionState" aria-label="Session state"><option value="">All states</option><option value="active">Active</option><option value="closed">Closed</option></select>
+      </div>
+      <div id="sessionContent"></div>
+    </section>
+    <section id="nodes" hidden></section>
+    <section id="keys" hidden></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+package rpc
+
+import "testing"
+
+func BenchmarkMethodAccess(b *testing.B) {
+	for _, tc := range []struct {
+		name string
+		rule string
+	}{{"exact", "Books.Read"}, {"service", "Books"}, {"denied", "Journal"}} {
+		b.Run(tc.name, func(b *testing.B) {
+			p := &Permission{Mode: PermissionAllowList, List: map[string]bool{tc.rule: true}}
+			e := NewEndpointWithPerm(nil, nil, p)
+			b.ReportAllocs()
+			for b.Loop() {
+				e.Allows("Books.Read")
+			}
+		})
+	}
+}

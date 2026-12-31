@@ -1,0 +1,16 @@
+---
+name: seagull-composition
+description: Set up Seagull service constructors, shared resources, embedded configuration, and node placement. Use when changing lifecycle or deployment.
+---
+
+# Construct a service
+
+Start in `internal/service/`. Follow `NewFactory(profile)` and the factory methods to the dependencies they construct. An empty profile selects the server. Application code owns the stores, their lifetimes, and the order in which they are closed.
+
+- Create a domain package with `go tool seagull module notes`. Pass it the interfaces it consumes. A shared factory field shares a resource within one process. Processes need a common store to share data.
+- Check `seagull.Load[T]` and the INI or JSON file in `seagull/config/` for embedded settings. Rebuild every affected binary when settings change.
+- To define a profile, declare `var _ = rpc.NewNode[Worker]("notes")` and embed `Worker` in each selected service. Keep server-owned services on the server with `rpc.ServerOnly`. An explicit remote dependency can add a network call. Review the generator's warnings.
+- Check `seagull.LoadServerKey()` on the server and `service.Factory.NodeServerKey()` on the node. The node credential is a separate secret. After planned rotation restart the server. After a trust reset rebuild and deploy all clients, servers, and nodes.
+- Exercise `Factory.Close` on shutdown and partial initialization. A lost reply leaves a write's outcome unknown. Use an application operation ID and explicit deduplication when a write may be retried.
+
+Run `go tool seagull generate`, inspect `internal/generated/dependencies.json`, and run `go tool seagull check`, `go test ./...`, and `go tool seagull build`. Check the affected service both locally and with its node connected.

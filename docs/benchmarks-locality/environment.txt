@@ -1,0 +1,14 @@
+Tue Dec 29 02:10:31 UTC 2026
+go version go1.27.5 linux/amd64
+v24.21.0
+524288
+Linux 7.3.10-TERRA x86_64
+CPU(s):                                  56
+Model name:                              Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+Core(s) per socket:                      14
+Socket(s):                               2
+CPU(s) scaling MHz:                      95%
+NUMA node(s):                            2
+MemTotal:       65818620 kB
+tmpfs
+ext4

@@ -1,0 +1,38 @@
+package server_test
+
+import (
+	"@MODULE@/internal/server"
+	"crypto/ed25519"
+	"crypto/rand"
+	"net/http/httptest"
+	"github.com/v-grabko1999/seagull-rpc/client"
+	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
+	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
+	"strings"
+	"testing"
+)
+
+func TestConnect(t *testing.T) {
+	// A project with node profiles creates a private authority on first use.
+	t.Chdir(t.TempDir())
+	pub, key, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h, stop, err := server.New(t.Context(), rotation.Signer{Key: key}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stop()
+	srv := httptest.NewServer(h)
+	defer srv.Close()
+	link := seagull.NewClient(seagull.ClientConfig{URL: "ws"+strings.TrimPrefix(srv.URL, "http")+"/rpc", Upgrade: "quic", SignPub: pub, KeyID: "local"})
+	c, err := client.New(link)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	if err := c.Start(t.Context(), client.Config{}); err != nil {
+		t.Fatal(err)
+	}
+}

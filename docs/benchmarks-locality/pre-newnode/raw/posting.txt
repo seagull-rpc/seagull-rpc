@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/modules/users
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkPostingAllowed-8   	   17790	     23089 ns/op	     911 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   18604	     22484 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   18192	     23872 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   18135	     23072 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   17643	     23521 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   18242	     23800 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   17534	     23845 ns/op	     900 B/op	      25 allocs/op
+BenchmarkPostingAllowed-8   	   18704	     22234 ns/op	     900 B/op	      25 allocs/op

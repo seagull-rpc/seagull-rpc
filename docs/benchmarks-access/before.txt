@@ -1,0 +1,56 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7281930	        47.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7409979	        48.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7530974	        48.88 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7461547	        48.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7366777	        50.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7168930	        51.06 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 6817418	        51.47 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 6688160	        53.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 6530619	        55.80 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7848055	        44.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7186198	        47.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7320711	        47.51 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7721629	        46.66 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7714605	        46.84 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7621354	        47.14 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7837876	        44.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7743405	        46.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7697064	        48.66 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkMethodAccess/exact-8         	 7630645	        45.74 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/service-8       	 7884786	        46.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMethodAccess/denied-8        	 7548260	        47.34 ns/op	       0 B/op	       0 allocs/op
+PASS

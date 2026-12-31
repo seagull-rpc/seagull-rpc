@@ -1,0 +1,6 @@
+Tue Dec 29 03:26:24 UTC 2026
+go version go1.27.5 linux/amd64
+v24.21.0
+Linux 7.3.10-TERRA x86_64
+ext4
+GOMAXPROCS=8 ROUNDS=24 BENCHTIME=500x

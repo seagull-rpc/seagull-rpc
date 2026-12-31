@@ -1,0 +1,6 @@
+{
+  "name": "native",
+  "language": "go",
+  "description": "Typed Go API for clients without a graphical interface",
+  "usage": "Use the generated Go API in your client. Register language drivers in `cmd/rpcgen`."
+}

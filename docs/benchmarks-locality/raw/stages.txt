@@ -1,0 +1,34 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/internal/diagnostics
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   33649	     10211 ns/op	 255.81 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34833	     10263 ns/op	 254.50 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34360	     10214 ns/op	 255.72 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   34962	     10275 ns/op	 254.20 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   35440	     10316 ns/op	 253.19 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackEncode-8         	   33903	     10458 ns/op	 249.76 MB/s	      2612 work-B	    8252 B/op	      10 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19736	     18153 ns/op	 143.88 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19518	     18171 ns/op	 143.75 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19831	     18219 ns/op	 143.37 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   20113	     17967 ns/op	 145.38 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19362	     18137 ns/op	 144.01 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/MessagePackDecode-8         	   19917	     18226 ns/op	 143.31 MB/s	      2612 work-B	   14872 B/op	     233 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14186	     25800 ns/op	 101.24 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14437	     25037 ns/op	 104.33 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14350	     24861 ns/op	 105.06 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14131	     25014 ns/op	 104.42 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   13784	     25764 ns/op	 101.38 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireEncode-8                	   14134	     25777 ns/op	 101.33 MB/s	      2612 work-B	   14336 B/op	      25 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13185	     27321 ns/op	  95.60 MB/s	      2612 work-B	   16645 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13448	     26789 ns/op	  97.50 MB/s	      2612 work-B	   16643 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13411	     26654 ns/op	  98.00 MB/s	      2612 work-B	   16643 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13530	     26927 ns/op	  97.00 MB/s	      2612 work-B	   16644 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13173	     27028 ns/op	  96.64 MB/s	      2612 work-B	   16645 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/WireDecode-8                	   13191	     26838 ns/op	  97.32 MB/s	      2612 work-B	   16644 B/op	      56 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6235	     59481 ns/op	  43.91 MB/s	      2612 work-B	   32187 B/op	      89 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6007	     59355 ns/op	  44.01 MB/s	      2612 work-B	   32196 B/op	      89 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6128	     58614 ns/op	  44.56 MB/s	      2612 work-B	   32189 B/op	      89 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    5822	     58434 ns/op	  44.70 MB/s	      2612 work-B	   32191 B/op	      89 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6060	     58558 ns/op	  44.61 MB/s	      2612 work-B	   32188 B/op	      89 allocs/op
+BenchmarkClientStages/records/4KiB/CodecRoundtrip-8            	    6475	     59134 ns/op	  44.17 MB/s	      2612 work-B	   32186 B/op	      89 allocs/op

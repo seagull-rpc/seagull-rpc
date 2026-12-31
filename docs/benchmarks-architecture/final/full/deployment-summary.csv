@@ -1,0 +1,11 @@
+phase,mode,binary,bytes,cli_build_ms,go_build_ms,ready_ms,rss_KiB,db_fds,count
+before,profiles,server,35141494.0,7808.994,1653.906,31.337,21432.0,1.0,7
+before,profiles,node-chat,26624723.0,7808.994,1608.519,19.718,19104.0,1.0,7
+before,profiles,node-video,28124198.0,7808.994,1591.239,16.672,20456.0,1.0,7
+before,profiles,node-chat-video,28230421.0,7808.994,1603.226,18.035,20540.0,1.0,7
+before,mono,server,34979415.0,2499.79,1631.991,28.048,21128.0,1.0,7
+after,profiles,server,35298197.0,7211.851,1573.034,29.216,21452.0,1.0,7
+after,profiles,node-chat,26949897.0,7211.851,1519.134,18.598,19616.0,1.0,7
+after,profiles,node-video,28465643.0,7211.851,1545.65,20.797,21188.0,1.0,7
+after,profiles,node-chat-video,28555759.0,7211.851,1525.926,19.025,21024.0,1.0,7
+after,mono,server,35142774.0,2130.825,1593.785,30.964,21128.0,1.0,7

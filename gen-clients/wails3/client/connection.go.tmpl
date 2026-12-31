@@ -1,0 +1,44 @@
+// Package desktop manages the connection and screen state for the Wails application.
+package desktop
+
+import (
+	"context"
+
+	clientapi "[[.Module]]/internal/generated/clients/[[.Name]]"
+	"[[.Module]]/seagull"
+	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
+	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
+	channel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
+)
+
+// Client combines the application API with its underlying RPC connection.
+type Client struct {
+	*clientapi.Client
+	conn *rpcclient.Client
+}
+
+// Dial connects to url using the server key embedded in this build.
+// The caller must keep ctx active and close the client when finished.
+func Dial(ctx context.Context, url string) (*Client, error) {
+	pub, err := seagull.ServerPublicKey()
+	if err != nil {
+		return nil, err
+	}
+	link := channel.NewClient(channel.ClientConfig{URL: url, Upgrade: "quic", KeyID: "local", SignPub: pub, KeyStore: rotation.FileStore{}})
+	c, err := rpcclient.New(link)
+	if err != nil {
+		return nil, err
+	}
+	if err = c.Start(ctx, rpcclient.Config{}); err != nil {
+		c.Close()
+		return nil, err
+	}
+	return &Client{conn: c, Client: clientapi.New(c)}, nil
+}
+
+// Done closes if the connection is lost or the client is closed.
+// A successful session reset leaves the connection available.
+func (c *Client) Done() <-chan struct{} { return c.conn.Disconnected() }
+
+// Close releases the connection and cancels outstanding calls.
+func (c *Client) Close() { c.conn.Close() }

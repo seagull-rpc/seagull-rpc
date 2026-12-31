@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: seagull_example/internal/modules/identity
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkLocalAuthorization-8   	 2714133	       160.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2679504	       157.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2658462	       159.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2420362	       177.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2638618	       158.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2580813	       164.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2667915	       158.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLocalAuthorization-8   	 2663041	       166.6 ns/op	       0 B/op	       0 allocs/op

@@ -1,0 +1,294 @@
+Chat.Send / mono / 1 caller
+
+Type: cpu
+Time: 2026-12-29 00:37:03 EET
+Duration: 8.36s, Total samples = 16.89s (202.13%)
+Showing nodes accounting for 8.65s, 51.21% of 16.89s total
+Dropped 685 nodes (cum <= 0.08s)
+Showing top 30 nodes out of 328
+      flat  flat%   sum%        cum   cum%
+     4.48s 26.52% 26.52%      4.48s 26.52%  internal/runtime/syscall/linux.Syscall6
+     0.89s  5.27% 31.79%      0.89s  5.27%  runtime.futex
+     0.32s  1.89% 33.69%      0.50s  2.96%  runtime.pcvalue
+     0.19s  1.12% 34.81%      0.65s  3.85%  runtime.stealWork
+     0.17s  1.01% 35.82%      0.19s  1.12%  runtime.findfunc
+     0.17s  1.01% 36.83%      0.52s  3.08%  runtime.lock2
+     0.17s  1.01% 37.83%      0.17s  1.01%  runtime.usleep
+     0.16s  0.95% 38.78%      0.43s  2.55%  runtime.scanObject
+     0.14s  0.83% 39.61%      2.44s 14.45%  runtime.findRunnable
+     0.14s  0.83% 40.44%      0.14s  0.83%  runtime.memmove
+     0.14s  0.83% 41.27%      0.21s  1.24%  runtime.tryDeferToSpanScan
+     0.13s  0.77% 42.04%      0.13s  0.77%  runtime.nextFreeFast (inline)
+     0.13s  0.77% 42.81%      0.17s  1.01%  runtime.step
+     0.12s  0.71% 43.52%      0.12s  0.71%  golang.org/x/crypto/blowfish.encryptBlock
+     0.11s  0.65% 44.17%      1.28s  7.58%  runtime.selectgo
+
+Type: alloc_space
+Time: 2026-12-29 00:37:11 EET
+Showing nodes accounting for 735.07MB, 91.28% of 805.31MB total
+Dropped 62 nodes (cum <= 4.03MB)
+Showing top 30 nodes out of 163
+      flat  flat%   sum%        cum   cum%
+  101.03MB 12.55% 12.55%   101.03MB 12.55%  bytes.growSlice
+   76.52MB  9.50% 22.05%    76.52MB  9.50%  crypto/internal/fips140/aes/gcm.sliceForAppend (inline)
+   64.53MB  8.01% 30.06%    64.53MB  8.01%  io.ReadAll
+   47.51MB  5.90% 35.96%    47.51MB  5.90%  github.com/vmihailenco/msgpack/v5.(*Decoder).readN
+   39.01MB  4.84% 40.81%    94.53MB 11.74%  seagull-rpc/lib/cryptRpc/internal/secureframe.(*Session).Seal
+   28.50MB  3.54% 44.34%    86.01MB 10.68%  seagull-rpc/lib/cryptRpc/internal/messagepack.UnmarshalLimitWithCompression
+   25.50MB  3.17% 47.51%    33.50MB  4.16%  go.opentelemetry.io/otel/internal/global.(*tracer).newSpan
+      25MB  3.10% 50.62%    40.50MB  5.03%  context.WithDeadlineCause
+      23MB  2.86% 53.47%       23MB  2.86%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).goContext
+   21.50MB  2.67% 56.14%   205.06MB 25.46%  seagull-rpc/lib/cryptRpc/internal/session.(*sessionCodec).add.func1
+   21.50MB  2.67% 58.81%    21.50MB  2.67%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).startReader.func1
+   20.01MB  2.48% 61.30%    20.01MB  2.48%  seagull-rpc/lib/cryptRpc/internal/compress.plainFrame (inline)
+   19.50MB  2.42% 63.72%    19.50MB  2.42%  reflect.unsafe_New
+   19.42MB  2.41% 66.13%    19.42MB  2.41%  seagull_example/internal/modules/room.(*Room).Add
+   18.50MB  2.30% 68.43%    18.50MB  2.30%  github.com/vmihailenco/msgpack/v5.(*Decoder).stringWithLen (inline)
+   17.50MB  2.17% 70.60%    55.51MB  6.89%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).Serve
+
+Type: delay
+Time: 2026-12-29 00:37:11 EET
+Showing nodes accounting for 35.63ms, 100% of 35.63ms total
+Dropped 376 nodes (cum <= 0.18ms)
+Showing top 30 nodes out of 81
+      flat  flat%   sum%        cum   cum%
+   33.07ms 92.79% 92.79%    33.07ms 92.79%  runtime.unlock (partial-inline)
+    2.11ms  5.93% 98.72%     2.13ms  5.96%  sync.(*Mutex).Unlock
+    0.46ms  1.28%   100%     0.46ms  1.28%  runtime._LostContendedRuntimeLock
+         0     0%   100%     0.62ms  1.73%  context.(*cancelCtx).Done
+         0     0%   100%     0.22ms  0.63%  database/sql.(*Rows).awaitDone
+         0     0%   100%     0.22ms  0.61%  database/sql.(*Rows).initContextClose.gowrap1
+         0     0%   100%     0.24ms  0.67%  go.opentelemetry.io/otel.Tracer
+         0     0%   100%     0.24ms  0.67%  go.opentelemetry.io/otel/internal/global.(*tracerProvider).Tracer
+         0     0%   100%     0.30ms  0.84%  runtime.(*mcache).prepareForSweep
+         0     0%   100%     0.19ms  0.55%  runtime.(*mcache).releaseAll
+         0     0%   100%     0.19ms  0.55%  runtime.(*mcentral).uncacheSpan
+         0     0%   100%     0.19ms  0.55%  runtime.(*mheap).freeSpan (inline)
+         0     0%   100%     0.19ms  0.55%  runtime.(*mheap).freeSpan.func1
+         0     0%   100%     0.20ms  0.55%  runtime.(*sweepLocked).sweep
+         0     0%   100%     0.26ms  0.72%  runtime.acquirep
+         0     0%   100%     0.26ms  0.73%  runtime.acquirepNoTrace
+
+Type: delay
+Time: 2026-12-29 00:37:11 EET
+Showing nodes accounting for 328.17s, 100% of 328.17s total
+Dropped 164 nodes (cum <= 1.64s)
+Showing top 30 nodes out of 57
+      flat  flat%   sum%        cum   cum%
+   165.86s 50.54% 50.54%    165.86s 50.54%  runtime.chanrecv1
+   162.31s 49.46%   100%    162.31s 49.46%  runtime.selectgo
+         0     0%   100%      8.35s  2.55%  database/sql.(*DB).connectionOpener
+         0     0%   100%      8.35s  2.55%  database/sql.OpenDB.gowrap1
+         0     0%   100%      8.36s  2.55%  main.main
+         0     0%   100%     16.56s  5.04%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%     16.56s  5.04%  net/http.(*Server).Serve.gowrap3
+         0     0%   100%      8.35s  2.54%  net/http.(*Transport).dialConn.gowrap3
+         0     0%   100%     16.56s  5.04%  net/http.(*conn).serve
+         0     0%   100%      8.35s  2.54%  net/http.(*persistConn).writeLoop
+         0     0%   100%     16.56s  5.04%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%     16.56s  5.04%  net/http.serverHandler.ServeHTTP
+         0     0%   100%      8.36s  2.55%  runtime.main
+         0     0%   100%      7.87s  2.40%  seagull-rpc/lib/cryptRpc/client.(*Client).Call
+         0     0%   100%     16.56s  5.05%  seagull-rpc/lib/cryptRpc/client.(*Client).Start.func1
+         0     0%   100%      7.87s  2.40%  seagull-rpc/lib/cryptRpc/client.(*Session).Call (inline)
+
+Chat.Send / separate / 1 caller
+
+Type: cpu
+Time: 2026-12-29 00:36:33 EET
+Duration: 5.86s, Total samples = 8.79s (149.97%)
+Showing nodes accounting for 4.63s, 52.67% of 8.79s total
+Dropped 552 nodes (cum <= 0.04s)
+Showing top 30 nodes out of 347
+      flat  flat%   sum%        cum   cum%
+     2.13s 24.23% 24.23%      2.13s 24.23%  internal/runtime/syscall/linux.Syscall6
+     0.57s  6.48% 30.72%      0.57s  6.48%  runtime.futex
+     0.13s  1.48% 32.20%      0.13s  1.48%  golang.org/x/crypto/blowfish.encryptBlock
+     0.13s  1.48% 33.67%      0.17s  1.93%  runtime.step
+     0.12s  1.37% 35.04%      0.29s  3.30%  runtime.stealWork
+     0.10s  1.14% 36.18%      0.71s  8.08%  runtime.selectgo
+     0.09s  1.02% 37.20%      0.30s  3.41%  runtime.pcvalue
+     0.09s  1.02% 38.23%      0.17s  1.93%  runtime.unlock2
+     0.09s  1.02% 39.25%      0.09s  1.02%  runtime.usleep
+     0.08s  0.91% 40.16%      0.27s  3.07%  runtime.adjustframe
+     0.08s  0.91% 41.07%      0.20s  2.28%  runtime.scanObject
+     0.07s   0.8% 41.87%      0.17s  1.93%  runtime.(*stkframe).getStackMap
+     0.07s   0.8% 42.66%      0.07s   0.8%  runtime.memclrNoHeapPointers
+     0.07s   0.8% 43.46%      0.10s  1.14%  runtime.tryDeferToSpanScan
+     0.07s   0.8% 44.25%      0.07s   0.8%  runtime.typePointers.next
+
+Type: alloc_space
+Time: 2026-12-29 00:36:39 EET
+Showing nodes accounting for 433.33MB, 91.11% of 475.60MB total
+Dropped 103 nodes (cum <= 2.38MB)
+Showing top 30 nodes out of 174
+      flat  flat%   sum%        cum   cum%
+   67.02MB 14.09% 14.09%    67.02MB 14.09%  bytes.growSlice
+   49.02MB 10.31% 24.40%    49.02MB 10.31%  io.ReadAll
+   41.01MB  8.62% 33.02%    41.01MB  8.62%  crypto/internal/fips140/aes/gcm.sliceForAppend (inline)
+   29.51MB  6.20% 39.23%    29.51MB  6.20%  github.com/vmihailenco/msgpack/v5.(*Decoder).readN
+   25.51MB  5.36% 44.59%    48.51MB 10.20%  seagull-rpc/lib/cryptRpc/internal/secureframe.(*Session).Seal
+   18.50MB  3.89% 48.48%    18.50MB  3.89%  seagull-rpc/lib/cryptRpc/internal/compress.plainFrame (inline)
+      15MB  3.15% 51.64%       17MB  3.57%  go.opentelemetry.io/otel/internal/global.(*tracer).newSpan
+   14.50MB  3.05% 54.69%   134.54MB 28.29%  seagull-rpc/lib/cryptRpc/internal/session.(*sessionCodec).add.func1
+      14MB  2.94% 57.63%       14MB  2.94%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).startReader.func1
+      13MB  2.73% 60.36%       13MB  2.73%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).goContext
+      13MB  2.73% 63.10%    80.02MB 16.83%  bytes.(*Buffer).grow
+   11.50MB  2.42% 65.52%   131.03MB 27.55%  seagull-rpc/lib/cryptRpc/internal/messagepack.MarshalWithCompression
+      11MB  2.31% 67.83%       11MB  2.31%  github.com/vmihailenco/msgpack/v5.(*Decoder).stringWithLen (inline)
+   10.50MB  2.21% 70.04%       12MB  2.52%  context.(*cancelCtx).propagateCancel
+   10.50MB  2.21% 72.24%    27.50MB  5.78%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).callContext
+    9.50MB  2.00% 74.24%       27MB  5.68%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).Serve
+
+Type: delay
+Time: 2026-12-29 00:36:39 EET
+Showing nodes accounting for 29ms, 100% of 29ms total
+Dropped 244 nodes (cum <= 0.14ms)
+Showing top 30 nodes out of 69
+      flat  flat%   sum%        cum   cum%
+   28.14ms 97.04% 97.04%    28.14ms 97.04%  runtime.unlock (partial-inline)
+    0.63ms  2.18% 99.22%     0.63ms  2.19%  sync.(*Mutex).Unlock
+    0.22ms  0.78%   100%     0.22ms  0.78%  runtime._LostContendedRuntimeLock
+         0     0%   100%     0.26ms   0.9%  bufio.(*Reader).Peek
+         0     0%   100%     0.26ms   0.9%  bufio.(*Reader).fill
+         0     0%   100%     0.26ms   0.9%  github.com/gorilla/websocket.(*Conn).NextReader
+         0     0%   100%     0.28ms  0.97%  github.com/gorilla/websocket.(*Conn).ReadMessage
+         0     0%   100%     0.26ms   0.9%  github.com/gorilla/websocket.(*Conn).advanceFrame
+         0     0%   100%     0.26ms   0.9%  github.com/gorilla/websocket.(*Conn).read
+         0     0%   100%     0.26ms   0.9%  internal/poll.(*FD).Read
+         0     0%   100%     0.30ms  1.03%  internal/poll.ignoringEINTRIO (inline)
+         0     0%   100%     0.26ms   0.9%  net.(*conn).Read
+         0     0%   100%     0.26ms   0.9%  net.(*netFD).Read
+         0     0%   100%     0.31ms  1.07%  runtime.(*mcache).prepareForSweep
+         0     0%   100%     0.26ms   0.9%  runtime.(*mcache).releaseAll
+         0     0%   100%     0.26ms   0.9%  runtime.(*mcentral).uncacheSpan
+
+Type: delay
+Time: 2026-12-29 00:36:39 EET
+Showing nodes accounting for 408.96s, 100% of 408.96s total
+Dropped 159 nodes (cum <= 2.04s)
+Showing top 30 nodes out of 70
+      flat  flat%   sum%        cum   cum%
+   207.60s 50.76% 50.76%    207.60s 50.76%  runtime.chanrecv1
+   201.37s 49.24%   100%    201.37s 49.24%  runtime.selectgo
+         0     0%   100%      5.86s  1.43%  database/sql.(*DB).connectionOpener
+         0     0%   100%      5.86s  1.43%  database/sql.OpenDB.gowrap1
+         0     0%   100%      5.87s  1.43%  main.main
+         0     0%   100%     22.99s  5.62%  net/http.(*ServeMux).ServeHTTP
+         0     0%   100%     22.99s  5.62%  net/http.(*Server).Serve.gowrap3
+         0     0%   100%      5.85s  1.43%  net/http.(*Transport).dialConn.gowrap3
+         0     0%   100%     22.99s  5.62%  net/http.(*conn).serve
+         0     0%   100%      5.85s  1.43%  net/http.(*persistConn).writeLoop
+         0     0%   100%     22.99s  5.62%  net/http.HandlerFunc.ServeHTTP
+         0     0%   100%     22.99s  5.62%  net/http.serverHandler.ServeHTTP
+         0     0%   100%      5.87s  1.43%  runtime.main
+         0     0%   100%      5.75s  1.41%  seagull-rpc/lib/cryptRpc/client.(*Client).Call
+         0     0%   100%     22.99s  5.62%  seagull-rpc/lib/cryptRpc/client.(*Client).Start.func1
+         0     0%   100%      5.75s  1.41%  seagull-rpc/lib/cryptRpc/client.(*Session).Call (inline)
+
+Bench.Run / 128 B / 8 nodes / 100 clients
+
+Type: cpu
+Time: 2026-12-29 00:45:22 EET
+Duration: 7.17s, Total samples = 54.77s (763.37%)
+Showing nodes accounting for 29.35s, 53.59% of 54.77s total
+Dropped 823 nodes (cum <= 0.27s)
+Showing top 35 nodes out of 269
+      flat  flat%   sum%        cum   cum%
+    12.55s 22.91% 22.91%     12.55s 22.91%  internal/runtime/syscall/linux.Syscall6
+     1.59s  2.90% 25.82%      3.73s  6.81%  runtime.pcvalue
+     1.21s  2.21% 28.03%      1.66s  3.03%  runtime.step
+     1.06s  1.94% 29.96%      1.79s  3.27%  runtime.tryDeferToSpanScan
+     0.83s  1.52% 31.48%      0.83s  1.52%  runtime.memmove
+     0.80s  1.46% 32.94%      5.11s  9.33%  runtime.selectgo
+     0.75s  1.37% 34.31%      0.83s  1.52%  runtime.findfunc
+     0.59s  1.08% 35.38%      2.55s  4.66%  runtime.(*unwinder).resolveInternal
+     0.54s  0.99% 36.37%      2.50s  4.56%  runtime.(*stkframe).getStackMap
+     0.54s  0.99% 37.36%      2.05s  3.74%  runtime.lock2
+     0.54s  0.99% 38.34%      1.50s  2.74%  runtime.scanObjectsSmall
+     0.51s  0.93% 39.27%      1.01s  1.84%  runtime.unlock2
+     0.50s  0.91% 40.19%      0.50s  0.91%  runtime.spanClass.sizeclass (inline)
+     0.47s  0.86% 41.04%      0.47s  0.86%  crypto/internal/fips140/aes/gcm.gcmAesEnc
+     0.45s  0.82% 41.87%      0.45s  0.82%  runtime.readvarint (inline)
+
+Type: alloc_space
+Time: 2026-12-29 00:45:29 EET
+Showing nodes accounting for 5.41GB, 98.25% of 5.51GB total
+Dropped 114 nodes (cum <= 0.03GB)
+Showing top 35 nodes out of 124
+      flat  flat%   sum%        cum   cum%
+    1.08GB 19.65% 19.65%     1.08GB 19.65%  bytes.growSlice
+    0.59GB 10.74% 30.39%     0.59GB 10.74%  crypto/internal/fips140/aes/gcm.sliceForAppend (inline)
+    0.52GB  9.43% 39.82%     0.52GB  9.43%  io.ReadAll
+    0.40GB  7.21% 47.03%     0.40GB  7.21%  github.com/vmihailenco/msgpack/v5.(*Decoder).readN
+    0.29GB  5.34% 52.37%     0.65GB 11.75%  seagull-rpc/lib/cryptRpc/internal/secureframe.(*Session).Seal
+    0.24GB  4.29% 56.66%     0.24GB  4.29%  seagull-rpc/lib/cryptRpc/internal/compress.plainFrame (inline)
+    0.17GB  3.01% 59.67%     1.64GB 29.71%  seagull-rpc/lib/cryptRpc/internal/session.(*sessionCodec).add.func1
+    0.16GB  2.97% 62.64%     0.21GB  3.86%  go.opentelemetry.io/otel/internal/global.(*tracer).newSpan
+    0.16GB  2.85% 65.49%     0.38GB  6.90%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).Serve
+    0.15GB  2.78% 68.27%     0.15GB  2.80%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).startReader.func1
+    0.14GB  2.49% 70.76%     0.65GB 11.81%  seagull-rpc/lib/cryptRpc/internal/messagepack.UnmarshalLimitWithCompression
+    0.13GB  2.33% 73.09%     0.13GB  2.33%  seagull-rpc/lib/cryptRpc/rpc.(*Endpoint).goContext
+    0.12GB  2.23% 75.32%     1.85GB 33.53%  seagull-rpc/lib/cryptRpc/internal/messagepack.MarshalWithCompression
+    0.12GB  2.22% 77.55%     0.12GB  2.22%  reflect.unsafe_New
+    0.12GB  2.13% 79.68%     1.20GB 21.78%  bytes.(*Buffer).grow
+    0.11GB  2.06% 81.73%     0.11GB  2.06%  github.com/vmihailenco/msgpack/v5.readN
+
+Type: delay
+Time: 2026-12-29 00:45:29 EET
+Showing nodes accounting for 7.82s, 100% of 7.82s total
+Dropped 453 nodes (cum <= 0.04s)
+Showing top 35 nodes out of 47
+      flat  flat%   sum%        cum   cum%
+     7.28s 93.11% 93.11%      7.29s 93.12%  sync.(*Mutex).Unlock (partial-inline)
+     0.54s  6.88%   100%      0.54s  6.88%  runtime.unlock (partial-inline)
+         0     0%   100%      0.16s  2.10%  context.(*cancelCtx).Done
+         0     0%   100%      2.72s 34.81%  go.opentelemetry.io/otel.Tracer
+         0     0%   100%      2.72s 34.81%  go.opentelemetry.io/otel/internal/global.(*tracerProvider).Tracer
+         0     0%   100%      0.27s  3.49%  runtime.findRunnable
+         0     0%   100%      0.06s  0.75%  runtime.forEachP (inline)
+         0     0%   100%      0.06s  0.75%  runtime.forEachP.func1
+         0     0%   100%      0.06s  0.75%  runtime.forEachPInternal
+         0     0%   100%      0.06s  0.74%  runtime.gcAssistAlloc
+         0     0%   100%      0.07s  0.88%  runtime.gcMarkDone
+         0     0%   100%      0.15s  1.91%  runtime.gcstopm
+         0     0%   100%      0.05s  0.68%  runtime.goexit0
+         0     0%   100%      0.12s  1.49%  runtime.gopreempt_m (inline)
+         0     0%   100%      0.12s  1.52%  runtime.goschedImpl
+         0     0%   100%      0.06s  0.74%  runtime.mallocgc
+
+Type: delay
+Time: 2026-12-29 00:45:29 EET
+Showing nodes accounting for 11878.13s, 99.89% of 11891.38s total
+Dropped 136 nodes (cum <= 59.46s)
+      flat  flat%   sum%        cum   cum%
+  6464.40s 54.36% 54.36%   6464.40s 54.36%  runtime.selectgo
+  5413.73s 45.53% 99.89%   5413.73s 45.53%  runtime.chanrecv1
+         0     0% 99.89%    766.21s  6.44%  net/http.(*Server).Serve.gowrap3
+         0     0% 99.89%    766.21s  6.44%  net/http.(*conn).serve
+         0     0% 99.89%    766.21s  6.44%  net/http.HandlerFunc.ServeHTTP
+         0     0% 99.89%    766.21s  6.44%  net/http.serverHandler.ServeHTTP
+         0     0% 99.89%    690.96s  5.81%  seagull-rpc/lib/cryptRpc/client.(*Client).Call
+         0     0% 99.89%    766.31s  6.44%  seagull-rpc/lib/cryptRpc/client.(*Client).Start.func1
+         0     0% 99.89%    690.96s  5.81%  seagull-rpc/lib/cryptRpc/client.(*Session).Call (inline)
+         0     0% 99.89%    434.26s  3.65%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).RegisterRouted.func1
+         0     0% 99.89%    434.26s  3.65%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).dispatch
+         0     0% 99.89%    690.96s  5.81%  seagull-rpc/lib/cryptRpc/cluster.runBenchWorkload.func1
+         0     0% 99.89%    690.96s  5.81%  seagull-rpc/lib/cryptRpc/cluster.runBenchWorkload.gowrap1
+         0     0% 99.89%   1498.13s 12.60%  seagull-rpc/lib/cryptRpc/internal/session.(*Engine).start.func1
+         0     0% 99.89%   1532.49s 12.89%  seagull-rpc/lib/cryptRpc/internal/session.(*Engine).start.func2
+         0     0% 99.89%   1532.39s 12.89%  seagull-rpc/lib/cryptRpc/internal/session.(*Engine).start.func3
+         0     0% 99.89%   1483.67s 12.48%  seagull-rpc/lib/cryptRpc/internal/session.(*sessionCodec).ReadMessage
+
+Gateway contributions to contention and CPU (cumulative) for 8 nodes / 100 clients
+Type: delay
+      flat  flat%   sum%        cum   cum%
+         0     0% 93.11%      4.92s 62.83%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).RegisterRouted.func1
+         0     0% 93.11%      4.92s 62.83%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).dispatch
+         0     0% 93.11%      2.96s 37.83%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).reserve
+         0     0% 93.11%      1.38s 17.66%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).release
+         0     0% 93.11%      1.38s 17.66%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).dispatch.deferwrap1
+Type: cpu
+      flat  flat%   sum%        cum   cum%
+     0.02s 0.037% 32.12%      3.21s  5.86%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).RegisterRouted.func1
+     0.04s 0.073% 32.19%      3.19s  5.82%  seagull-rpc/lib/cryptRpc/cluster.(*Gateway).dispatch

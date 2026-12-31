@@ -1,0 +1,23 @@
+# Shared client files
+
+Keep application-specific code in `clients/apps/<name>/`. Place reusable files under `clients/shared/`.
+
+| Directory | Contents |
+| --- | --- |
+| `src/` | Components, presentation state, and formatting |
+| `assets/` | Logos, icons, images, and fonts |
+| `data/` | Public reference data, dictionaries, and other static resources |
+
+Vue clients import these files through the local `@app/shared` package.
+
+```ts
+import logo from '@app/shared/assets/logo.svg'
+import app from '@app/shared/data/app.json'
+import ThemeSwitch from '@app/shared/src/components/ThemeSwitch.vue'
+```
+
+Group shared Go code by purpose, for example `@MODULE@/clients/shared/format`. To embed assets, place a Go file under `clients/shared/` and select the required files with `go:embed`.
+
+Keep shared components independent of individual clients. Each client owns its generated API, connection, and Wails bindings. Pass data and actions into the component.
+
+Client resources are visible to users. Keep secrets and restricted data on the server. Test changes in every application that consumes the shared files.

@@ -1,0 +1,13 @@
+series,package,benchmark,trials,sum_N,N,ns/op,B/op,allocs/op,RPC/s,p50-ns,p95-ns,p99-ns,hops/op,cpu-ns/op,heap-B,goroutines,db-conns,callbacks/op
+disk-g1,seagull_example/test/benchmarks,BenchmarkMatched/ram/mono-8,24,12000,500,106152.5,10792,120,9421.5,101011,134427.5,167813,2,137536,3210228,22,0,0
+disk-g1,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/mono-8,24,12000,500,5018782.5,15786.5,234,199.25,4899671,5451375,5658636,2,749965,1131048,23,1,0
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/ram/mono-8,24,12000,500,107301,11184,115,9320.5,102404,136589,177763,2,143309,1199660,22,0,0
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/ram/chat-callback-8,24,12000,500,358579.5,37720.5,372,2789,345780.5,419272.5,669416,6,476376,2326560,41,0,1
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/ram/auth-chat-8,24,12000,500,579216.5,54343,591,1726.5,562968,660139,1013698,10,772180,1866104,60,0,2
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/mono-8,24,12000,500,4981381,16117.5,229,200.75,4871478.5,5380289,5700405,2,754147,1972732,23,1,0
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/chat-callback-8,24,12000,500,5353848.5,42567,486,186.8,5249175,5824870,6279813,6,1223968,2015356,42,1,1
+disk-g2,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/auth-chat-8,24,12000,500,5602438.5,59530.5,707,178.5,5497304.5,6089066.5,6438408.5,10,1573377,1905520,61,1,2
+disk-g3,seagull_example/test/benchmarks,BenchmarkMatched/ram/mono-8,24,12000,500,106593.5,11185,115,9382.5,101569.5,134525.5,172548,2,142143,3270004,22,0,0
+disk-g3,seagull_example/test/benchmarks,BenchmarkMatched/ram/local-tree-8,24,12000,500,233845,25356.5,246,4277,225366,275058.5,419704.5,4,310120,1554288,41,0,0
+disk-g3,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/mono-8,24,12000,500,4990921.5,16166,229,200.35,4875806.5,5425389,5683227,2,760325,1997952,23,1,0
+disk-g3,seagull_example/test/benchmarks,BenchmarkMatched/sqlite/local-tree-8,24,12000,500,5177425,30225,360,193.15,5045424.5,5573049.5,5893223.5,4,962671,2199384,43,2,0

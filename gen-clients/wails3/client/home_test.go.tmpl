@@ -1,0 +1,29 @@
+package desktop
+
+import "testing"
+
+func TestHomeStatus(t *testing.T) {
+	h := &Home{ctx: t.Context(), address: "://invalid"}
+	if view := h.Open(); view.Channel != "" || !view.CanRetry || view.Message == "" {
+		t.Fatal(view)
+	}
+	ws := h.set(Status{Channel: "ws", Role: "guest"})
+	if h.set(Status{Channel: "ws", Role: "guest"}) != ws {
+		t.Fatal("unchanged state should not emit an event")
+	}
+	next := h.set(Status{Channel: "quic", Epoch: 1, Role: "guest"})
+	if next.Revision <= ws.Revision {
+		t.Fatal("missed channel change")
+	}
+	h.generation = 2
+	var event Status
+	h.emit = func(value Status) { event = value }
+	h.disconnected(1)
+	if event.Revision != 0 || h.status != next {
+		t.Fatal("disconnecting an old session affected the new one")
+	}
+	h.disconnected(2)
+	if !event.CanRetry || event.Channel != "" || event.Role != "" || event.Revision <= next.Revision {
+		t.Fatal(event)
+	}
+}

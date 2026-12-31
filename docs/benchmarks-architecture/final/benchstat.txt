@@ -1,0 +1,342 @@
+                │ before.stats │            after.stats             │
+                │    sec/op    │   sec/op     vs base               │
+Stress/ws-8       3.707m ± 11%   3.523m ± 6%       ~ (p=0.310 n=6)
+Paced/ws-8        16.65m ±  0%   16.65m ± 0%       ~ (p=0.394 n=6)
+Stress/webrtc-8   6.613m ±  4%   6.609m ± 2%       ~ (p=1.000 n=16)
+Paced/webrtc-8    16.69m ±  0%   16.66m ± 0%       ~ (p=0.310 n=6)
+Stress/quic-8     4.752m ±  4%   4.869m ± 2%  +2.46% (p=0.015 n=16)
+Paced/quic-8      16.66m ±  0%   16.69m ± 0%       ~ (p=0.310 n=6)
+geomean           9.022m         8.982m       -0.45%
+
+                │ before.stats │            after.stats            │
+                │    RPC/s     │   RPC/s     vs base               │
+Stress/ws-8        269.9 ± 12%   283.9 ± 5%       ~ (p=0.310 n=6)
+Paced/ws-8         60.06 ±  0%   60.07 ± 0%       ~ (p=0.242 n=6)
+Stress/webrtc-8    151.2 ±  4%   151.3 ± 1%       ~ (p=0.993 n=16)
+Paced/webrtc-8     59.90 ±  0%   60.02 ± 0%       ~ (p=0.158 n=6)
+Stress/quic-8      210.4 ±  4%   205.4 ± 3%  -2.40% (p=0.016 n=16)
+Paced/quic-8       60.03 ±  0%   59.90 ± 0%       ~ (p=0.297 n=6)
+geomean            110.8         111.3       +0.44%
+
+                │ before.stats │            after.stats             │
+                │  cpu-sec/op  │ cpu-sec/op   vs base               │
+Stress/ws-8       29.28m ± 10%   27.86m ± 6%       ~ (p=0.240 n=6)
+Paced/ws-8        52.06m ±  4%   51.08m ± 5%       ~ (p=0.310 n=6)
+Stress/webrtc-8   52.77m ±  4%   52.72m ± 2%       ~ (p=1.000 n=16)
+Paced/webrtc-8    122.6m ±  1%   121.5m ± 1%       ~ (p=0.065 n=6)
+Stress/quic-8     37.81m ±  4%   38.73m ± 2%  +2.44% (p=0.012 n=16)
+Paced/quic-8      84.65m ±  2%   86.73m ± 2%  +2.46% (p=0.004 n=6)
+geomean           56.21m         55.94m       -0.49%
+
+                │ before.stats  │              after.stats               │
+                │ deliveries/op │ deliveries/op  vs base                 │
+Stress/ws-8          500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8           500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8      500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8       500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8        500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8         500.0 ± 0%      500.0 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean              500.0           500.0       +0.00%
+¹ all samples are equal
+
+                │ before.stats │             after.stats             │
+                │ deliveries/s │ deliveries/s  vs base               │
+Stress/ws-8       134.9k ± 12%    141.9k ± 5%       ~ (p=0.310 n=6)
+Paced/ws-8        30.03k ±  0%    30.03k ± 0%       ~ (p=0.249 n=6)
+Stress/webrtc-8   75.60k ±  4%    75.66k ± 1%       ~ (p=1.000 n=16)
+Paced/webrtc-8    29.95k ±  0%    30.01k ± 0%       ~ (p=0.288 n=6)
+Stress/quic-8     105.2k ±  4%    102.7k ± 3%  -2.40% (p=0.015 n=16)
+Paced/quic-8      30.02k ±  0%    29.95k ± 0%       ~ (p=0.251 n=6)
+geomean           55.42k          55.67k       +0.45%
+
+                │   before.stats   │               after.stats               │
+                │ delivery-max-sec │ delivery-max-sec  vs base               │
+Stress/ws-8           74.18m ± 43%       72.88m ± 32%       ~ (p=0.818 n=6)
+Paced/ws-8            19.13m ± 26%       17.77m ± 38%       ~ (p=1.000 n=6)
+Stress/webrtc-8       133.9m ± 34%       123.6m ± 15%       ~ (p=0.539 n=16)
+Paced/webrtc-8        88.61m ± 14%       88.82m ±  9%       ~ (p=1.000 n=6)
+Stress/quic-8         108.3m ± 13%       100.4m ± 12%       ~ (p=0.254 n=16)
+Paced/quic-8          55.55m ± 11%       53.33m ±  5%       ~ (p=0.485 n=6)
+geomean               68.27m             65.10m        -4.66%
+
+                │   before.stats   │               after.stats               │
+                │ delivery-p50-sec │ delivery-p50-sec  vs base               │
+Stress/ws-8           28.57m ± 14%       26.05m ± 12%       ~ (p=0.394 n=6)
+Paced/ws-8            6.709m ±  2%       6.568m ±  4%       ~ (p=0.132 n=6)
+Stress/webrtc-8       42.86m ±  2%       43.04m ±  2%       ~ (p=0.491 n=16)
+Paced/webrtc-8        17.36m ± 10%       16.08m ±  6%       ~ (p=0.065 n=6)
+Stress/quic-8         32.33m ±  3%       34.03m ±  2%  +5.25% (p=0.000 n=16)
+Paced/quic-8          10.92m ±  2%       11.28m ±  1%  +3.30% (p=0.004 n=6)
+geomean               19.22m             18.89m        -1.69%
+
+                │   before.stats   │               after.stats               │
+                │ delivery-p95-sec │ delivery-p95-sec  vs base               │
+Stress/ws-8           43.10m ±  5%       41.85m ±  6%       ~ (p=0.093 n=6)
+Paced/ws-8            15.32m ± 36%       14.90m ± 34%       ~ (p=0.589 n=6)
+Stress/webrtc-8       103.6m ±  1%       103.4m ±  2%       ~ (p=0.590 n=16)
+Paced/webrtc-8        65.01m ±  3%       64.32m ±  4%       ~ (p=0.485 n=6)
+Stress/quic-8         70.83m ±  5%       74.04m ±  6%       ~ (p=0.149 n=16)
+Paced/quic-8          29.71m ± 23%       33.85m ± 14%       ~ (p=0.180 n=6)
+geomean               45.91m             46.71m        +1.76%
+
+                │   before.stats   │               after.stats               │
+                │ delivery-p99-sec │ delivery-p99-sec  vs base               │
+Stress/ws-8           64.89m ± 49%       53.24m ± 52%       ~ (p=0.310 n=6)
+Paced/ws-8            16.43m ± 33%       16.41m ± 31%       ~ (p=1.000 n=6)
+Stress/webrtc-8       120.0m ± 50%       119.5m ± 10%       ~ (p=0.381 n=16)
+Paced/webrtc-8        74.78m ± 13%       74.76m ±  4%       ~ (p=0.818 n=6)
+Stress/quic-8        100.52m ± 13%       89.86m ±  7%       ~ (p=0.128 n=16)
+Paced/quic-8          45.96m ±  8%       45.05m ±  8%       ~ (p=0.818 n=6)
+geomean               59.46m             56.22m        -5.44%
+
+                │ before.stats │             after.stats             │
+                │    errors    │   errors    vs base                 │
+Stress/ws-8       0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8        0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8   0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8    0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8     0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8      0.000 ± 0%     0.000 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean                      ²               +0.00%                ²
+¹ all samples are equal
+² summaries must be >0 to compute geomean
+
+                │ before.stats │             after.stats              │
+                │  goroutines  │ goroutines   vs base                 │
+Stress/ws-8        9.091k ± 0%   9.091k ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8         9.091k ± 0%   9.091k ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8    35.30k ± 0%   35.30k ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8     35.30k ± 0%   35.30k ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8      18.66k ± 0%   18.66k ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8       18.66k ± 0%   18.66k ± 0%       ~ (p=1.000 n=6)  ¹
+geomean            18.16k        18.16k       +0.00%
+¹ all samples are equal
+
+                │  before.stats  │             after.stats              │
+                │     heap-B     │    heap-B      vs base               │
+Stress/ws-8       221.9Mi ± 165%   243.5Mi ± 86%       ~ (p=1.000 n=6)
+Paced/ws-8        62.34Mi ±  44%   60.14Mi ± 23%       ~ (p=1.000 n=6)
+Stress/webrtc-8   718.9Mi ±  46%   568.4Mi ± 21%       ~ (p=0.270 n=16)
+Paced/webrtc-8    275.7Mi ±  28%   347.5Mi ± 18%       ~ (p=0.132 n=6)
+Stress/quic-8     556.5Mi ±   9%   498.3Mi ± 45%       ~ (p=0.642 n=16)
+Paced/quic-8      179.1Mi ±  61%   156.7Mi ± 77%       ~ (p=0.699 n=6)
+geomean           254.7Mi          246.8Mi        -3.13%
+
+                │ before.stats │              after.stats              │
+                │ inflight-max │ inflight-max  vs base                 │
+Stress/ws-8         8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8          8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8     8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8      8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8       8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8        8.000 ± 0%     8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean             8.000          8.000       +0.00%
+¹ all samples are equal
+
+                │ before.stats │             after.stats             │
+                │  nodes-used  │ nodes-used  vs base                 │
+Stress/ws-8         8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8          8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8     8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8      8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8       8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8        8.000 ± 0%   8.000 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean             8.000        8.000       +0.00%
+¹ all samples are equal
+
+                │   before.stats    │               after.stats                │
+                │ recipient-max-sec │ recipient-max-sec  vs base               │
+Stress/ws-8            74.18m ± 43%        72.88m ± 32%       ~ (p=0.818 n=6)
+Paced/ws-8             19.13m ± 26%        17.77m ± 38%       ~ (p=1.000 n=6)
+Stress/webrtc-8        133.9m ± 34%        123.6m ± 15%       ~ (p=0.539 n=16)
+Paced/webrtc-8         88.61m ± 14%        88.82m ±  9%       ~ (p=1.000 n=6)
+Stress/quic-8          108.3m ± 13%        100.4m ± 12%       ~ (p=0.254 n=16)
+Paced/quic-8           54.39m ± 13%        53.26m ±  8%       ~ (p=0.485 n=6)
+geomean                68.04m              65.08m        -4.34%
+
+                │   before.stats    │               after.stats                │
+                │ recipient-p50-sec │ recipient-p50-sec  vs base               │
+Stress/ws-8             14.75m ± 9%         13.94m ± 8%       ~ (p=0.485 n=6)
+Paced/ws-8              4.672m ± 4%         4.596m ± 3%       ~ (p=0.240 n=6)
+Stress/webrtc-8         28.12m ± 1%         28.24m ± 2%       ~ (p=0.590 n=16)
+Paced/webrtc-8          11.94m ± 7%         11.48m ± 7%       ~ (p=0.310 n=6)
+Stress/quic-8           21.33m ± 3%         22.14m ± 2%  +3.77% (p=0.000 n=16)
+Paced/quic-8            7.084m ± 2%         7.287m ± 2%  +2.87% (p=0.004 n=6)
+geomean                 12.32m              12.23m       -0.71%
+
+                │   before.stats    │               after.stats                │
+                │ recipient-p95-sec │ recipient-p95-sec  vs base               │
+Stress/ws-8            30.51m ±  9%        30.31m ±  6%       ~ (p=0.589 n=6)
+Paced/ws-8             7.023m ± 20%        7.110m ± 36%       ~ (p=0.818 n=6)
+Stress/webrtc-8        79.29m ±  7%        79.51m ±  4%       ~ (p=0.838 n=16)
+Paced/webrtc-8         48.38m ±  7%        49.32m ±  3%       ~ (p=0.485 n=6)
+Stress/quic-8          49.64m ±  8%        50.54m ±  8%       ~ (p=0.564 n=16)
+Paced/quic-8           18.86m ± 13%        20.96m ± 16%       ~ (p=0.093 n=6)
+geomean                30.27m              31.04m        +2.55%
+
+                │   before.stats    │               after.stats                │
+                │ recipient-p99-sec │ recipient-p99-sec  vs base               │
+Stress/ws-8            41.77m ± 56%        42.87m ± 21%       ~ (p=0.589 n=6)
+Paced/ws-8             14.78m ± 51%        14.78m ± 52%       ~ (p=1.000 n=6)
+Stress/webrtc-8        96.12m ± 33%        97.32m ±  5%       ~ (p=0.564 n=16)
+Paced/webrtc-8         60.08m ± 11%        62.78m ±  3%       ~ (p=0.132 n=6)
+Stress/quic-8          68.21m ±  6%        67.79m ±  5%       ~ (p=0.752 n=16)
+Paced/quic-8           37.27m ±  9%        37.19m ±  8%       ~ (p=0.818 n=6)
+geomean                45.66m              46.23m        +1.24%
+
+                │ before.stats  │              after.stats               │
+                │ recipients/op │ recipients/op  vs base                 │
+Stress/ws-8          499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8           499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8      499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8       499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8        499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8         499.0 ± 0%      499.0 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean              499.0           499.0       +0.00%
+¹ all samples are equal
+
+                │ before.stats │             after.stats             │
+                │  remote/op   │ remote/op   vs base                 │
+Stress/ws-8         1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8          1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8     1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8      1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8       1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8        1.000 ± 0%   1.000 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean             1.000        1.000       +0.00%
+¹ all samples are equal
+
+                │ before.stats │             after.stats              │
+                │ rpc-hops/op  │ rpc-hops/op  vs base                 │
+Stress/ws-8         4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Paced/ws-8          4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/webrtc-8     4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/webrtc-8      4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=6)  ¹
+Stress/quic-8       4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=16) ¹
+Paced/quic-8        4.000 ± 0%    4.000 ± 0%       ~ (p=1.000 n=6)  ¹
+geomean             4.000         4.000       +0.00%
+¹ all samples are equal
+
+                │ before.stats  │              after.stats              │
+                │  rpc-max-sec  │  rpc-max-sec    vs base               │
+Stress/ws-8       51.65m ±  65%    58.93m ±  37%       ~ (p=0.818 n=6)
+Paced/ws-8        2.012m ± 127%    2.264m ± 101%       ~ (p=0.818 n=6)
+Stress/webrtc-8   94.11m ±  16%   101.21m ±  13%       ~ (p=0.838 n=16)
+Paced/webrtc-8    67.50m ±  21%    70.24m ±  15%       ~ (p=0.394 n=6)
+Stress/quic-8     73.46m ±  12%    74.30m ±  19%       ~ (p=0.402 n=16)
+Paced/quic-8      34.02m ±  22%    36.30m ±  17%       ~ (p=0.699 n=6)
+geomean           34.37m           36.98m         +7.59%
+
+                │ before.stats │             after.stats             │
+                │ rpc-p50-sec  │ rpc-p50-sec   vs base               │
+Stress/ws-8       11.55m ± 11%   11.22m ±  5%       ~ (p=0.180 n=6)
+Paced/ws-8        1.127m ±  2%   1.147m ±  4%       ~ (p=0.310 n=6)
+Stress/webrtc-8   21.38m ±  2%   21.77m ±  3%       ~ (p=0.080 n=16)
+Paced/webrtc-8    2.980m ± 41%   2.135m ± 65%       ~ (p=0.240 n=6)
+Stress/quic-8     15.83m ±  4%   16.79m ±  6%  +6.11% (p=0.003 n=16)
+Paced/quic-8      1.490m ±  4%   1.502m ±  6%       ~ (p=0.699 n=6)
+geomean           5.191m         4.971m        -4.24%
+
+                │ before.stats │             after.stats             │
+                │ rpc-p95-sec  │ rpc-p95-sec   vs base               │
+Stress/ws-8       26.63m ± 10%   26.61m ±  7%       ~ (p=0.818 n=6)
+Paced/ws-8        1.331m ±  9%   1.347m ±  5%       ~ (p=0.699 n=6)
+Stress/webrtc-8   58.72m ± 32%   62.14m ±  8%       ~ (p=0.305 n=16)
+Paced/webrtc-8    34.09m ± 20%   35.24m ±  9%       ~ (p=0.937 n=6)
+Stress/quic-8     33.66m ± 14%   32.30m ± 17%       ~ (p=0.956 n=16)
+Paced/quic-8      10.07m ± 22%   10.60m ± 48%       ~ (p=0.394 n=6)
+geomean           16.99m         17.31m        +1.86%
+
+                │ before.stats  │             after.stats              │
+                │  rpc-p99-sec  │ rpc-p99-sec   vs base                │
+Stress/ws-8       35.71m ±  58%   36.02m ± 16%        ~ (p=0.589 n=6)
+Paced/ws-8        1.414m ± 198%   1.427m ±  5%        ~ (p=0.699 n=6)
+Stress/webrtc-8   83.83m ±   4%   81.06m ±  6%        ~ (p=0.838 n=16)
+Paced/webrtc-8    48.82m ±   8%   54.51m ± 11%  +11.65% (p=0.015 n=6)
+Stress/quic-8     55.65m ±   6%   53.07m ±  5%        ~ (p=0.468 n=16)
+Paced/quic-8      24.54m ±  26%   25.48m ± 20%        ~ (p=0.589 n=6)
+geomean           25.61m          25.97m         +1.41%
+
+                │ before.stats  │             after.stats             │
+                │     B/op      │     B/op      vs base               │
+Stress/ws-8       3.098Mi ± 11%   3.085Mi ± 9%       ~ (p=1.000 n=6)
+Paced/ws-8        3.880Mi ±  0%   3.880Mi ± 0%       ~ (p=0.937 n=6)
+Stress/webrtc-8   5.300Mi ±  6%   5.296Mi ± 6%       ~ (p=0.780 n=16)
+Paced/webrtc-8    8.738Mi ±  1%   8.743Mi ± 0%       ~ (p=0.240 n=6)
+Stress/quic-8     3.070Mi ±  4%   3.014Mi ± 6%       ~ (p=0.752 n=16)
+Paced/quic-8      3.677Mi ±  0%   3.679Mi ± 0%       ~ (p=0.485 n=6)
+geomean           4.296Mi         4.280Mi       -0.37%
+
+                │ before.stats │            after.stats             │
+                │  allocs/op   │  allocs/op   vs base               │
+Stress/ws-8        33.83k ± 2%   33.98k ± 2%       ~ (p=0.818 n=6)
+Paced/ws-8         54.26k ± 0%   54.26k ± 0%       ~ (p=0.394 n=6)
+Stress/webrtc-8    65.35k ± 2%   65.74k ± 1%       ~ (p=0.210 n=16)
+Paced/webrtc-8     149.9k ± 1%   150.1k ± 0%       ~ (p=0.093 n=6)
+Stress/quic-8      30.90k ± 2%   31.06k ± 1%       ~ (p=0.515 n=16)
+Paced/quic-8       56.72k ± 0%   56.79k ± 0%       ~ (p=0.180 n=6)
+geomean            56.20k        56.37k       +0.30%
+
+               │ before.stats │            after.stats             │
+               │ lag-max-sec  │ lag-max-sec   vs base              │
+Paced/ws-8       1.170m ± 38%   1.168m ± 46%       ~ (p=0.818 n=6)
+Paced/webrtc-8   41.36m ± 10%   39.24m ±  7%  -5.13% (p=0.026 n=6)
+Paced/quic-8     23.60m ± 14%   25.04m ± 19%       ~ (p=0.240 n=6)
+geomean          10.45m         10.47m        +0.15%
+
+               │ before.stats │             after.stats             │
+               │ lag-p50-sec  │  lag-p50-sec   vs base              │
+Paced/ws-8       537.6µ ± 10%   519.7µ ±   8%       ~ (p=0.589 n=6)
+Paced/webrtc-8   65.48µ ± 80%   76.92µ ± 103%       ~ (p=0.699 n=6)
+Paced/quic-8     487.5µ ±  5%   494.2µ ±   8%       ~ (p=0.699 n=6)
+geomean          257.9µ         270.3µ         +4.80%
+
+               │ before.stats │            after.stats             │
+               │ lag-p95-sec  │ lag-p95-sec   vs base              │
+Paced/ws-8       1.042m ±  4%   1.047m ±  1%       ~ (p=0.818 n=6)
+Paced/webrtc-8   1.210m ± 32%   1.187m ± 10%       ~ (p=0.699 n=6)
+Paced/quic-8     1.099m ±  1%   1.085m ±  3%       ~ (p=0.394 n=6)
+geomean          1.115m         1.105m        -0.91%
+
+               │ before.stats │             after.stats              │
+               │ lag-p99-sec  │  lag-p99-sec   vs base               │
+Paced/ws-8       1.106m ±  3%   1.109m ±   2%        ~ (p=0.699 n=6)
+Paced/webrtc-8   29.39m ± 36%   20.51m ±  16%        ~ (p=0.093 n=6)
+Paced/quic-8     9.232m ± 87%   4.581m ± 245%        ~ (p=0.937 n=6)
+geomean          6.694m         4.706m         -29.70%
+
+               │   before.stats    │               after.stats               │
+               │ scheduled-max-sec │ scheduled-max-sec  vs base              │
+Paced/ws-8            2.849m ± 64%        2.683m ± 70%       ~ (p=1.000 n=6)
+Paced/webrtc-8        68.70m ± 31%        70.56m ± 10%       ~ (p=0.818 n=6)
+Paced/quic-8          34.97m ± 19%        39.22m ± 16%       ~ (p=0.093 n=6)
+geomean               18.99m              19.51m        +2.76%
+
+               │   before.stats    │               after.stats               │
+               │ scheduled-p50-sec │ scheduled-p50-sec  vs base              │
+Paced/ws-8            1.677m ±  4%        1.671m ±  4%       ~ (p=0.818 n=6)
+Paced/webrtc-8        3.221m ± 18%        2.743m ± 29%       ~ (p=0.240 n=6)
+Paced/quic-8          2.069m ±  3%        2.107m ±  6%       ~ (p=0.310 n=6)
+geomean               2.236m              2.130m        -4.74%
+
+               │   before.stats    │               after.stats                │
+               │ scheduled-p95-sec │ scheduled-p95-sec  vs base               │
+Paced/ws-8             2.240m ± 2%        2.230m ±  2%        ~ (p=0.818 n=6)
+Paced/webrtc-8         40.96m ± 2%        40.41m ±  2%        ~ (p=0.310 n=6)
+Paced/quic-8           11.58m ± 7%        12.99m ± 25%  +12.15% (p=0.015 n=6)
+geomean                10.20m             10.54m         +3.28%
+
+               │   before.stats    │               after.stats               │
+               │ scheduled-p99-sec │ scheduled-p99-sec  vs base              │
+Paced/ws-8            2.393m ± 80%        2.382m ±  1%       ~ (p=0.589 n=6)
+Paced/webrtc-8        54.11m ±  7%        57.44m ±  5%  +6.16% (p=0.026 n=6)
+Paced/quic-8          27.49m ± 13%        27.00m ± 22%       ~ (p=0.937 n=6)
+geomean               15.27m              15.46m        +1.24%
+
+               │ before.stats │             after.stats              │
+               │ target-RPC/s │ target-RPC/s  vs base                │
+Paced/ws-8         60.00 ± 0%     60.00 ± 0%       ~ (p=1.000 n=6) ¹
+Paced/webrtc-8     60.00 ± 0%     60.00 ± 0%       ~ (p=1.000 n=6) ¹
+Paced/quic-8       60.00 ± 0%     60.00 ± 0%       ~ (p=1.000 n=6) ¹
+geomean            60.00          60.00       +0.00%
+¹ all samples are equal

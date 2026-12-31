@@ -1,0 +1,11 @@
+// Package contracts defines the requests and replies shared by RPC callers and handlers.
+package contracts
+
+import "github.com/v-grabko1999/seagull-rpc/rpc"
+
+// ClientContext supplies client middleware dependencies for one session. Virtual
+// clients have read-only access to the session.
+type ClientContext struct{ Session *rpc.Session }
+
+// NewClientContext returns the middleware context for session s.
+func NewClientContext(s *rpc.Session) *ClientContext { return &ClientContext{Session: s} }

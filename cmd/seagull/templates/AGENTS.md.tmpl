@@ -1,0 +1,35 @@
+# Project map for @MODULE@
+
+Start from the behavior you are changing. Follow one action through the application and check its consumers before editing a contract. Use [CodeGraphContext MCP](https://github.com/CodeGraphContext/CodeGraphContext#quick-start) to trace calls across this monorepo. Start at the event handler or exact Go method and verify the results in source. Generated client and server packages are useful for navigation. Change their inputs and regenerate them.
+
+| Responsibility | Location |
+| --- | --- |
+| UI events, view state, and API calls | `clients/apps/<name>/` for each application. Go clients also work without a UI. |
+| Shared UI, images, and public reference data | `clients/shared/src/`, `clients/shared/assets/`, and `clients/shared/data/` |
+| Executable entry points | `cmd/<name>/main.go`. Keep desktop workflows in `clients/apps/<name>/`. |
+| Request types, validation, and checks before routing | `contracts/` |
+| Per-client API selection | `seagull/clients.json`. The server enforces access even if a button is hidden. |
+| Language drivers and generation paths | `cmd/rpcgen/` and `seagull/rpcgen.json`. Inspect registration with `go tool rpcgen -languages`. |
+| RPC handlers, session use, and constructors | `internal/service/` and the methods on `Factory` |
+| Domain rules and stores | `internal/modules/` when present. Application code selects and creates stores. |
+| Server verification | `seagull/server.pub` is embedded in clients and nodes. `seagull.LoadServerKey()` reads the private key and history from `.seagull/rpc.key`. |
+| Process startup, network setup, and authentication | `cmd/server/` and `internal/server/` |
+| Shared build-time configuration | `seagull/config/`. All embedded files are readable from the binary. Keep secrets out. |
+
+A standard Seagull channel opens a WebSocket. The server offers a route upgrade to compatible peers. Keep one logical session through migration. Do not implement a second connection manager in UI code.
+
+Planned rotation uses `go tool seagull key rotate` and a server restart. A trust reset with `go tool seagull key reset` requires rebuilding the server and all clients and nodes. Never rotate or reset an existing deployment during a routine build.
+
+## Changing an API
+
+Edit the contract, service, and client selection. Run `go tool seagull generate`, `go tool seagull check`, and `go test ./...`. Review the generated diff and build each affected client. Run `go tool seagull build` to check the server and node profiles. Use `make build` to include the selected frontends.
+
+Verify the caller, the server's access checks, and the return path. Test cancellation and retries where applicable. An interrupted response can leave the result of a write unknown.
+
+## Local skills
+
+- [seagull-trace](.agents/skills/seagull-trace/SKILL.md) follows a user action to its result.
+- [seagull-contract](.agents/skills/seagull-contract/SKILL.md) covers RPC methods, access rules, and client selection.
+- [seagull-composition](.agents/skills/seagull-composition/SKILL.md) covers resources, constructors, and node placement.
+
+Read the client-specific `AGENTS.md` and skill when changing a UI.

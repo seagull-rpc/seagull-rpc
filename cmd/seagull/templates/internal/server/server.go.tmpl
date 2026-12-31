@@ -1,0 +1,69 @@
+// Package server connects application services to the RPC and HTTP handlers.
+package server
+
+import (
+	"context"
+	"errors"
+	"net/http"
+
+	"github.com/v-grabko1999/seagull-rpc/appdata"
+	channel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
+	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
+	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
+	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/v-grabko1999/seagull-rpc/server"
+
+	serverapi "@MODULE@/internal/generated/server"
+	"@MODULE@/internal/service"
+	"@MODULE@/seagull"
+)
+
+// New returns the HTTP handler and a function that releases the RPC server
+// and the application's services. A nil ui serves only the RPC routes.
+// Call the returned function when the HTTP server has stopped.
+func New(ctx context.Context, signingKey rotation.Signer, ui http.Handler) (http.Handler, func() error, error) {
+	app, err := serverapi.NewApplication(ctx, service.NewFactory(""))
+	if err != nil {
+		return nil, nil, err
+	}
+	h, closeBus, err := start(ctx, signingKey, app, ui)
+	if err != nil {
+		return nil, nil, errors.Join(err, app.Close())
+	}
+	return h, func() error { return errors.Join(closeBus(), app.Close()) }, nil
+}
+
+func start(ctx context.Context, signingKey rotation.Signer, app *serverapi.Application, ui http.Handler) (http.Handler, func() error, error) {
+	registry := rpc.NewRegistry()
+	app.Register(registry)
+	serverapi.AttachVirtual(registry)
+	link := channel.NewServer(channel.ServerConfig{KeyID: "local", SignPriv: signingKey.Key, KeyHistory: signingKey.History})
+	compression, err := channel.LoadCompression(seagull.Files(), "config/app.json")
+	if err != nil {
+		return nil, nil, err
+	}
+	bus, err := server.New(nil, link, compression.Clients)
+	if err != nil {
+		return nil, nil, err
+	}
+	if err := bus.Start(ctx, server.Config{
+		Registry: registry,
+		Authorize: func(context.Context, []byte) (server.Authorization, error) {
+			// Local development. Add authentication before exposing this listener.
+			return server.Authorization{}, nil
+		},
+	}); err != nil {
+		return nil, nil, errors.Join(err, bus.Close())
+	}
+	mux := http.NewServeMux()
+	mux.Handle("GET /rpc", link.Handle())
+	if ui != nil {
+		mux.Handle("GET /", ui)
+	}
+	nodeDir := appdata.DefaultDir()
+	closeNodes, err := app.ServeNodes(ctx, mux, nodeDir, nodeseagull.Server(nodeDir, &signingKey), compression.Nodes)
+	if err != nil {
+		return nil, nil, errors.Join(err, bus.Close())
+	}
+	return mux, func() error { return errors.Join(closeNodes(), bus.Close()) }, nil
+}

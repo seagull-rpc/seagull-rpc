@@ -1,0 +1,96 @@
+# @MODULE@
+
+Run `make build` and then `./bin/seagull-server`. For local Go development you can also run `go run ./cmd/server` from the project root. The default address is `127.0.0.1:8787`. Before accepting external connections, configure origin checks and authentication in `internal/server`.
+
+@UI@
+
+## Server identity
+
+`seagull new` created a key pair for this server. Track `seagull/server.pub` in Git. The standard browser and Wails clients and worker nodes embed this initial public key at build time. A custom Go client can read it with `ServerPublicKey()` from `"@MODULE@/seagull"`. Pass it as `SignPub` with `KeyID: "local"` to `ClientConfig` in `"github.com/v-grabko1999/seagull-rpc/channel/seagull"`. Use the resulting `seagull.NewClient` dialer with `client.New` from `"github.com/v-grabko1999/seagull-rpc/client"`.
+
+The server and `issue-node` need the private file `.seagull/rpc.key`, including its rotation history. Keep a secure backup of the whole file. The server calls `seagull.LoadServerKey()`. Nodes read the embedded public key through `service.Factory.NodeServerKey()`. Each node also needs a private credential.
+
+For routine rotation, run `go tool seagull key rotate` and restart the server. Existing clients and nodes verify the transition on their next connection using the rotation history. They can keep their current builds. Track the new `seagull/server.pub` in Git and update the protected backup of the private file.
+
+To create an independent deployment or reset trust after an incident, run `go tool seagull key reset` and `make build`. Deploy the rebuilt server, browser client, Wails client, and every node together. Old builds will reject the new server identity. Rotation and reset preserve node credentials. Review those credentials separately after an incident.
+
+Executables in `bin/` find `.seagull/` next to that directory regardless of the working directory. To connect to an existing deployment, use its public key. Ordinary builds and restarts preserve the current key pair.
+
+## Add a module and a service
+
+```sh
+go tool seagull module notes
+go tool seagull service Notes --clients @TARGETS@
+go tool seagull contract Notes Echo --public
+go tool seagull client bot --lang go
+go tool seagull clients Notes.Echo --clients bot
+go tool seagull clients Notes.Echo --clients inherit
+go tool seagull check
+go tool seagull build
+```
+
+Keep application code in `clients/apps/<name>` and executable entry points in `cmd/<name>/main.go`. Share components, icons, images, and reference data through [clients/shared](clients/shared/README.md). Services accept requests from `contracts` and delegate work to modules. In `internal/service/notes.go`, import `"@MODULE@/internal/modules/notes"` and replace the initial service and factory method with the following code.
+
+```go
+type Notes struct{ notes *notes.Module }
+
+func (*Factory) Notes(context.Context) (*Notes, error) {
+    return &Notes{notes: notes.New()}, nil
+}
+```
+
+Pass other dependencies to constructors in ordinary Go code. Keep shared resources on `Factory`. If the factory implements `Close() error`, generated code calls it once on shutdown or failed startup. The application decides how to release resources in order and handle partial initialization.
+
+To instrument the service, declare `telemetry seagull.Telemetry` or `logger seagull.Logger` as named factory method parameters using the root package `"github.com/v-grabko1999/seagull-rpc"`. The generator supplies service-specific implementations. Pass the current request context to their methods. When collection is disabled, these calls are safe and record nothing.
+
+## Share configuration
+
+Files under `seagull/config/` are embedded with `go:embed`. To read `app.json` containing `{"mode":"demo"}`, call `cfg, err := seagull.Load[Settings]("app.json")` from `"@MODULE@/seagull"`. The same type can read `app.ini` containing `mode=demo`.
+
+```go
+type Settings struct {
+    Mode string `json:"mode" ini:"mode"`
+}
+```
+
+Validate the values in application code. After a change, rebuild and deploy the server and nodes together. Anyone with the executable can read embedded files. Keep private keys, passwords, and node credentials elsewhere.
+
+Run `./bin/seagull-server -dev` to start a separate local admin panel at `127.0.0.1:6060`. Use `-dev-port` to choose a port. For local recording without the panel, use `-telemetry=local`. For an external receiver use `-telemetry=otlp -otlp-endpoint <url>`. Run `./bin/seagull-server -help` to list all options.
+
+## Add a node profile
+
+In `internal/service` import `"github.com/v-grabko1999/seagull-rpc/rpc"`. Embed a marker in the existing service type.
+
+```go
+type NotesNode struct{}
+var _ = rpc.NewNode[NotesNode]("notes")
+
+type Notes struct {
+    NotesNode
+    notes *notes.Module
+}
+```
+
+All services embedding this marker run together on the node. With no `rpc.NewNode` declarations the application runs as a monolith. The server calls `service.NewFactory("")`. A node passes its profile to `service.NewFactory(profile)` and constructs only the selected services. Initialize dependencies in the factory. The optional `NodeFlags(*flag.FlagSet)` method can register application options before node startup.
+
+```sh
+go tool seagull build
+./bin/seagull-server
+# In another terminal, from the same directory
+./bin/seagull-server issue-node -profile notes -id first -out first.node.json
+./bin/seagull-node-notes -server http://127.0.0.1:8787 -config first.node.json
+```
+
+Issue a separate credential for each node and keep `.seagull` on the server. The server offers a switch from WebSocket to WebRTC for browsers and to QUIC over ICE for native clients and nodes. A node can select a different Seagull profile with `-transport ws` or `-transport webrtc`.
+
+## Generate and maintain clients
+
+`seagull/rpcgen.json` defines paths and RPC directions. `seagull/clients.json` selects each client’s API. A method rule overrides the service rule. Use `none` for an empty list and `inherit` to restore inheritance. The server enforces permissions independently of API selection. Set `--roles reader,admin` to restrict a request and read the current role with `GetRole()`. For streaming, use `--stream input` or `--stream duplex`.
+
+`go tool seagull generate` refreshes the API, service bindings, and node profiles. `go tool seagull client bot --remove` removes a client from selection rules and deletes unmodified generated files. Review handwritten files separately. `go tool seagull build` regenerates the project and builds the server and nodes.
+
+`go tool rpcgen -languages` reports registered language drivers as JSON without generating anything. The manifest `internal/generated/.rpcgen-files.json` protects generated output. A group of files can change in multiple steps. If generation is interrupted, preserve manual edits before resolving conflicts and rerun generation. The equivalent build manifest in `bin/.seagull-build.json` helps the next build recover after an interrupted replacement.
+
+If a local receiver is listening for node telemetry, pass `-telemetry=otlp -otlp-endpoint http://127.0.0.1:6060/v1/traces`. To change formats or supply another channel, add `NodeClient` and `NodeServer` methods to `service.Factory` returning `nodehost.ClientOptions` and `nodehost.ServerOptions`. The generator checks their signatures. The `Client` function in `github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull` lets you change codecs while retaining the standard channel and public key verification.
+
+When both methods supply a custom `Channel`, remove the standard `internal/service/serverkey.go` and pass `-custom-channel` when issuing node credentials. Your channel must establish server trust. The credential still contains the instance ID, profile, and a separate instance secret.

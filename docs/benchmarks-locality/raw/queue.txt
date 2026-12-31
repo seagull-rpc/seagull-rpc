@@ -1,0 +1,28 @@
+goos: linux
+goarch: amd64
+pkg: seagull-rpc/lib/cryptRpc/rpc
+cpu: Intel(R) Xeon(R) CPU E5-2690 v4 @ 2.60GHz
+BenchmarkBroadcastQueue/values-64-8         	  758767	       540.4 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  738242	       509.3 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  815902	       539.7 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  847314	       496.9 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  824655	       514.4 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  780672	       491.7 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  829677	       486.9 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/values-64-8         	  742426	       498.9 ns/op	    2416 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2254656	       185.5 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2328488	       185.2 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2196072	       196.7 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2181488	       187.4 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2240568	       186.4 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2353629	       179.4 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2189288	       185.7 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-64-8       	 2322531	       185.0 ns/op	     624 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  447272	       869.6 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  405081	       884.4 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  462370	       909.1 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  476652	       879.7 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  458628	       952.5 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  499230	       895.8 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  454371	       889.9 ns/op	    4976 B/op	       2 allocs/op
+BenchmarkBroadcastQueue/pointers-512-8      	  469526	       902.3 ns/op	    4976 B/op	       2 allocs/op
