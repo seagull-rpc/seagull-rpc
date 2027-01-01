@@ -1,8 +1,0 @@
-{
-  "name": "pwa",
-  "language": "typescript",
-  "default": true,
-  "description": "Vue web application with a TypeScript API, embedded in the server",
-  "frontend": { "workspace": "frontend/workspace", "templates": ["frontend/vue", "frontend/pwa"], "to": "." },
-  "usage": "Run `make pwa` to embed the site in the server. Run `make pwa-ui` to build the frontend against the existing API. Open the server address in a browser. The page connects automatically and verifies the server using the public key embedded during the build."
-}

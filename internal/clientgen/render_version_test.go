@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	appTemplates "github.com/seagull-rpc/seagull-app-templates"
 )
 
 func TestPortableFrontendTemplates(t *testing.T) {
@@ -17,8 +19,8 @@ func TestPortableFrontendTemplates(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(driver, "frontend")); os.IsNotExist(err) {
 		t.Skip("requires the sibling frontend SDK")
 	}
-	catalog, err := Discover(filepath.Join(fw, "gen-clients"))
-	if err != nil {
+	var catalog Catalog
+	if err := catalog.AddTemplates(appTemplates.FS(), ""); err != nil {
 		t.Fatal(err)
 	}
 	for _, id := range []string{"pwa", "wails3"} {

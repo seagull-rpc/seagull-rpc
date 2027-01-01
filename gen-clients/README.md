@@ -1,16 +1,16 @@
 # Client application generators
 
-A module in this directory defines a client’s application layout, dependencies, build, and agent instructions. The [rpcgen language driver](../rpcgen/language.go) separately generates RPC types and calls. A new application shell can reuse an existing language driver.
+A client template defines a client’s application layout, dependencies, build, and agent instructions. The [rpcgen language driver](../rpcgen/language.go) separately generates RPC types and calls. A new application shell can reuse an existing language driver.
 
 | Generator | Default name | RPC language | Output |
 | --- | --- | --- | --- |
-| [pwa](pwa/client.json) | `pwa` | TypeScript | Vue in the browser, an embeddable site, and the Seagull browser client |
-| [wails3](wails3/client.json) | `wails` | Go | A Vue window in Wails 3, a Go RPC connection, and bindings to local Go services |
+| [pwa](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/pwa/client.json) | `pwa` | TypeScript | Vue in the browser, an embeddable site, and the Seagull browser client |
+| [wails3](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client.json) | `wails` | Go | A Vue window in Wails 3, a Go RPC connection, and bindings to local Go services |
 | [native](native/client.json) | `native` | Go | A typed Go API for your own application |
 
 ## Choose clients
 
-From the framework checkout, build the CLI. Keep `seagull-rpc-ts` beside `seagull-rpc` to use the local templates and SDK.
+From the framework checkout, build the CLI. Keep a matching `seagull-rpc-ts` checkout beside `seagull-rpc` for the browser driver and shared Vue templates. The CLI embeds the standard PWA and Wails templates from [seagull-app-templates](https://github.com/seagull-rpc/seagull-app-templates).
 
 ```sh
 make cli
@@ -35,8 +35,8 @@ The generated browser API accepts an application-created `RpcClient` through `cr
 
 ## The two Wails generation steps
 
-1. `go tool seagull generate` produces the network API in `internal/generated/clients/wails/`. The [Go connection code](wails3/client/connection.go.tmpl) imports it.
-2. The [local Home service](wails3/client/home.go.tmpl) controls the connection and screen state. [Initialization](wails3/client/application.go.tmpl) registers the service with `application.NewService` and the event type `home:changed` with `application.RegisterEvent[Status]`. The [Make target](wails3/client/seagull.mk.tmpl) runs `wails3 generate bindings` at the version in `go.mod` with the `wails` build tag. It writes types and functions to `frontend/bindings/`.
+1. `go tool seagull generate` produces the network API in `internal/generated/clients/wails/`. The [Go connection code](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/connection.go.tmpl) imports it.
+2. The [local Home service](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/home.go.tmpl) controls the connection and screen state. [Initialization](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/application.go.tmpl) registers the service with `application.NewService` and the event type `home:changed` with `application.RegisterEvent[Status]`. The [Make target](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/seagull.mk.tmpl) runs `wails3 generate bindings` at the version in `go.mod` with the `wails` build tag. It writes types and functions to `frontend/bindings/`.
 
 `Home.Open` returns a view snapshot. `wails.Bridge` handles the connection and reads current data from `Session.Stats()` and `GetRole`. Go notifies the window only when state changes. Vue subscribes through `Events.On`, discards stale snapshots based on `Revision`, and renders the result. Run `go test ./clients/apps/wails/...` to test the local state without a WebView.
 
@@ -133,6 +133,15 @@ The last command prints `monitor`. For a custom build, add `seagull.mk.tmpl` to 
 | `skill/` | `.agents/skills/seagull-client-<name>/` |
 | `frontend.templates` | Directories relative to the driver. Outputs are written to `frontend.to` relative to the client directory |
 | `frontend.workspace` | Shared workspace templates for `clients/` and `clients/shared/` |
+
+For an external generator, the selected SDK supplies the paths listed in
+`frontend.templates`. If its entire `frontend/pwa` or `frontend/wails3`
+directory is absent, the CLI reads that directory from the bundled standard
+templates. This also applies when `--driver` points to the SDK root through a
+symbolic link. An existing SDK directory takes precedence. A missing requested
+subdirectory, a directory with no templates, or an invalid template produces an
+error. When the CLI uses a bundled directory, the SDK's `frontend` entry must
+be a real directory.
 
 Frontend templates receive `[[.SharedLogo]]`, the path to `clients/shared/assets/logo.svg` relative to `frontend.to`. Checkouts also provide `[[.Driver]]`. Release scaffolds provide `[[.SDKVersion]]` for versioned assets. If you use the stock Vue template, enable `frontend/workspace` or provide your own shared logo at the expected location.
 

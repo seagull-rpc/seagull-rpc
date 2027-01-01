@@ -233,7 +233,7 @@ To create a browser and desktop app, follow the [frontend setup](cmd/seagull/REA
 | `--go-only` | The `native` Go client without a browser driver |
 | `--framework DIR`, `--driver DIR` | Local checkouts recorded as relative Go module replacements where used |
 
-Frontend builds use Node.js 24.15+ and npm. Wails also requires its platform libraries. Run `make pwa` to embed the browser frontend, start `./bin/seagull-server`, and open [the local server](http://127.0.0.1:8787/). Run `make wails` to build the desktop app, then start `./bin/seagull-desktop`. The [starter Wails screen](gen-clients/wails3/client/home.go.tmpl) connects and displays the session role and transport. Local Go services registered with `application.NewService` own workflows and state. Vue renders results and sends user actions.
+Frontend builds use Node.js 24.15+ and npm. Wails also requires its platform libraries. Run `make pwa` to embed the browser frontend, start `./bin/seagull-server`, and open [the local server](http://127.0.0.1:8787/). Run `make wails` to build the desktop app, then start `./bin/seagull-desktop`. The [starter Wails screen](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/home.go.tmpl) connects and displays the session role and transport. Local Go services registered with `application.NewService` own workflows and state. Vue renders results and sends user actions.
 
 ### Call the generated API
 

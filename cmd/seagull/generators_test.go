@@ -223,3 +223,32 @@ func main(){
 		}
 	}
 }
+
+func TestToolkitWithPreviousFrameworkCatalog(t *testing.T) {
+	framework := t.TempDir()
+	writeKit(t, framework, map[string]string{
+		"gen-clients/native/client.json": `{"name":"native","language":"go"}`,
+		"gen-clients/pwa/client.json":    `{"name":"pwa","language":"typescript","description":"previous PWA"}`,
+		"gen-clients/wails3/client.json": `{"name":"wails","language":"go","description":"previous Wails"}`,
+	})
+	kit, err := toolkit(framework, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(kit.Modules) != 3 {
+		t.Fatalf("unexpected number of standard generators: %d", len(kit.Modules))
+	}
+	pwa, err := kit.Lookup("pwa")
+	if err != nil || pwa.Description != "previous PWA" {
+		t.Fatalf("previous PWA manifest was not preserved: %+v, %v", pwa, err)
+	}
+	external := t.TempDir()
+	writeKit(t, external, map[string]string{"pwa/client.json": `{"name":"pwa","language":"typescript"}`})
+	if _, err := toolkit(framework, map[string]string{"gen-clients": external}); err == nil {
+		t.Fatal("external duplicate was accepted")
+	}
+	writeKit(t, framework, map[string]string{"gen-clients/pwa/client.json": "{broken"})
+	if _, err := toolkit(framework, nil); err == nil {
+		t.Fatal("malformed previous PWA manifest was masked")
+	}
+}

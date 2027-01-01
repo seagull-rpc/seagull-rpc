@@ -13,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 
+	appTemplates "github.com/seagull-rpc/seagull-app-templates"
+
 	"github.com/seagull-rpc/seagull-rpc/internal/clientgen"
 	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
@@ -31,15 +33,24 @@ func init() {
 }
 
 func toolkit(fw string, opts map[string]string) (clientgen.Catalog, error) {
-	dirs := []string{filepath.Join(fw, "gen-clients")}
+	stock := filepath.Join(fw, "gen-clients")
+	catalog, err := clientgen.Discover(stock)
+	if err != nil {
+		return catalog, err
+	}
+	if err := catalog.AddTemplates(appTemplates.FS(), stock); err != nil {
+		return catalog, err
+	}
 	if extra := opts["gen-clients"]; extra != "" {
 		path, err := filepath.Abs(extra)
 		if err != nil {
 			return clientgen.Catalog{}, err
 		}
-		dirs = append(dirs, path)
+		if err := catalog.AddDirectory(path); err != nil {
+			return catalog, err
+		}
 	}
-	return clientgen.Discover(dirs...)
+	return catalog, nil
 }
 
 func listGenerators(opts map[string]string) error {

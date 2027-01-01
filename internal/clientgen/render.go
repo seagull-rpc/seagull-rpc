@@ -2,6 +2,7 @@ package clientgen
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
@@ -9,6 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 	"text/template"
+
+	"golang.org/x/mod/modfile"
 
 	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
@@ -24,7 +27,13 @@ func (m Module) Render(project, module, driver, name string, files map[string]st
 	values := map[string]any{"Name": name, "Module": module, "Generator": m.ID, "Skill": skill, "SDKVersion": m.SDKVersion}
 	for _, target := range []struct{ src, dst string }{{"client", base}, {"command", filepath.Join("cmd", name)}, {"server", filepath.Join("cmd", "server")}, {"skill", filepath.Join(".agents", "skills", skill)}} {
 		dir := filepath.Join(m.Dir, target.src)
-		if _, err := os.Lstat(dir); os.IsNotExist(err) {
+		var statErr error
+		if m.source != nil {
+			_, statErr = fs.Stat(m.source, target.src)
+		} else {
+			_, statErr = os.Lstat(dir)
+		}
+		if errors.Is(statErr, fs.ErrNotExist) {
 			continue
 		}
 		if target.src == "command" && (name == "nodes" || name == "server" || name == "rpcgen") {
@@ -33,13 +42,13 @@ func (m Module) Render(project, module, driver, name string, files map[string]st
 		if target.src == "skill" && (len(skill) > 64 || !skillName.MatchString(skill)) {
 			return fmt.Errorf("client name %q cannot be used as a skill name", name)
 		}
-		if err := renderTree(dir, target.dst, values, files); err != nil {
+		if err := m.render(target.src, dir, target.dst, values, files); err != nil {
 			return err
 		}
 	}
 	if fe := m.Frontend; fe != nil {
 		if fe.Workspace != "" {
-			if err := renderWorkspace(project, filepath.Join(driver, filepath.FromSlash(fe.Workspace)), module, files); err != nil {
+			if err := m.renderWorkspace(project, driver, fe.Workspace, module, files); err != nil {
 				return err
 			}
 		}
@@ -65,7 +74,7 @@ func (m Module) Render(project, module, driver, name string, files map[string]st
 		args["Driver"] = rel
 		args["SharedLogo"] = logo
 		for _, source := range fe.Templates {
-			if err := renderTree(filepath.Join(driver, filepath.FromSlash(source)), dst, args, files); err != nil {
+			if err := m.renderFrontend(driver, source, dst, args, files); err != nil {
 				return fmt.Errorf("%s: check the --driver directory: %w", m.ID, err)
 			}
 		}
@@ -73,11 +82,110 @@ func (m Module) Render(project, module, driver, name string, files map[string]st
 	return nil
 }
 
+func (m Module) render(path, directory, dest string, values map[string]any, files map[string]string) error {
+	if m.source == nil {
+		return renderTree(directory, dest, values, files)
+	}
+	info, err := fs.Stat(m.source, path)
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("expected template directory %s", path)
+	}
+	source, err := fs.Sub(m.source, path)
+	if err != nil {
+		return err
+	}
+	return renderFS(source, dest, values, files)
+}
+
+// renderFrontend uses the bundled files for standard clients. A custom
+// manifest may reuse a standard SDK subtree that has moved into the catalog.
+func (m Module) renderFrontend(driver, source, dest string, values map[string]any, files map[string]string) error {
+	matches := func(prefix string) bool {
+		return source == prefix || strings.HasPrefix(source, prefix+"/")
+	}
+	if m.source != nil && matches("frontend/"+m.ID) {
+		return m.render(source, "", dest, values, files)
+	}
+	directory := filepath.Join(driver, filepath.FromSlash(source))
+	for prefix, embedded := range m.frontendSources {
+		if !matches(prefix) {
+			continue
+		}
+		base := filepath.Join(driver, filepath.FromSlash(prefix))
+		info, err := os.Lstat(base)
+		if errors.Is(err, fs.ErrNotExist) {
+			if err := validateSDKTree(driver); err != nil {
+				return err
+			}
+			return (Module{source: embedded}).render(source, "", dest, values, files)
+		}
+		if err != nil {
+			return err
+		}
+		if !info.IsDir() {
+			return fmt.Errorf("expected template directory %s", base)
+		}
+		before := len(files)
+		if err := renderTree(directory, dest, values, files); err != nil {
+			return err
+		}
+		if len(files) == before {
+			return fmt.Errorf("%s: expected at least one .tmpl file", directory)
+		}
+		return nil
+	}
+	return renderTree(directory, dest, values, files)
+}
+
+// A missing subtree is expected only in a valid SDK checkout or module archive.
+func validateSDKTree(driver string) error {
+	// The SDK root is selected by the user and may be a symlink. Its
+	// contents still have to satisfy the regular directory and file rules.
+	info, err := os.Stat(driver)
+	if err != nil {
+		return err
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("expected SDK directory %s", driver)
+	}
+	for _, dir := range []string{filepath.Join(driver, "frontend"), filepath.Join(driver, "driver")} {
+		info, err := os.Lstat(dir)
+		if err != nil {
+			return err
+		}
+		if !info.IsDir() {
+			return fmt.Errorf("expected SDK directory %s", dir)
+		}
+	}
+	for _, name := range []string{"go.mod", "driver/driver.go"} {
+		path := filepath.Join(driver, name)
+		info, err := os.Lstat(path)
+		if err != nil {
+			return err
+		}
+		if !info.Mode().IsRegular() {
+			return fmt.Errorf("expected a regular SDK file at %s", path)
+		}
+	}
+	path := filepath.Join(driver, "go.mod")
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if modfile.ModulePath(data) != "github.com/seagull-rpc/seagull-rpc-ts" {
+		return fmt.Errorf("%s: expected a Seagull TypeScript SDK module", path)
+	}
+	return nil
+}
+
 // Workspace templates are independent of client names. Keep existing project files when
 // adding another client.
-func renderWorkspace(project, source, module string, files map[string]string) error {
+func (m Module) renderWorkspace(project, driver, source, module string, files map[string]string) error {
 	shared := map[string]string{}
-	if err := renderTree(source, ".", map[string]any{"Module": module}, shared); err != nil {
+	if err := m.renderFrontend(driver, source, ".", map[string]any{"Module": module}, shared); err != nil {
 		return err
 	}
 	for rel, body := range shared {
@@ -114,7 +222,10 @@ func renderTree(dir, dest string, values map[string]any, files map[string]string
 		return err
 	}
 	defer root.Close()
-	src := root.FS()
+	return renderFS(root.FS(), dest, values, files)
+}
+
+func renderFS(src fs.FS, dest string, values map[string]any, files map[string]string) error {
 	return fs.WalkDir(src, ".", func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err

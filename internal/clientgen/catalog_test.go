@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 )
 
 func put(t *testing.T, dir, path, body string) {
@@ -125,7 +126,7 @@ func TestSharedWorkspace(t *testing.T) {
 	put(t, project, "clients/shared/assets/icon.svg", "<svg>custom</svg>")
 	files := map[string]string{}
 	for range 2 {
-		if err := renderWorkspace(project, templates, "demo", files); err != nil {
+		if err := (Module{}).renderWorkspace(project, filepath.Dir(templates), filepath.Base(templates), "demo", files); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -135,11 +136,11 @@ func TestSharedWorkspace(t *testing.T) {
 		t.Fatal(files)
 	}
 	put(t, templates, "shared/data/app.json.tmpl", `{"other":true}`)
-	if err := renderWorkspace(project, templates, "demo", files); err == nil || !strings.Contains(err.Error(), "app.json") {
+	if err := (Module{}).renderWorkspace(project, filepath.Dir(templates), filepath.Base(templates), "demo", files); err == nil || !strings.Contains(err.Error(), "app.json") {
 		t.Errorf("two versions of the same resource: %v", err)
 	}
 	put(t, templates, "apps/rogue/main.ts.tmpl", "export {}")
-	if err := renderWorkspace(project, templates, "demo", map[string]string{}); err == nil || !strings.Contains(err.Error(), "main.ts") {
+	if err := (Module{}).renderWorkspace(project, filepath.Dir(templates), filepath.Base(templates), "demo", map[string]string{}); err == nil || !strings.Contains(err.Error(), "main.ts") {
 		t.Errorf("client file in a shared template: %v", err)
 	}
 }
@@ -183,5 +184,105 @@ func TestSharedLogoPathForFrontendDestinations(t *testing.T) {
 				t.Fatalf("missing generated logo %q", resolved)
 			}
 		})
+	}
+}
+
+func TestEmbeddedFrontendCompatibility(t *testing.T) {
+	catalog := Catalog{}
+	err := catalog.AddTemplates(fstest.MapFS{
+		"pwa/client.json":                {Data: []byte(`{"name":"pwa","language":"typescript"}`)},
+		"pwa/frontend/pwa/src/page.tmpl": {Data: []byte("embedded [[.Name]]")},
+	}, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	toolkit := t.TempDir()
+	put(t, toolkit, "custom/client.json", `{"name":"custom","language":"go","frontend":{"templates":["frontend/pwa/src"],"to":"frontend"}}`)
+	if err := catalog.AddDirectory(toolkit); err != nil {
+		t.Fatal(err)
+	}
+	custom, err := catalog.Lookup("custom")
+	if err != nil {
+		t.Fatal(err)
+	}
+	project, driver := t.TempDir(), t.TempDir()
+	custom.SDKVersion = "test"
+	path := filepath.Join("clients", "apps", "custom", "frontend", "page")
+	render := func() (string, error) {
+		files := map[string]string{}
+		err := custom.Render(project, "example.org/app", driver, "custom", files)
+		return files[path], err
+	}
+	if _, err := render(); err == nil {
+		t.Fatal("empty SDK directory accepted")
+	}
+	put(t, driver, "go.mod", "module github.com/seagull-rpc/seagull-rpc-ts")
+	put(t, driver, "driver/driver.go", "package driver")
+	put(t, driver, "frontend/vue/client.tmpl", "shared SDK contents")
+	if got, err := render(); err != nil || got != "embedded custom" {
+		t.Fatalf("SDK without moved subtree: %q, %v", got, err)
+	}
+	t.Run("symlink to SDK root", func(t *testing.T) {
+		link := filepath.Join(t.TempDir(), "sdk")
+		if err := os.Symlink(driver, link); err != nil {
+			t.Fatal(err)
+		}
+		files := map[string]string{}
+		if err := custom.Render(project, "example.org/app", link, "custom", files); err != nil {
+			t.Fatal(err)
+		}
+		if got := files[path]; got != "embedded custom" {
+			t.Fatalf("embedded file = %q", got)
+		}
+	})
+	t.Run("symlink inside SDK", func(t *testing.T) {
+		sdk := t.TempDir()
+		put(t, sdk, "go.mod", "module github.com/seagull-rpc/seagull-rpc-ts")
+		put(t, sdk, "driver/driver.go", "package driver")
+		frontend := filepath.Join(sdk, "frontend")
+		if err := os.Symlink(filepath.Join(driver, "frontend"), frontend); err != nil {
+			t.Fatal(err)
+		}
+		err := custom.Render(project, "example.org/app", sdk, "custom", map[string]string{})
+		if err == nil || !strings.Contains(err.Error(), frontend) {
+			t.Fatalf("symlinked SDK frontend: %v", err)
+		}
+	})
+	put(t, driver, "frontend/pwa/partial.tmpl", "partial SDK contents")
+	if _, err := render(); err == nil {
+		t.Fatal("existing SDK subtree with missing src directory was masked")
+	}
+	put(t, driver, "frontend/pwa/src/README.md", "no template")
+	if _, err := render(); err == nil || !strings.Contains(err.Error(), ".tmpl") {
+		t.Fatalf("existing empty template source: %v", err)
+	}
+	put(t, driver, "frontend/pwa/src/page.tmpl", "external [[.Name]]")
+	if got, err := render(); err != nil || got != "external custom" {
+		t.Fatalf("explicit SDK: %q, %v", got, err)
+	}
+	put(t, driver, "frontend/pwa/src/page.tmpl", "[[.Missing]]")
+	if _, err := render(); err == nil || !strings.Contains(err.Error(), "Missing") {
+		t.Fatalf("broken source was not reported: %v", err)
+	}
+
+	linkDriver := t.TempDir()
+	put(t, linkDriver, "frontend/vue/client.tmpl", "shared SDK contents")
+	if err := os.Symlink(filepath.Join(driver, "frontend/pwa"), filepath.Join(linkDriver, "frontend/pwa")); err != nil {
+		t.Fatal(err)
+	}
+	if err := custom.Render(project, "example.org/app", linkDriver, "custom", map[string]string{}); err == nil {
+		t.Fatal("symlinked stock subtree accepted")
+	}
+
+	invalid := t.TempDir()
+	put(t, invalid, "invalid/client.json", `{"name":"invalid","language":"go","ExplicitDriver":true}`)
+	if err := catalog.AddDirectory(invalid); err == nil || !strings.Contains(err.Error(), "unknown field") {
+		t.Fatalf("internal option accepted in an external manifest: %v", err)
+	}
+
+	collision := t.TempDir()
+	put(t, collision, "pwa/client.json", `{"name":"pwa","language":"go"}`)
+	if err := catalog.AddDirectory(collision); err == nil || !strings.Contains(err.Error(), "embedded:pwa") {
+		t.Fatalf("duplicate standard template: %v", err)
 	}
 }

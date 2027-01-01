@@ -1,9 +1,0 @@
-{
-  "name": "wails",
-  "language": "go",
-  "default": true,
-  "description": "Wails 3 desktop application with a Go API and a Vue webview",
-  "requires": { "github.com/wailsapp/wails/v3": "v3.2.0" },
-  "frontend": { "workspace": "frontend/workspace", "templates": ["frontend/vue", "frontend/wails3"], "to": "frontend" },
-  "usage": "Run `make wails` to generate local Go bindings in `frontend/bindings` and build the app. Start `./bin/seagull-desktop`. Go verifies the server using the embedded public key. Set `-rpc` to override the address. The local `Home.Open` service connects, prepares the view, and emits `home:changed` when the channel or role changes."
-}

@@ -11,6 +11,7 @@ require (
 	github.com/pion/stun/v4 v4.0.1
 	github.com/pion/webrtc/v4 v4.2.32
 	github.com/quic-go/quic-go v0.67.0
+	github.com/seagull-rpc/seagull-app-templates v0.0.0-20270101134619-95d517bc4417
 	github.com/thecodearcher/limen v0.2.5
 	github.com/thecodearcher/limen/plugins/credential-password v0.2.3
 	github.com/thecodearcher/limen/plugins/oauth v0.2.2

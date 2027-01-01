@@ -18,7 +18,7 @@ The framework checkout must declare `github.com/seagull-rpc/seagull-rpc` in its 
 
 ## Browser and desktop clients
 
-Install the CLI as above. For a separate application with a TypeScript client and a Wails desktop app, run the following commands from the same parent directory. Use the SDK checkout that declares the new module path. The SDK checkout supplies the browser driver, shared Vue components and UI templates.
+Install the CLI as above. For a separate application with a TypeScript client and a Wails desktop app, run the following commands from the same parent directory. Use the SDK checkout that declares the new module path. The CLI embeds the standard client templates. Use a matching SDK checkout for the browser driver and shared Vue workspace.
 
 ```sh
 git clone --branch main https://github.com/seagull-rpc/seagull-rpc-ts.git
@@ -103,7 +103,7 @@ For an independent deployment or a trust reset, run `go tool seagull key reset`,
 Executable entry points stay in `cmd/`. Client code lives in `clients/apps/<name>/`. Import shared Vue components, icons, and public data through `@app/shared`. The npm workspace starts at `clients/package.json`.
 
 - For a TypeScript client, change the contract, run `make generate`, and import `src/generated/api.gen.ts` from application code.
-- In Wails, `make generate` updates the Go RPC API. The [Home example](../../gen-clients/wails3/client/home.go.tmpl) is a local Go service that stores state and notifies the window. Keep workflows, search, and data preparation in Go. Run `make wails-bindings` to generate the functions and types that Vue imports from `frontend/bindings/`. `make wails` runs the full sequence.
+- In Wails, `make generate` updates the Go RPC API. The [Home example](https://github.com/seagull-rpc/seagull-app-templates/blob/main/templates/wails3/client/home.go.tmpl) is a local Go service that stores state and notifies the window. Keep workflows, search, and data preparation in Go. Run `make wails-bindings` to generate the functions and types that Vue imports from `frontend/bindings/`. `make wails` runs the full sequence.
 - For a client named `studio` from `wails3`, use `make studio-bindings` and `make studio`.
 
 On the first build or after dependency changes, run `make build`. The stock UI templates install npm dependencies for the selected client and the shared workspace. Commit `clients/package-lock.json`, then use `make build NPM_DEPS=ci` or `make pwa NPM_DEPS=ci` to enforce the lockfile.
