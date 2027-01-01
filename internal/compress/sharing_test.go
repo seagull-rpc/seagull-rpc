@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
 )
 
 func TestPerChannelLifetimeSharedEngines(t *testing.T) {

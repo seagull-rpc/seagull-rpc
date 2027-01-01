@@ -8,7 +8,7 @@ import (
 	"github.com/thecodearcher/limen"
 	factor "github.com/thecodearcher/limen/plugins/two-factor"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Delivery sends a one-time code to a verified recipient.

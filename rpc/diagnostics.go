@@ -7,8 +7,8 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 type callPhase string

@@ -12,11 +12,11 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	wstransport "github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	rpcserver "github.com/v-grabko1999/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	wstransport "github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	rpcserver "github.com/seagull-rpc/seagull-rpc/server"
 )
 
 func TestSeagullTrustedWSS(t *testing.T) {

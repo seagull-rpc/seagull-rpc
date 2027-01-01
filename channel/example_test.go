@@ -3,7 +3,7 @@ package channel_test
 import (
 	"fmt"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/channel"
 )
 
 func ExampleStats_HasPath() {

@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 // Main runs the generator command with the built-in Go driver and extra.

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/internal/endpoint"
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/internal/endpoint"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
 )
 
 type inventoryConn struct {

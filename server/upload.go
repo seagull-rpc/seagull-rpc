@@ -14,8 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // UploadConfig limits transfer resources per session. Zero fields select defaults.

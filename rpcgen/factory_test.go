@@ -70,7 +70,7 @@ func TestCompositionAliasesDoNotShadowImports(t *testing.T) {
 	defer func() { cfg = saved }()
 	cfg.serviceImport = "example.org/internal/service"
 	cfg.contractImport = "example.org/contracts"
-	cfg.Library = "github.com/v-grabko1999/seagull-rpc"
+	cfg.Library = "github.com/seagull-rpc/seagull-rpc"
 	imp := newImports()
 	for _, name := range []string{"sync", "context", "errors", "service", "factory", "http"} {
 		pkg := types.NewPackage("example.org/modules/"+name, name)

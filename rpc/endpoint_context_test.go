@@ -7,7 +7,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
 )
 
 func TestEndpointCallContextDiscardsLateReply(t *testing.T) {

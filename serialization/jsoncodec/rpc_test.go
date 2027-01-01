@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/broadcast"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/internal/packet"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/serialization/jsoncodec"
+	"github.com/seagull-rpc/seagull-rpc/internal/broadcast"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/internal/packet"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/serialization/jsoncodec"
 )
 
 type pipeCodec struct {

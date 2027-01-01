@@ -19,9 +19,9 @@ import (
 	"go.opentelemetry.io/otel/trace"
 	"go.opentelemetry.io/otel/trace/noop"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Stage summarizes measurements for one operation in the current window.

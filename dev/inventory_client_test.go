@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
 )
 
 func TestClientInventoryProjection(t *testing.T) {

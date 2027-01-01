@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/quic"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/quic"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestChannelDirectQUICOnlyRPC(t *testing.T) {

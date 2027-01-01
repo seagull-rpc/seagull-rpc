@@ -123,7 +123,7 @@ The [54 individual runs](final/scale-observations.csv), [medians](final/scale-me
 
 ## Historical setup and reproduction
 
-- The [harness](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) uses Go clients, an author-based routing key, and SQLite on tmpfs. The nodes use `-capacity 1024`, with a sending window of eight requests. Clients and server share a process with `GOMAXPROCS=8`. Each of the eight nodes runs with `GOMAXPROCS=1`. CPU and memory figures cover the parent process only.
+- The [harness](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) uses Go clients, an author-based routing key, and SQLite on tmpfs. The nodes use `-capacity 1024`, with a sending window of eight requests. Clients and server share a process with `GOMAXPROCS=8`. Each of the eight nodes runs with `GOMAXPROCS=1`. CPU and memory figures cover the parent process only.
 - The Linux network namespace has only loopback. Startup and migration from WS are verified before timing. The harness checks both legs, the active transport, authors, message bodies, IDs, recipients, duplicates, database row count, and SQLite integrity. In each run every client posts once and receives all 500 events. The worker used for transport comparison supports the relevant transport. The ordinary node and Wails switch to QUIC, while the browser switches to WebRTC.
 - Revision order alternates and transport order rotates. The initial series recorded local Monero as `paused no_light` in Tera. For the rerun after power returned, the active miner was temporarily paused through Tera and recorded as `off`. Results can differ on other hosts, browsers, WANs, and mobile networks.
 - The [592 observations](observations.csv), [medians](medians.csv), [pooled medians](pooled.csv), and [benchstat output](benchstat.txt) supplement the tables. `Stress` in benchstat means a full window of concurrent posts.
@@ -140,7 +140,7 @@ The [runner](measure.sh) builds both revisions and executes the series. The [sum
 
 ## Delegation cost with matched storage across three generations
 
-[BenchmarkMatched](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/placement_test.go) uses real loopback WebSocket connections. The client sends sequential requests with a body of 128 bytes. Authorization, writes with `OperationID`, response reads, and validation are identical in all three builds. The RPC revisions rotate over eight rounds. The test runs all roles in one process and excludes broadcasts and the UI. It measures RAM and SQLite separately, with the SQLite file on tmpfs.
+[BenchmarkMatched](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/placement_test.go) uses real loopback WebSocket connections. The client sends sequential requests with a body of 128 bytes. Authorization, writes with `OperationID`, response reads, and validation are identical in all three builds. The RPC revisions rotate over eight rounds. The test runs all roles in one process and excludes broadcasts and the UI. It measures RAM and SQLite separately, with the SQLite file on tmpfs.
 
 | Generation and execution | Crossings | Reverse calls | RAM, µs | SQLite, µs | SQLite p95, µs | SQLite allocations |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -183,7 +183,7 @@ The first `recheck.py` invocation creates the `recheck` directory. It runs 12 pa
 
 `--scale` runs a separate `scale` series on the final measured revision with one QUIC node. The three client transports run in all six possible orders. Each order includes chats with 10, 100, and 500 sessions. This changes broadcast fan-out while holding the window at eight posts. The runner refuses to overwrite populated directories to preserve the raw results.
 
-The separate [browser test](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/browser_delivery_test.go) requires Chrome, npm dependencies for the TypeScript SDK, a built `bin/seagull-node-chat`, and an ICE-accessible interface. Chrome could not open the DataChannel with only `lo` during these measurements. The recorded run created a `dummy` interface with no external network access inside a private namespace. The commands were run from `seagull_example`. The interface settings apply only inside `unshare`.
+The separate [browser test](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/browser_delivery_test.go) requires Chrome, npm dependencies for the TypeScript SDK, a built `bin/seagull-node-chat`, and an ICE-accessible interface. Chrome could not open the DataChannel with only `lo` during these measurements. The recorded run created a `dummy` interface with no external network access inside a private namespace. The commands were run from `seagull_example`. The interface settings apply only inside `unshare`.
 
 ```sh
 make headless
@@ -200,4 +200,4 @@ unshare --user --map-root-user --net bash -ec '
 grep 'ChromeDelivery ' chrome.log
 ```
 
-Verify the `go test` exit code, the `PASS` summary, and 20 lines containing `ChromeDelivery`. Pairs alternate between WS → WebRTC and WebRTC → WS. Each point uses its own server, database, node, and sessions. The timer within the [page](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-browser.mjs) starts after registration, login, migration, loading history, and 32 warm-up posts. Eight senders can each have one in-flight request. The next request starts after both the RPC response and eight confirmed event receipts. The test checks contents, author, `OperationID`, contiguous IDs per participant, absence of duplicates, unchanged active transports, 552 Chat calls on the node, and SQLite integrity.
+Verify the `go test` exit code, the `PASS` summary, and 20 lines containing `ChromeDelivery`. Pairs alternate between WS → WebRTC and WebRTC → WS. Each point uses its own server, database, node, and sessions. The timer within the [page](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-browser.mjs) starts after registration, login, migration, loading history, and 32 warm-up posts. Eight senders can each have one in-flight request. The next request starts after both the RPC response and eight confirmed event receipts. The test checks contents, author, `OperationID`, contiguous IDs per participant, absence of duplicates, unchanged active transports, 552 Chat calls on the node, and SQLite integrity.

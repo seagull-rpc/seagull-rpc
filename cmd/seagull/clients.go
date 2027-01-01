@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 func changeClients(root, mod, command string, names []string, opts map[string]string) error {

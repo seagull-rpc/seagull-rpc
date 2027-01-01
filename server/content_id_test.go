@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type lookupDiskStorage struct {

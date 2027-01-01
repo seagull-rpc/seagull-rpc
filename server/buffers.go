@@ -3,10 +3,10 @@ package server
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func (s *Session) serveStream(stream channel.Stream) bool {

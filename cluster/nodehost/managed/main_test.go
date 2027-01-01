@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
-	nodeseagull "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
+	nodeseagull "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 type nodeFactory struct {

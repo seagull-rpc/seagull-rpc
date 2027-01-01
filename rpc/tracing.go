@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
 )
 
 func startClientSpan(ctx context.Context, method string) (context.Context, *observe.Span) {

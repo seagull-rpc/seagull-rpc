@@ -36,7 +36,7 @@ To use a dictionary only for clients, place `chat.dict` beside the configuration
 }
 ```
 
-For INI, pass `config/app.ini` to `LoadCompression` from `github.com/v-grabko1999/seagull-rpc/channel/seagull`.
+For INI, pass `config/app.ini` to `LoadCompression` from `github.com/seagull-rpc/seagull-rpc/channel/seagull`.
 
 ```ini
 [compression]
@@ -48,7 +48,7 @@ mode = off
 
 Both sections accept all three modes, and each can select a separate dictionary. The generated server loads the settings once and passes each policy to the appropriate channel.
 
-The example aliases `github.com/v-grabko1999/seagull-rpc/channel/seagull` to `channel` and `github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull` to `nodeseagull`. `appdata` is `github.com/v-grabko1999/seagull-rpc/appdata`, and `seagull.Files()` supplies the application's embedded filesystem. `signingKey` is a `rotation.Signer`. The application supplies `storage`, `ctx`, `mux`, and `app`. See the generated `internal/server/server.go` for the complete startup sequence.
+The example aliases `github.com/seagull-rpc/seagull-rpc/channel/seagull` to `channel` and `github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull` to `nodeseagull`. `appdata` is `github.com/seagull-rpc/seagull-rpc/appdata`, and `seagull.Files()` supplies the application's embedded filesystem. `signingKey` is a `rotation.Signer`. The application supplies `storage`, `ctx`, `mux`, and `app`. See the generated `internal/server/server.go` for the complete startup sequence.
 
 ```go
 compression, err := channel.LoadCompression(seagull.Files(), "config/app.json")

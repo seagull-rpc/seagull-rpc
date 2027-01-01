@@ -17,7 +17,7 @@ import (
 	"github.com/thecodearcher/limen/plugins/oauth"
 	factor "github.com/thecodearcher/limen/plugins/two-factor"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Authentication errors distinguish rejected credentials from an invalid

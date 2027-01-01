@@ -2,7 +2,7 @@
 
 ## Set up a local checkout
 
-Check out [seagull-rpc-ts](https://github.com/v-grabko1999/seagull-rpc-ts) beside this repository. The SDK is used by integration tests. The Go module itself has no local replacement directives.
+Check out [seagull-rpc-ts](https://github.com/seagull-rpc/seagull-rpc-ts) beside this repository. The SDK is used by integration tests. The Go module itself has no local replacement directives.
 
 Use the Go toolchain from [CI](.github/workflows/ci.yml), Make, a C compiler and the Wails 3 system libraries (GTK 4 and WebKitGTK 6.0 on Linux). The [workflow](.github/workflows/ci.yml) lists the exact setup and checks.
 

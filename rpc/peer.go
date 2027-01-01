@@ -6,8 +6,8 @@ import (
 	"io"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
 )
 
 // IsStream reports whether the method is explicitly registered as a stream.

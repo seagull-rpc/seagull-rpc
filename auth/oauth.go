@@ -3,7 +3,7 @@ package auth
 import (
 	"github.com/thecodearcher/limen/plugins/oauth"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // BeginOAuth returns a URL for the system browser. The server keeps the one-time

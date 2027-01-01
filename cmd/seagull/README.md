@@ -2,27 +2,27 @@
 
 Use `seagull new` to create an application. Inside it, run `go tool seagull` with the application’s `go.mod` and `seagull/rpcgen.json`. The scaffold declares both `seagull` and the project-specific `rpcgen` as Go tools.
 
-## Install from main
+## Install from a local checkout
 
-Install Git and the [Go version declared by the module](../../go.mod) or a newer one. Put Go's binary directory on your `PATH`. Run the following commands in a clean directory.
+Install Git and the [Go version declared by the module](../../go.mod) or a newer one. Put Go's binary directory on your `PATH`. Run the following commands from the directory containing the migrated framework checkout.
 
 ```sh
-GONOPROXY=github.com/v-grabko1999/seagull-rpc go install github.com/v-grabko1999/seagull-rpc/cmd/seagull@main
+(cd seagull-rpc && GOWORK=off go install ./cmd/seagull)
 seagull generators
-seagull new notes --module example.org/notes --go-only
+seagull new notes --module example.org/notes --framework ./seagull-rpc --go-only
 cd notes
 go tool seagull check
 ```
 
-`GONOPROXY` tells Go to resolve this module directly from GitHub for the install command. This avoids a cached branch revision. Go resolves `main` to a specific revision. The CLI writes that version into the new application’s `go.mod`. Use `go tool seagull` inside the project to keep the CLI and runtime on the same revision. See the [typed client example](../../README.md#call-the-generated-api) for a complete call.
+The framework checkout must declare `github.com/seagull-rpc/seagull-rpc` in its `go.mod`. The scaffold records a local replacement. Use `go tool seagull` inside the project to use that same framework checkout. See the [typed client example](../../README.md#call-the-generated-api) for a complete call.
 
 ## Browser and desktop clients
 
-Install the CLI as above. For a separate application with a TypeScript client and a Wails desktop app, run the following commands in a fresh directory. The SDK checkout supplies the browser driver, shared Vue components and UI templates.
+Install the CLI as above. For a separate application with a TypeScript client and a Wails desktop app, run the following commands from the same parent directory. Use the SDK checkout that declares the new module path. The SDK checkout supplies the browser driver, shared Vue components and UI templates.
 
 ```sh
-git clone --branch main https://github.com/v-grabko1999/seagull-rpc-ts.git
-seagull new dashboard --module example.org/dashboard --driver ./seagull-rpc-ts
+git clone --branch main https://github.com/seagull-rpc/seagull-rpc-ts.git
+seagull new dashboard --module example.org/dashboard --framework ./seagull-rpc --driver ./seagull-rpc-ts
 cd dashboard
 go tool seagull service Dashboard --clients pwa,wails
 go tool seagull contract Dashboard Status --public
@@ -40,7 +40,7 @@ Run the following commands from the `seagull-rpc` checkout. Go alone is sufficie
 
 ```sh
 go build -o bin/seagull ./cmd/seagull
-./bin/seagull new ../notes --module example.org/notes --go-only
+./bin/seagull new ../notes --module example.org/notes --framework . --go-only
 cd ../notes
 go tool seagull service Notes --clients native
 go tool seagull contract Notes Echo --public
@@ -142,7 +142,7 @@ Client sessions use Zstandard without a dictionary by default. Worker sessions s
 
 ## Add a Notes worker
 
-In `internal/service/notes.go`, import `github.com/v-grabko1999/seagull-rpc/rpc`. Declare a profile marker and embed it directly in the existing service.
+In `internal/service/notes.go`, import `github.com/seagull-rpc/seagull-rpc/rpc`. Declare a profile marker and embed it directly in the existing service.
 
 ```go
 type NotesNode struct{}

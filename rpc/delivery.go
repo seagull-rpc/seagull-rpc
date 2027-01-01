@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/broadcast"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/internal/broadcast"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
 )
 
 // Sessions associates a logical endpoint with state shared by all services.

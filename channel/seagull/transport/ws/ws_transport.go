@@ -11,8 +11,8 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Config configures the WebSocket provider. The application owns routing and the HTTP

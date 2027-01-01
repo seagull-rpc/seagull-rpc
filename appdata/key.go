@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/internal/privatefile"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/internal/privatefile"
 )
 
 // ServerKeyFile stores the current seed followed by public rotation records.

@@ -13,4 +13,4 @@ See [server identity and rotation](cmd/seagull/README.md#server-key) and [sessio
 
 ## Report a problem privately
 
-[Report a vulnerability privately on GitHub](https://github.com/v-grabko1999/seagull-rpc/security/advisories/new). Include the affected commit, environment, expected behavior and a minimal reproduction using disposable data. Remove real keys, session identifiers, payloads and account details. Avoid posting security-sensitive details in public issues.
+[Report a vulnerability privately on GitHub](https://github.com/seagull-rpc/seagull-rpc/security/advisories/new). Include the affected commit, environment, expected behavior and a minimal reproduction using disposable data. Remove real keys, session identifiers, payloads and account details. Avoid posting security-sensitive details in public issues.

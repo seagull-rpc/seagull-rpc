@@ -1,6 +1,6 @@
 # Building and running worker nodes
 
-[Architecture](architecture.md) · [CLI](../cmd/seagull/README.md) · [rpcgen](../rpcgen/README.md) · [Example chat](https://github.com/v-grabko1999/seagull_example/blob/main/README.md) · [Prior verification](refactoring.md) · [Delegation benchmarks](benchmarks-architecture/README.md)
+[Architecture](architecture.md) · [CLI](../cmd/seagull/README.md) · [rpcgen](../rpcgen/README.md) · [Example chat](https://github.com/seagull-rpc/seagull_example/blob/main/README.md) · [Prior verification](refactoring.md) · [Delegation benchmarks](benchmarks-architecture/README.md)
 
 The unit of placement is a root RPC service. The generated code calls the same application factory method on the server and each worker containing the service. The application supplies the service’s dependencies in each process. Workers change where the next request runs without changing the client API.
 
@@ -10,7 +10,7 @@ The example’s single-server and worker modes use the same `seagull/rpcgen.json
 
 ```json
 {
-  "library": "github.com/v-grabko1999/seagull-rpc",
+  "library": "github.com/seagull-rpc/seagull-rpc",
   "contracts": "../contracts",
   "service": "../internal/service",
   "generated": "../internal/generated",
@@ -24,7 +24,7 @@ The example’s single-server and worker modes use the same `seagull/rpcgen.json
 
 Without `rpc.NewNode` declarations, the server uses `rpc.Registry` directly. It needs no worker credentials, `/nodes` route, reservations, background discovery, or worker startup delay. `rpc.ServerOnly` calls are ordinary Go calls within that process.
 
-To add the three example profiles, import `github.com/v-grabko1999/seagull-rpc/rpc` in the service package and declare markers. Preserve the existing fields, methods, and constructors. Use keyed literals for service structs when adding marker fields.
+To add the three example profiles, import `github.com/seagull-rpc/seagull-rpc/rpc` in the service package and declare markers. Preserve the existing fields, methods, and constructors. Use keyed literals for service structs when adding marker fields.
 
 ```go
 type ChatNode struct{}
@@ -49,9 +49,9 @@ type Video struct {
 }
 ```
 
-`rpc.NewNode[AV]("chat-video")` includes services that directly embed `AV` by value. One service can embed several markers. To return the [example](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/nodes.go) to a single server, remove the three declarations and the unused import, or remove `nodes.go` entirely. Filenames are arbitrary. The profile set is fixed at generation time.
+`rpc.NewNode[AV]("chat-video")` includes services that directly embed `AV` by value. One service can embed several markers. To return the [example](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/nodes.go) to a single server, remove the three declarations and the unused import, or remove `nodes.go` entirely. Filenames are arbitrary. The profile set is fixed at generation time.
 
-In chat, [Factory.Chat](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/factory.go) opens application storage, obtains local components, and passes them to its constructor. The generator recognizes the factory method. Its implementation is ordinary Go. `Inbox` and `Direct` declare who may initiate incoming client calls. The generated `dependencies.json` lists factory methods, admission hooks, profiles, and explicit server callbacks.
+In chat, [Factory.Chat](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/factory.go) opens application storage, obtains local components, and passes them to its constructor. The generator recognizes the factory method. Its implementation is ordinary Go. `Inbox` and `Direct` declare who may initiate incoming client calls. The generated `dependencies.json` lists factory methods, admission hooks, profiles, and explicit server callbacks.
 
 ## Build
 
@@ -63,7 +63,7 @@ go tool seagull build
 ./bin/seagull-server
 ```
 
-`generate` invokes the project’s rpcgen. `build` runs generation before compiling. In the [chat example](https://github.com/v-grabko1999/seagull_example/blob/main/Makefile), `make headless` builds the server and workers without UI, `make server` embeds the PWA, and `make desktop` creates `bin/seagull-desktop`. Chat's `make sql` is only for developers changing SQL queries or the schema. It is an application build step.
+`generate` invokes the project’s rpcgen. `build` runs generation before compiling. In the [chat example](https://github.com/seagull-rpc/seagull_example/blob/main/Makefile), `make headless` builds the server and workers without UI, `make server` embeds the PWA, and `make desktop` creates `bin/seagull-desktop`. Chat's `make sql` is only for developers changing SQL queries or the schema. It is an application build step.
 
 | Example executable | RPC roots | Constructor |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ Reuse a credential for the same worker instance. Paths supplied to `-db`, `-conf
 
 Applications create separate [Seagull channel](../channel/seagull/seagull.go) listeners for `/rpc` and `/nodes`, each with its own registry and authentication. Standard clients start on WS or WSS. After authentication, the server compares the advertised capabilities with its priorities and offers an upgrade. To use a different protocol, supply a `channel.Dialer` and `channel.Listener`.
 
-For standard workers, pass `nodeseagull.Server(dir, signer)` to `app.ServeNodes` and `nodeseagull.Pin(seagull.LoadServerKey)` to `IssueNode`. Both helpers come from `github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull`. To customize serialization or compression on the client, use `nodeseagull.Client(base, profile, pin, nodehost.ClientOptions{...})` and pass the server’s public key. On the server, call `nodeseagull.Server(dir, signer)(mux)` from `Factory.NodeServer` and update the returned serializer or compressor.
+For standard workers, pass `nodeseagull.Server(dir, signer)` to `app.ServeNodes` and `nodeseagull.Pin(seagull.LoadServerKey)` to `IssueNode`. Both helpers come from `github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull`. To customize serialization or compression on the client, use `nodeseagull.Client(base, profile, pin, nodehost.ClientOptions{...})` and pass the server’s public key. On the server, call `nodeseagull.Server(dir, signer)(mux)` from `Factory.NodeServer` and update the returned serializer or compressor.
 
 For a custom channel, provide `Channel` in both `Factory.NodeServer` and `Factory.NodeClient`. Pass `nil` as the standard factory to `app.ServeNodes` and issue credentials with `issue-node -custom-channel -profile <profile> -id <instance> -out <file>`. Remove the stock `Factory.NodeServerKey` from the service package if it imports the Seagull adapter through the application’s key loader. The generated custom worker uses `NodeClient` in this mode, with the channel responsible for server trust. The issuer still creates a distinct access secret for each worker. Public `/rpc` has independent channel settings.
 
@@ -219,6 +219,6 @@ Treat this as a guide for manually migrating an existing application.
 1. Back up code and data and stop the old processes. Move `clients.json` and `rpcgen.json` from `internal/service/` to `seagull/`. Update relative paths, `cmd/rpcgen`, and build scripts. Remove the `dependencies` and `nodes` sections, including empty sections.
 2. Add `service.Factory` with a method for each root. Move resource initialization and shutdown into the application. Keep SQL queries, migration files, and tools alongside the storage implementation. Chat uses `internal/storages/db_sql`. Existing in-memory data needs a separate import.
 3. Declare each `rpc.NewNode` profile and embed its marker directly in the selected roots. Create ordinary dependencies within the factory methods. Use an explicit server interface for operations owned only by the server.
-4. Pass the factory to `api.NewApplication(ctx, factory)`. Provide `func NewFactory(profile string) *Factory` for profiles. Call `app.Register`, `app.ServeNodes`, and the cleanup functions. Move application flags to `Factory.NodeFlags`. For custom channels and codecs, use `Factory.NodeClient(base, profile string) (nodehost.ClientOptions, error)` and `Factory.NodeServer(mux *http.ServeMux) (nodehost.ServerOptions, error)`. The client supplies a fresh `channel.Dialer` from a factory for each reconnect. The server supplies a `channel.Listener` and can register an HTTP handler through `ServerOptions.Mount`. The channel defines trust, and nodehost verifies worker credentials and profiles. See the [embedded settings loader](https://github.com/v-grabko1999/seagull_example/blob/main/seagull/config.go).
+4. Pass the factory to `api.NewApplication(ctx, factory)`. Provide `func NewFactory(profile string) *Factory` for profiles. Call `app.Register`, `app.ServeNodes`, and the cleanup functions. Move application flags to `Factory.NodeFlags`. For custom channels and codecs, use `Factory.NodeClient(base, profile string) (nodehost.ClientOptions, error)` and `Factory.NodeServer(mux *http.ServeMux) (nodehost.ServerOptions, error)`. The client supplies a fresh `channel.Dialer` from a factory for each reconnect. The server supplies a `channel.Listener` and can register an HTTP handler through `ServerOptions.Mount`. The channel defines trust, and nodehost verifies worker credentials and profiles. See the [embedded settings loader](https://github.com/seagull-rpc/seagull_example/blob/main/seagull/config.go).
 5. Move hand-written client code to `clients/apps/<name>`. Check the API generation rules in `seagull/clients.json`. Remove obsolete clients through `go tool seagull client <name> --remove` and keep any application files you still need.
 6. Run `go tool seagull generate`, review `dependencies.json` and each `SG001`, then build clients, server, and workers at the same version. Issue one credential per instance. Generation fixes each profile’s services, and deployment decides the number of running instances.

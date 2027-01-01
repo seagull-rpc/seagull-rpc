@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type formatListener struct{ options channel.ServerOptions }

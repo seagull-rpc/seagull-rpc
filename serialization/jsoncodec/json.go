@@ -13,8 +13,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
 )
 
 // Serializer encodes RPC envelopes as JSON. Its zero value is ready to use.

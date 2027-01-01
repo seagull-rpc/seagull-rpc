@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 type traceParentKey struct{}

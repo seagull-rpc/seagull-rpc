@@ -11,11 +11,11 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/internal/dial"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	"github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/internal/dial"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	"github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/server"
 )
 
 func TestReadySessionWaitsForBootstrap(t *testing.T) {

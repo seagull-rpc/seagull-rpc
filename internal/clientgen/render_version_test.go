@@ -63,7 +63,7 @@ func TestPortableFrontendTemplates(t *testing.T) {
 				if err := json.Unmarshal([]byte(files[filepath.Join("clients", "apps", "pwa", "package.json")]), &pkg); err != nil {
 					t.Fatal(err)
 				}
-				if url := pkg.Dependencies["@seagull/rpc"]; url != "https://github.com/v-grabko1999/seagull-rpc-ts/releases/download/v1.2.3/seagull-rpc.tgz" {
+				if url := pkg.Dependencies["@seagull/rpc"]; url != "https://github.com/seagull-rpc/seagull-rpc-ts/releases/download/v1.2.3/seagull-rpc.tgz" {
 					t.Fatalf("SDK dependency = %q", url)
 				}
 			}

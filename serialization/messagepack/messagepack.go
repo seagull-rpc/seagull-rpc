@@ -6,8 +6,8 @@ import (
 
 	"github.com/vmihailenco/msgpack/v5"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
 )
 
 // Serializer encodes Seagull messages as MessagePack. Its zero value is ready to use.

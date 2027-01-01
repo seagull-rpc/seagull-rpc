@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
 )
 
 const (

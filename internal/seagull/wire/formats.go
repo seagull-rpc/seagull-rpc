@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"regexp"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/compression"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/serialization/messagepack"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/compression"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/serialization/messagepack"
 )
 
 // Formats is immutable for the lifetime of a client or listener. Bootstrap

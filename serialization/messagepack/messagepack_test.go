@@ -3,9 +3,9 @@ package messagepack_test
 import (
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/serialization/messagepack"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/serialization/messagepack"
 )
 
 func TestMessagePackValues(t *testing.T) {

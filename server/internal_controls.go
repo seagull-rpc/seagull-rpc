@@ -5,10 +5,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/internal/speedtest"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/speedtest"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // registerInternalControls binds library-owned operations directly to this

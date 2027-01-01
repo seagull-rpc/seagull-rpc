@@ -3,8 +3,8 @@ package wire
 import (
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // DefaultCompression limits the built-in channel for the target registry.

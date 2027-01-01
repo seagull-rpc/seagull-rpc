@@ -28,10 +28,10 @@ Throughput ranges overlap for all three transports. All six earlier WebRTC value
 
 ## Scope
 
-- The [test harness](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) creates the local database, server, and nodes on one host. Each run uses a fresh Linux loopback namespace. The competing CPU workload was paused and restored around the series.
-- User IDs are the routing keys. [Connection checks](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/transport_benchmark_test.go) verify the transport on both links. This benchmark holds those transports equal. A standard browser typically upgrades to WebRTC while its node uses QUIC.
+- The [test harness](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) creates the local database, server, and nodes on one host. Each run uses a fresh Linux loopback namespace. The competing CPU workload was paused and restored around the series.
+- User IDs are the routing keys. [Connection checks](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/transport_benchmark_test.go) verify the transport on both links. This benchmark holds those transports equal. A standard browser typically upgrades to WebRTC while its node uses QUIC.
 - Timing starts with established sessions. It excludes connection setup, key history checks, Vue rendering, and Wails startup. Real PWA and Wails clients were [tested separately](../../../review.md).
-- The [VPS lab](https://github.com/v-grabko1999/seagull_example/blob/main/test/vpslab/results/2026-12-30/README.md) measures constrained VMs and compression modes separately.
+- The [VPS lab](https://github.com/seagull-rpc/seagull_example/blob/main/test/vpslab/results/2026-12-30/README.md) measures constrained VMs and compression modes separately.
 
 ## Verify the measurements
 
@@ -42,7 +42,7 @@ sha256sum -c SHA256SUMS
 python3 ../summarize.py raw | diff -u medians.csv -
 ```
 
-To rerun from `seagull_example/` use Linux, Go, Node.js, iproute2, and available user and network namespaces. The [runner](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-transports.sh) builds the test server and node in a separate workspace with temporary keys. Control unrelated CPU load separately.
+To rerun from `seagull_example/` use Linux, Go, Node.js, iproute2, and available user and network namespaces. The [runner](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-transports.sh) builds the test server and node in a separate workspace with temporary keys. Control unrelated CPU load separately.
 
 ```sh
 set -euo pipefail

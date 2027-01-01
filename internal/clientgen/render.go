@@ -10,7 +10,7 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 // Render only plans files. The caller preflights the entire set and owns

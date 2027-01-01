@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
 )
 
 func TestResumptionTicketOneUse(t *testing.T) {

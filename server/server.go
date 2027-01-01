@@ -5,16 +5,16 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/compression"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/internal/endpoint"
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/compression"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/endpoint"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Authorization describes the session granted by the application.

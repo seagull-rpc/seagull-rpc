@@ -3,7 +3,7 @@ package dev
 import (
 	"net/http"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
 )
 
 // inventoryRoutes exposes only local, read-only inventory snapshots.

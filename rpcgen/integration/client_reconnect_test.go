@@ -6,7 +6,7 @@ func TestGeneratedClientReconnect(t *testing.T) {
 	dir := compositionFixture(t)
 	writeFixture(t, dir, "seagull/clients.json", `{"clients":{"native":"go"},"services":{"Chat":["native"]},"methods":{}}`)
 	writeFixture(t, dir, "contracts/types.go", `package contracts
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 type ClientContext struct { Session *rpc.Session }
 func NewClientContext(s *rpc.Session) *ClientContext { return &ClientContext{Session:s} }
 var Hook func()
@@ -18,7 +18,7 @@ func (q *Request) ClientMiddleware(r rpc.Request, c *ClientContext) error {
 type Response struct { Room, Local int }
 `)
 	writeFixture(t, dir, "service/stream.go", `package service
-import ("io"; "fixture/contracts"; "github.com/v-grabko1999/seagull-rpc/rpc")
+import ("io"; "fixture/contracts"; "github.com/seagull-rpc/seagull-rpc/rpc")
 func (*Chat) Stream(_ rpc.Request, _ *contracts.Request, src io.Reader, out *contracts.Response) error { n,err:=io.Copy(io.Discard,src);out.Room=int(n);return err }
 `)
 	writeFixture(t, dir, "runtimecheck/reconnect_test.go", `package runtimecheck
@@ -34,10 +34,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/server"
 )
 func TestGeneratedReconnectSession(t *testing.T) {
  pub,key,err:=ed25519.GenerateKey(nil); if err!=nil {t.Fatal(err)}
@@ -70,7 +70,7 @@ func TestGeneratedReconnectSession(t *testing.T) {
  result,err:=stream.Result();if err!=nil||result.Room!=6 {t.Fatalf("stream: %+v, %v",result,err)}
 }
 `)
-	for _, args := range [][]string{{"get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"}, {"tool", "rpcgen", "-config", "seagull/rpcgen.json"}, {"test", "-race", "./runtimecheck", "-run", "^TestGeneratedReconnectSession$", "-count=1"}} {
+	for _, args := range [][]string{{"get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"}, {"tool", "rpcgen", "-config", "seagull/rpcgen.json"}, {"test", "-race", "./runtimecheck", "-run", "^TestGeneratedReconnectSession$", "-count=1"}} {
 		if output, err := fixtureCommand(dir, args...); err != nil {
 			t.Fatalf("go %v: %v\n%s", args, err, output)
 		}

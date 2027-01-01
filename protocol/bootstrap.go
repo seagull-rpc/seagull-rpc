@@ -1,6 +1,6 @@
 package protocol
 
-import "github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
+import "github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
 
 // BootstrapHello offers the client's formats, channel profiles, and credentials.
 type BootstrapHello struct {

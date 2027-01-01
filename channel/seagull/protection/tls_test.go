@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
 )
 
 // tlsFrame is a test transport whose underlying byte stream is protected by

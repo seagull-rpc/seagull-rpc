@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestNotificationDoesNotBlockChannelDrain(t *testing.T) {

@@ -11,18 +11,18 @@ The December 28–29, 2026 [test environment](benchmarks.md) covered all three l
 | Go before the changes | Tests passed in 22 framework packages, 1 TypeScript driver package, and 5 example packages |
 | Go after the changes | `go vet`, normal tests, and race tests passed in the three modules, with 22, 1, and 7 tested packages respectively. The example also passed with `GOWORK=off` |
 | Two workers, one occupied slot each | [TestOppositeDependenciesAtCapacity](../cluster/nested_test.go) occupied both workers. Each called a dependency, both dependencies ran locally, and both slots were released. All 75 race runs passed |
-| [Admission and failure handling](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/distribution_test.go) | A guest invoking a direct call, Virtual, a batch, or a stream did not reserve Chat capacity. The Auth refusal prevented Send. Losing the response after a write required explicit retry with the same `OperationID` |
-| [Ownership](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/owner_test.go) and [tracing](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/tracing_test.go) | Revocation between reservation and publication blocked the write. One trace joined admission, Auth, Chat, and private calls. Checks covered nesting and excluded test secrets |
+| [Admission and failure handling](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/distribution_test.go) | A guest invoking a direct call, Virtual, a batch, or a stream did not reserve Chat capacity. The Auth refusal prevented Send. Losing the response after a write required explicit retry with the same `OperationID` |
+| [Ownership](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/owner_test.go) and [tracing](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/tracing_test.go) | Revocation between reservation and publication blocked the write. One trace joined admission, Auth, Chat, and private calls. Checks covered nesting and excluded test secrets |
 | Go compatibility | The baseline client with the newer server and the newer client with the baseline server passed registration, Send, bookmarks, two export flows, sign-in restoration, and revocation. The Chat worker matched its server in both cases |
 | TypeScript | The baseline passed 152 tests and the new snapshot passed 156. Type checking, lint, and build passed. Four client/server version pairs ran in separate processes with four stream size sets. The client retained its session after a timeout |
-| [Two SDK copies](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/test/compression.test.ts) | The newer SDK coordinates shared Zstandard initialization. Mixed versions in one process used [separate WASM instances](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/README.md) |
-| [PWA](https://github.com/v-grabko1999/seagull_example/blob/main/test/pwa-cluster.mjs) | Two Chrome profiles tested shared and private messages, video, export, restored sign-in, and sign-out. Both profiles kept running after a test worker received `SIGKILL`. A new worker joined with another capacity |
+| [Two SDK copies](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/test/compression.test.ts) | The newer SDK coordinates shared Zstandard initialization. Mixed versions in one process used [separate WASM instances](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/README.md) |
+| [PWA](https://github.com/seagull-rpc/seagull_example/blob/main/test/pwa-cluster.mjs) | Two Chrome profiles tested shared and private messages, video, export, restored sign-in, and sign-out. Both profiles kept running after a test worker received `SIGKILL`. A new worker joined with another capacity |
 | Wails | Linux WebKit in Xvfb completed registration, publication, bookmarking, and video with a combined worker. After stopping the worker, the same window published a second message and verified history, the bookmark, and sign-out |
 | Generation reproducibility | Two `make bindings` runs produced the same 16 files across four generated directories, including the JavaScript exporter. Rebuilding `driver/browser.js` produced the same SHA-256 digest |
 
 ## Extended runs
 
-The [stress test](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/cluster_stress_test.go) runs four clients, one server, and a temporary SQLite database while workers join and leave with varying capacity. Clients publish, repeat selected requests, check history, add and delete bookmarks, stream exports, sign out, and sign back in.
+The [stress test](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/cluster_stress_test.go) runs four clients, one server, and a temporary SQLite database while workers join and leave with varying capacity. Clients publish, repeat selected requests, check history, add and delete bookmarks, stream exports, sign out, and sign back in.
 
 | Run | Seed | Confirmed unique publications | Deadline retries | Disconnect retries |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ Some requests deliberately used 1 ms deadlines. The test client retried after th
 
 ## Reproduce the functional tests
 
-Start from the framework root after [setting up the example](https://github.com/v-grabko1999/seagull_example/blob/main/README.md).
+Start from the framework root after [setting up the example](https://github.com/seagull-rpc/seagull_example/blob/main/README.md).
 
 ```sh
 go test -race -cpu=1,2,8 -count=25 -timeout=4m -run '^TestOppositeDependenciesAtCapacity$' ./cluster

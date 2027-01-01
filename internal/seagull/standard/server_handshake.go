@@ -12,12 +12,12 @@ import (
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/secureframe"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/secureframe"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // performServerHandshake validates the client request, signs the response with the

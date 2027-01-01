@@ -7,9 +7,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 func OpenUploadStream(ctx context.Context, codec *Channel, state protocol.UploadState) (*Channel, error) {

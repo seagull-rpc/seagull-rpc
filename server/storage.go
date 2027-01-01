@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // FileStorage creates a temporary destination in the authorized session context.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Tracer connects the richer RPC observations to a runtime. The optional

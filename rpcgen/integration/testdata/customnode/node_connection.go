@@ -9,11 +9,11 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/serialization/jsoncodec"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/serialization/jsoncodec"
 )
 
 var nodeChannel MemoryChannel

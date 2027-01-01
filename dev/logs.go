@@ -13,8 +13,8 @@ import (
 
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
 )
 
 const (

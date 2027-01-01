@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Generic reply parsing

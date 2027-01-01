@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestClientCutoverWaitsForServerActiveConfirmation(t *testing.T) {

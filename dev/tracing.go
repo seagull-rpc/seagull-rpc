@@ -9,9 +9,9 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // rpcTracer owns the protocol adapter. It never reads or installs a process

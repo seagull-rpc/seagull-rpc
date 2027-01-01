@@ -9,8 +9,8 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	rpcserver "github.com/v-grabko1999/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	rpcserver "github.com/seagull-rpc/seagull-rpc/server"
 )
 
 func TestSeagullAcceptsAnyOrigin(t *testing.T) {

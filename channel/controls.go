@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Controls is the private RPC capability of one logical channel session.

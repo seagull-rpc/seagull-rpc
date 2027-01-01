@@ -8,9 +8,9 @@ import (
 	"io"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/compression"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/compression"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
 )
 
 const (

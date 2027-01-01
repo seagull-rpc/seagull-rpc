@@ -12,12 +12,12 @@ import (
 
 	"github.com/vmihailenco/msgpack/v5"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type countedNotification struct {

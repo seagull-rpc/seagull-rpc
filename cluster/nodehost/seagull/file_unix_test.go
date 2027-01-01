@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
+	"github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
 )
 
 func TestOpenRejectsUnsafePathsWithoutChangingModes(t *testing.T) {

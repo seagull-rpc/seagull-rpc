@@ -6,7 +6,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Layer creates a client environment for each logical session. All routes in the layer

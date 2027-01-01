@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/driver"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/driver"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type lifetimeFrame struct {

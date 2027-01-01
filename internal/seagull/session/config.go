@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
 )
 
 func ValidateProviders(providers []transport.Provider) error {

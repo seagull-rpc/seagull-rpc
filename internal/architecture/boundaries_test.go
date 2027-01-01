@@ -33,7 +33,7 @@ func TestNoDatabaseDependencies(t *testing.T) {
 		if path == "database/sql" {
 			t.Errorf("RPC/CLI loads %s", path)
 		}
-		if strings.HasPrefix(path, "github.com/v-grabko1999/seagull-rpc/") {
+		if strings.HasPrefix(path, "github.com/seagull-rpc/seagull-rpc/") {
 			for _, dep := range fields[1:] {
 				if dep == "database/sql" || strings.HasPrefix(dep, "database/sql/") {
 					t.Errorf("%s imports %s", path, dep)
@@ -43,8 +43,8 @@ func TestNoDatabaseDependencies(t *testing.T) {
 		for _, bad := range []string{
 			"modernc.org/sqlite", "github.com/mattn/go-sqlite3", "github.com/golang-migrate/migrate",
 			"github.com/sqlc-dev/sqlc", "github.com/coocood/freecache", "github.com/dgraph-io/badger",
-			"github.com/v-grabko1999/cache", "github.com/v-grabko1999/seagull-rpc/storage",
-			"github.com/v-grabko1999/seagull_example", "github.com/wailsapp/wails",
+			"github.com/v-grabko1999/cache", "github.com/seagull-rpc/seagull-rpc/storage",
+			"github.com/seagull-rpc/seagull_example", "github.com/wailsapp/wails",
 		} {
 			if path == bad || strings.HasPrefix(path, bad+"/") {
 				t.Errorf("RPC/CLI loads %s", path)
@@ -65,11 +65,11 @@ func TestCoreIsIndependentOfRuntimeDrivers(t *testing.T) {
 			for line := range strings.Lines(string(data)) {
 				path := strings.TrimSpace(line)
 				for _, bad := range []string{
-					"github.com/v-grabko1999/seagull-rpc/channel/seagull", "github.com/v-grabko1999/seagull-rpc/internal/seagull", "github.com/gorilla/websocket", "github.com/pion",
+					"github.com/seagull-rpc/seagull-rpc/channel/seagull", "github.com/seagull-rpc/seagull-rpc/internal/seagull", "github.com/gorilla/websocket", "github.com/pion",
 					"github.com/quic-go", "github.com/cloudflare/circl", "go.opentelemetry.io",
 					"github.com/klauspost/compress", "github.com/vmihailenco",
-					"github.com/v-grabko1999/seagull-rpc/serialization/messagepack", "github.com/v-grabko1999/seagull-rpc/serialization/jsoncodec", "github.com/v-grabko1999/seagull-rpc/dev",
-					"github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull", "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/managed",
+					"github.com/seagull-rpc/seagull-rpc/serialization/messagepack", "github.com/seagull-rpc/seagull-rpc/serialization/jsoncodec", "github.com/seagull-rpc/seagull-rpc/dev",
+					"github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull", "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/managed",
 				} {
 					if path == bad || strings.HasPrefix(path, bad+"/") {
 						t.Errorf("%s depends on driver or SDK %s", target, path)

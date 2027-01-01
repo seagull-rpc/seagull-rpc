@@ -12,10 +12,10 @@ import (
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	rpcserver "github.com/v-grabko1999/seagull-rpc/server"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	rpcserver "github.com/seagull-rpc/seagull-rpc/server"
 )
 
 // Test services.

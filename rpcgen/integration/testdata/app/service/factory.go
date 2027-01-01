@@ -5,7 +5,7 @@ import (
 
 	"fixture/local"
 	"fixture/room"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Owner marks the RPC boundary. The underlying application component is local.

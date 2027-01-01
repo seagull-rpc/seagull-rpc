@@ -13,8 +13,8 @@ import (
 	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 var _ telemetry.Provider = (*Runtime)(nil)

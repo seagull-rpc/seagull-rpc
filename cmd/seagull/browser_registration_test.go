@@ -23,10 +23,10 @@ func TestInstallBrowserWithExistingDependency(t *testing.T) {
 	if err := newProject(root, map[string]string{"module": "example.org/browser-test", "framework": framework, "go-only": "true"}); err != nil {
 		t.Fatal(err)
 	}
-	if err := goCmd(root, "mod", "edit", "-replace=github.com/v-grabko1999/seagull-rpc-ts="+driver); err != nil {
+	if err := goCmd(root, "mod", "edit", "-replace=github.com/seagull-rpc/seagull-rpc-ts="+driver); err != nil {
 		t.Fatal(err)
 	}
-	if err := goCmd(root, "get", "github.com/v-grabko1999/seagull-rpc-ts/driver@v0.0.0"); err != nil {
+	if err := goCmd(root, "get", "github.com/seagull-rpc/seagull-rpc-ts/driver@v0.0.0"); err != nil {
 		t.Fatal(err)
 	}
 	if err := installGenerator(root, "example.org/browser-test", "web", map[string]string{"generator": "pwa", "driver": driver}); err != nil {
@@ -46,7 +46,7 @@ func TestInstallBrowserWithExistingDependency(t *testing.T) {
 	// Registration is application code; aliases, conditions and helpers
 	// are valid. An installed TS driver must not be added twice.
 	custom := `package main
-import d "github.com/v-grabko1999/seagull-rpc-ts/driver"
+import d "github.com/seagull-rpc/seagull-rpc-ts/driver"
 func init() { if install() { drivers=append(drivers, d.TypeScript{}) } }
 func install() bool { return true }
 `

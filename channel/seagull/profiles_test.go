@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/quic"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/quic"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
 )
 
 func ids(ps []transport.Provider) []string {

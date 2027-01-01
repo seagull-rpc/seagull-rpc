@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func uploadStreamFixture(t *testing.T) (*rpcclient.Client, *Session, protocol.UploadState, *wire.Channel) {

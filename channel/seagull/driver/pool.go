@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 const attachTimeout = 15 * time.Second

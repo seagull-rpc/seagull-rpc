@@ -8,7 +8,7 @@ This report complements the [two-build comparison](README.md). It compares three
 
 The original G1 used a monolith and a separate example of manual delegation. In G2, a service running on a node could call back to the server over RPC to access state. In G3, the node constructs Chat and its dependencies through its own factory. Chat accesses storage locally.
 
-The [full application test](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/placement_baseline_test.go) sends a 128-byte message with a fresh operation ID or reads an empty history over WebSocket. Each combination runs eight times for 700 ms. The table reports median time per operation in microseconds.
+The [full application test](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/placement_baseline_test.go) sends a 128-byte message with a fresh operation ID or reads an empty history over WebSocket. Each combination runs eight times for 700 ms. The table reports median time per operation in microseconds.
 
 | Mode | Operation | G1 | G2 | G3 | G3 time relative to G2 |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -21,7 +21,7 @@ The [full application test](https://github.com/v-grabko1999/seagull_example/blob
 
 **All six full-chat operations took longer in G3 than in G2.** In G1 and G2, Room used server memory. G3 uses SQLite for the log and receipts. Authorization and message delivery also changed, so these results include all differences between the revisions.
 
-The [matched workload](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/placement_test.go) runs the same write without broadcasting in all generations, alternating run order over eight rounds of 950 ms. Its first series is in the [main report](README.md#delegation-cost-with-matched-storage-across-three-generations). The table shows an independent rerun from the full matrix. Tera reported no mains power during the first series. The rerun took place after power returned. Monero was paused during both. Compare revisions within a series.
+The [matched workload](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/placement_test.go) runs the same write without broadcasting in all generations, alternating run order over eight rounds of 950 ms. Its first series is in the [main report](README.md#delegation-cost-with-matched-storage-across-three-generations). The table shows an independent rerun from the full matrix. Tera reported no mains power during the first series. The rerun took place after power returned. Monero was paused during both. Compare revisions within a series.
 
 
 | Placement | Crossings | RAM, µs | SQLite on tmpfs, µs | SQLite allocations |
@@ -37,7 +37,7 @@ With the same SQLite write, one G3 Chat node took 22.21% less time than one G2 C
 
 ## Build, binary size, and readiness
 
-The [deployment harness](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-deployment.mjs) runs a warm-up and seven repetitions in each of two working copies. The earlier revision follows transport optimization. The final revision contains the application factory. Both copies had a byte-identical `clients/apps/pwa/embedded` directory. The Go cache was populated. The earlier CLI needed module metadata for sqlc. Both used `GOPROXY=file://$(go env GOMODCACHE)/cache/download`. In the later measured revision, `go tool seagull build` no longer included SQL generation.
+The [deployment harness](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-deployment.mjs) runs a warm-up and seven repetitions in each of two working copies. The earlier revision follows transport optimization. The final revision contains the application factory. Both copies had a byte-identical `clients/apps/pwa/embedded` directory. The Go cache was populated. The earlier CLI needed module metadata for sqlc. Both used `GOPROXY=file://$(go env GOMODCACHE)/cache/download`. In the later measured revision, `go tool seagull build` no longer included SQL generation.
 
 | Binary | Bytes before → after | Change | `go build` after, s | Readiness before → after, ms | RSS after, KiB |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -53,11 +53,11 @@ Median Video startup rose by 4.13 ms. Individual runs overlapped, spanning 11.07
 
 ### Cost of creating components
 
-The [lifecycle test](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/lifecycle_benchmark_test.go) ran six times with eight iterations each. Server creation took 4.24 ms. A separate test of constructing server services took 3.62 ms. The Chat, Video, and combined profile dependency trees took 377.66, 382.61, and 377.67 µs respectively. The initial connection including key exchange took 1.13 ms. Connecting a worker took 1.27 ms. User registration including password processing took 67.05 ms. These timings measure separate operations, so do not add their medians.
+The [lifecycle test](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/lifecycle_benchmark_test.go) ran six times with eight iterations each. Server creation took 4.24 ms. A separate test of constructing server services took 3.62 ms. The Chat, Video, and combined profile dependency trees took 377.66, 382.61, and 377.67 µs respectively. The initial connection including key exchange took 1.13 ms. Connecting a worker took 1.27 ms. User registration including password processing took 67.05 ms. These timings measure separate operations, so do not add their medians.
 
 ## Registration, delegation, and local fallback
 
-The [placement test](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/distribution_benchmark_test.go) exercises `Send128`, including a server built without node declarations. Each number is the median of six 950 ms runs. In the local-registration row, node profiles are present in the build and the test explicitly selects local registration.
+The [placement test](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/distribution_benchmark_test.go) exercises `Send128`, including a server built without node declarations. Each number is the median of six 950 ms runs. In the local-registration row, node profiles are present in the build and the test explicitly selects local registration.
 
 | Mode | µs/operation | p95, µs | Bytes/operation | Allocations | Crossings |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -93,7 +93,7 @@ Each private RPC to the server adds two crossings. On a node with local dependen
 
 ## One room with different process counts
 
-The [parallel post scenarios](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) use WebSocket on both legs. Each combination sends 500 posts six times. Every participant, including the sender, must receive each message. The window supports up to eight posts, except in the separate simultaneous-burst test. Each next send waits for the reply and all deliveries. Request crossing counts exclude broadcasts.
+The [parallel post scenarios](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) use WebSocket on both legs. Each combination sends 500 posts six times. Every participant, including the sender, must receive each message. The window supports up to eight posts, except in the separate simultaneous-burst test. Each next send waits for the reply and all deliveries. Request crossing counts exclude broadcasts.
 
 A room key routes all posts to one worker. An author key can use different replicas for users in the same room. With 500 clients, each posts once per run. The test checks the author, text, operation ID and message ID, delivery uniqueness, row count, selected worker, and SQLite integrity. Throughput tables report posts/s. Zero nodes means local execution with the gateway enabled. The harness sets 1 024 concurrent reservations per node so capacity does not limit the burst. The ordinary binary defaults to `-capacity 8`. This setting limits reservations independently of physical connections.
 
@@ -223,7 +223,7 @@ With 500 sessions, eight nodes reduced throughput of short calls by 54.91%. Loca
 
 ## Authorization, tracing, and the historical chat version
 
-The server's [active session check](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/sessions_test.go) takes 160.55 ns with zero allocations. The [Go call control](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/auth_benchmark_test.go) with a simplified permission check takes 7.15 ns directly and 16.75 ns through an interface, both with zero allocations. The same permission checked against SQLite takes 52.63 µs on the server and 54.16 µs on the node. Both make 27 allocations and zero network crossings for `Auth.Check`.
+The server's [active session check](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/sessions_test.go) takes 160.55 ns with zero allocations. The [Go call control](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/auth_benchmark_test.go) with a simplified permission check takes 7.15 ns directly and 16.75 ns through an interface, both with zero allocations. The same permission checked against SQLite takes 52.63 µs on the server and 54.16 µs on the node. Both make 27 allocations and zero network crossings for `Auth.Check`.
 
 Tracing with event recording raised median local post time from 395.99 to 414.13 µs and allocations from 382 to 417. With separate Chat and Video nodes, time rose from 562.94 to 591.59 µs and allocations from 515 to 563.
 

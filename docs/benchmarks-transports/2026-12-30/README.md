@@ -16,7 +16,7 @@ Each cell reports the median across six processes. For p95, this is the median o
 
 The client, server, and node in this series used `github.com/pion/interceptor v0.1.54`. With v0.1.53 the [preceding 18 runs](previous/medians.csv) produced 274.65 publishes/s for WebSocket, 144.60 for WebRTC, and 204.85 for QUIC. The ranges overlap. The two series confirm that the workload completes but do not isolate the effect of the library update.
 
-The [benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) resumes the session and reads history before timing. [Route checks](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/transport_benchmark_test.go) verify the active transport and epoch on both ends of each client session as well as the route to each node. Run order covers all six permutations.
+The [benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) resumes the session and reads history before timing. [Route checks](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/transport_benchmark_test.go) verify the active transport and epoch on both ends of each client session as well as the route to each node. Run order covers all six permutations.
 
 Go clients generated the load. The measurements exclude Vue rendering, WebView startup, connection setup, and an external network. In a standard deployment the server offers WebRTC to browsers and QUIC to Wails clients and nodes. This test uses the same transport on both links. See the [paired optimization runs](../optimized/README.md) and [architecture comparison](../../benchmarks-architecture/README.md).
 

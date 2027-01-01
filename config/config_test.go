@@ -7,7 +7,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/v-grabko1999/seagull-rpc/config"
+	"github.com/seagull-rpc/seagull-rpc/config"
 )
 
 type settings struct {

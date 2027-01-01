@@ -6,12 +6,12 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/broadcast"
-	"github.com/v-grabko1999/seagull-rpc/internal/packet"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/serialization/jsoncodec"
-	"github.com/v-grabko1999/seagull-rpc/serialization/messagepack"
+	"github.com/seagull-rpc/seagull-rpc/internal/broadcast"
+	"github.com/seagull-rpc/seagull-rpc/internal/packet"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/serialization/jsoncodec"
+	"github.com/seagull-rpc/seagull-rpc/serialization/messagepack"
 )
 
 type pass struct{ id string }

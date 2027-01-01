@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
 )
 
 func TestClosedClientNeverDials(t *testing.T) {

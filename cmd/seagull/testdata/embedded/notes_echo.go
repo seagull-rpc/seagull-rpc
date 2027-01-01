@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"example.org/project/contracts"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func (s *Notes) Echo(_ rpc.Request, q *contracts.NotesEchoRequest, out *contracts.NotesEchoResponse) error {

@@ -7,10 +7,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/compression"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/compression"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // ErrServerKey means the server identity could not be verified.

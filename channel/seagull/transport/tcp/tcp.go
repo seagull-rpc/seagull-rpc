@@ -7,7 +7,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
 )
 
 // Config contains the addresses for the role started on this provider.

@@ -6,17 +6,17 @@ Write the contracts and service methods in Go. Seagull generates the server regi
 
 **Try a two-way RPC with Git and Go 1.26.5 or newer.**
 
-These shell commands use `GONOPROXY` for Seagull so Go reads the current `main` branch from GitHub. A module proxy may still serve an older revision. The setting applies to the command only.
+Run the example from a local checkout that contains the `github.com/seagull-rpc/seagull-rpc` module path.
 
 ```sh
-GONOPROXY=github.com/v-grabko1999/seagull-rpc go run github.com/v-grabko1999/seagull-rpc/examples/roundtrip@main
+GOWORK=off go run ./examples/roundtrip
 ```
 
 The [example](examples/roundtrip/main.go) starts a loopback server and a Go client. The client calls `Greeting.Hello`. Before returning the greeting, the server calls `Client.Format` on that same client. The program prints `HELLO, SEAGULL!` and shuts down.
 
 [Architecture](#architecture) · [Go server](#go-server) · [Go client](#go-client) · [Middleware](#middleware) · [Network protocol](#network-protocol) · [Create a project](#create-a-project) · [Workers](#add-worker-nodes) · [Follow a chat message](#follow-a-chat-message)
 
-[CLI reference](cmd/seagull/README.md) · [Code generation](rpcgen/README.md) · [Go example](examples/roundtrip/main.go) · [Browser SDK](https://github.com/v-grabko1999/seagull-rpc-ts) · [Chat application](https://github.com/v-grabko1999/seagull_example)
+[CLI reference](cmd/seagull/README.md) · [Code generation](rpcgen/README.md) · [Go example](examples/roundtrip/main.go) · [Browser SDK](https://github.com/seagull-rpc/seagull-rpc-ts) · [Chat application](https://github.com/seagull-rpc/seagull_example)
 
 ## What you can build
 
@@ -25,8 +25,8 @@ The [example](examples/roundtrip/main.go) starts a loopback server and a Go clie
 | An API for several clients | Per-client method selection, typed calls, input validation, and server-side access checks | [Generate an API](#define-and-expose-an-api) |
 | Reusable request policies | Embed a Go component once to share normalization, validation, admission, and side-specific checks | [Middleware](#middleware) |
 | Live updates | Reverse RPCs, ordered events per recipient, and broadcasts that share encoding work | [Callbacks and broadcasts](#callbacks-and-broadcasts) |
-| A desktop app with a web UI | A Go client for networking and application state, with Wails bindings for Vue | [Desktop chat](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/wails/workspace.go) |
-| A web application | A TypeScript client that runs in the browser and accepts a server-initiated WebRTC upgrade | [Browser SDK](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/README.md#browser) |
+| A desktop app with a web UI | A Go client for networking and application state, with Wails bindings for Vue | [Desktop chat](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/wails/workspace.go) |
+| A web application | A TypeScript client that runs in the browser and accepts a server-initiated WebRTC upgrade | [Browser SDK](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/README.md#browser) |
 | Background workers | Placement by Go markers, generated entry points, capacity limits, and local execution when no worker is available | [Worker profiles](#add-worker-nodes) |
 | Large payloads or peer communication | Input and duplex streams, resumable file transfers, and authorized peer routes | [Streams and uploads](#streams-and-uploads) |
 | Account access | Session roles, application-defined guards, password sign-in, OAuth, and second factors | [Sessions](#session-state-and-access) · [Authentication](auth/README.md) |
@@ -57,7 +57,7 @@ flowchart TB
     Worker --> Store
 ```
 
-With no workers connected, the gateway runs the service itself. The [chat](https://github.com/v-grabko1999/seagull_example) can also run `Chat` and `Video` separately or together on one worker. Each process gets its own service instances. The application decides which durable state they share.
+With no workers connected, the gateway runs the service itself. The [chat](https://github.com/seagull-rpc/seagull_example) can also run `Chat` and `Video` separately or together on one worker. Each process gets its own service instances. The application decides which durable state they share.
 
 The [architecture guide](docs/architecture.md) explains dependency direction, service composition, and state ownership. The [distribution guide](docs/distribution.md) covers worker registration, capacity, and routing.
 
@@ -211,11 +211,11 @@ A failed upgrade keeps a healthy route. If an active path fails, the channel may
 
 ## Create a project
 
-Use the Go version in [go.mod](go.mod) or newer and put Go’s binary directory on your `PATH`. Install the CLI from `main`. It records the exact Go revision in your application’s `go.mod`. The following project uses the native Go client.
+Use the Go version in [go.mod](go.mod) or newer and put Go’s binary directory on your `PATH`. From the directory containing the migrated `seagull-rpc` checkout, install the CLI and create a project using the local framework. The following project uses the native Go client.
 
 ```sh
-GONOPROXY=github.com/v-grabko1999/seagull-rpc go install github.com/v-grabko1999/seagull-rpc/cmd/seagull@main
-seagull new notes --module example.org/notes --go-only
+(cd seagull-rpc && GOWORK=off go install ./cmd/seagull)
+seagull new notes --module example.org/notes --framework ./seagull-rpc --go-only
 cd notes
 go tool seagull module notes
 go tool seagull service Notes --clients native
@@ -224,7 +224,7 @@ go tool seagull check
 go run ./cmd/server
 ```
 
-To create a browser and desktop app, follow the [frontend setup](cmd/seagull/README.md#browser-and-desktop-clients). Pass `--driver` with the path to the TypeScript SDK checkout. The browser and Wails scaffolds use the SDK’s UI templates. Use `--clients pwa,wails` when assigning service methods to these clients.
+To create a browser and desktop app, follow the [frontend setup](cmd/seagull/README.md#browser-and-desktop-clients). Pass `--framework` and `--driver` with the paths to the local framework and TypeScript SDK checkouts. The browser and Wails scaffolds use the SDK’s UI templates. Use `--clients pwa,wails` when assigning service methods to these clients.
 
 | Scaffold option | Output |
 | --- | --- |
@@ -251,8 +251,8 @@ import (
 	"example.org/notes/contracts"
 	native "example.org/notes/internal/generated/clients/native"
 	"example.org/notes/seagull"
-	transport "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/client"
+	transport "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/client"
 )
 
 func main() {
@@ -332,7 +332,7 @@ A method-specific rule replaces its service rule. Generation defaults to an empt
 - `clients/apps/<name>/` owns each frontend's workflows, state, and connection. Use `clients/shared/{src,assets,data}` for shared components, images, fonts, and public data. Each executable has an entry point in `cmd/<name>/`.
 - `rpcgen` writes Go output to `internal/generated/{clients,steps,server}` and `cmd/nodes`. Browser language drivers write to `clients/apps/<name>/src/generated`. Wails uses the Go RPC client and imports UI bindings from `frontend/bindings/`. Run `make wails-bindings` to generate the local bindings, or `make wails` to generate both APIs and build the app.
 - `cmd/rpcgen` registers the [language drivers](rpcgen/language.go). `Name` identifies the driver, `Runtime` selects the implementation and Local or Virtual mode, and `Generate` receives the filtered methods.
-- `seagull/config/` contains application-defined [embedded INI and JSON](config/README.md). The application creates and closes its resources. The scaffold needs no database. The [chat factory](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/factory.go) shows shared storage. An optional [standalone cache](https://github.com/v-grabko1999/cache) is available as a separate Go module.
+- `seagull/config/` contains application-defined [embedded INI and JSON](config/README.md). The application creates and closes its resources. The scaffold needs no database. The [chat factory](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/factory.go) shows shared storage. An optional [standalone cache](https://github.com/v-grabko1999/cache) is available as a separate Go module.
 
 `api.NewApplication(ctx, service.NewFactory(""))` calls the application factory. A generated worker passes its profile name to `NewFactory` and builds the selected services. `app.Register(registry)` registers services and `app.Close()` runs application cleanup. The CLI creates factory methods such as `func (*Factory) Notes(context.Context) (*Notes, error)`. Implement their bodies in your application.
 
@@ -351,7 +351,7 @@ The [generator](rpcgen/README.md) resolves paths relative to `seagull/rpcgen.jso
 
 A request can carry reusable Go code as well as data. For example, embed `Member` to require a room membership and `Text` to trim and check a message. Define the hooks on those types, regenerate, and every request that embeds them gets the same checks. The generated code makes ordinary Go method calls. You can set a breakpoint in any hook.
 
-[Try it on Notes.Echo](#add-middleware-to-notesecho) · [Read the chat contract](https://github.com/v-grabko1999/seagull_example/blob/main/contracts/chat.go#L45) · [See the generator](rpcgen/plan.go)
+[Try it on Notes.Echo](#add-middleware-to-notesecho) · [Read the chat contract](https://github.com/seagull-rpc/seagull_example/blob/main/contracts/chat.go#L45) · [See the generator](rpcgen/plan.go)
 
 ### When each hook runs
 
@@ -380,7 +380,7 @@ package contracts
 import (
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Prepare trims the value before validation.
@@ -431,7 +431,7 @@ Use the same optional second argument for `BeforeRoute` to receive the gateway s
 
 ### Compose checks across methods
 
-The [chat request](https://github.com/v-grabko1999/seagull_example/blob/main/contracts/chat.go#L123) combines three components.
+The [chat request](https://github.com/seagull-rpc/seagull_example/blob/main/contracts/chat.go#L123) combines three components.
 
 ```go
 type SendRequest struct {
@@ -443,7 +443,7 @@ type SendRequest struct {
 
 1. The client runs `Text.Prepare`, `Text.Validate`, `Operation.Validate` and `Member.Auth.Middleware`. `Auth` reads the current display name from the session into an unexported field.
 2. At the gateway, `Member.BeforeRoute` checks the room grant. Then `SendRequest.BeforeRoute` receives a `DeliveryObserver` implemented by the gateway’s `Chat` service and records the operation ID for tracing.
-3. The executor repeats the text and operation checks, then runs `Member.Auth.Middleware` to read the name from its own session view. `Member.BeforeRoute` runs only on the gateway. [`Chat.Send`](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/services.go#L58) calls `Auth.Check` and compares the authenticated caller with `q.User()`. The store checks the grant again when writing the message.
+3. The executor repeats the text and operation checks, then runs `Member.Auth.Middleware` to read the name from its own session view. `Member.BeforeRoute` runs only on the gateway. [`Chat.Send`](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/services.go#L58) calls `Auth.Check` and compares the authenticated caller with `q.User()`. The store checks the grant again when writing the message.
 
 Embed components by value. A named field does not add steps. Only methods declared on a component count, so a promoted method does not run again on the parent. If two branches share a component without input fields, the generator runs it once per phase and copies the result by Go assignment. Reference fields remain shared. If a repeated component has exported request data and an active hook, the generator reports both paths.
 
@@ -458,7 +458,7 @@ if errors.As(err, &problem) && problem.Code == rpc.InvalidArgument {
 }
 ```
 
-In TypeScript, catch [`RpcError`](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/README.md#middleware) and read `code`, `field` and `message`. The alternative `Validate() (bool, string)` reports the component path on failure. Use `rpc.Invalid` when the UI needs a particular input name. Use `registry.SetErrorMapper` to translate returned application errors into RPC errors consistently.
+In TypeScript, catch [`RpcError`](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/README.md#middleware) and read `code`, `field` and `message`. The alternative `Validate() (bool, string)` reports the component path on failure. Use `rpc.Invalid` when the UI needs a particular input name. Use `registry.SetErrorMapper` to translate returned application errors into RPC errors consistently.
 
 ## Session state and access
 
@@ -484,7 +484,7 @@ type ArchiveRequest struct {
 
 A handler writes replicated application data with `r.Session.Set(r, "locale", "en")` and reads it with `r.Session.Get("locale")`. Check the write error before continuing. A successful write includes the replica acknowledgement. Keep server-only secrets out of replicated values. The prefix `_seagull.` is reserved.
 
-The optional [auth package](auth/README.md) integrates Limen for passwords, OAuth and second factors. See [session authorization](docs/architecture.md#session-authorization-and-recovery) and the [chat’s sign-in and logout code](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/sessions.go).
+The optional [auth package](auth/README.md) integrates Limen for passwords, OAuth and second factors. See [session authorization](docs/architecture.md#session-authorization-and-recovery) and the [chat’s sign-in and logout code](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/sessions.go).
 
 ## Callbacks and broadcasts
 
@@ -509,7 +509,7 @@ subscribers.BroadcastContext(r, func(s *rpc.Session) bool {
 }, "Inbox.Receive", event)
 ```
 
-Delivery is asynchronous. Treat the event and everything it references as immutable after enqueueing. Each recipient gets events in queue order. A full queue, a failed callback or a missing acknowledgement ends that session. The default limit is 64 pending events per session. Applications own history and replay. The [chat event reader](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/events.go) reads committed messages from storage.
+Delivery is asynchronous. Treat the event and everything it references as immutable after enqueueing. Each recipient gets events in queue order. A full queue, a failed callback or a missing acknowledgement ends that session. The default limit is 64 pending events per session. Applications own history and replay. The [chat event reader](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/events.go) reads committed messages from storage.
 
 With the standard drivers, a broadcast serializes the event once. Matching batches share compressed bodies by mode and dictionary. Each channel still protects its own frames. See the [broadcast format](protocol/README.md#broadcast-frames).
 
@@ -545,7 +545,7 @@ The outer error reports a failure of the batch RPC itself. Some operations may a
 | Talk to another session | Register a peer service and authorize the pair and method in `AllowPeer` | `c.CallPeer` returns the route used. `c.OpenPeerStream` also exposes bytes |
 | Upload a file | Supply a [`server.FileStorage`](server/storage.go) to `server.New` | `c.Upload(ctx, client.UploadOptions{Destination: name, Size: size}, source)` with an `io.ReadSeeker` |
 
-Keep the context alive until the stream ends. Read the data you need before calling `stream.Result(&out)` once. It discards any unread bytes and releases the stream. Generated Go streams return a typed reply from `Result()`. Use `Close()` to abandon a call. See [chat export](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/chat_export.go) and [video streaming](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/video.go).
+Keep the context alive until the stream ends. Read the data you need before calling `stream.Result(&out)` once. It discards any unread bytes and releases the stream. Generated Go streams return a typed reply from `Result()`. Use `Close()` to abandon a call. See [chat export](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/chat_export.go) and [video streaming](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/video.go).
 
 A peer interface uses `peer` in `clientServices`. Set `client.Config.PeerRegistry` and optionally `PeerPermission`. The server verifies the sender and supplies `Request.PeerID`. A direct stream needs a compatible active `PeerDriver` on both sides. Other authorized calls can use the relay.
 
@@ -561,7 +561,7 @@ The Go client accepts a [`channel.Dialer`](channel/channel.go) and the server ac
 | Message format | Set `Serializer` on the client and server configs | [Serializer contract](serialization/serialization.go) |
 | Compression | Set `Compressor` on both ends, leaving built-in compression settings unset | [Compression driver](compression/compression.go) |
 | Channel protection | Configure a matching provider in the Seagull channel | [Protection provider](channel/seagull/protection/protection.go) |
-| Browser implementation | Pass a logical channel to `new RpcClient({ channel })`. Import the standard `SeagullChannel` from `@seagull/rpc/seagull` | [TypeScript channel tests](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/test/logical-channel.test.ts) |
+| Browser implementation | Pass a logical channel to `new RpcClient({ channel })`. Import the standard `SeagullChannel` from `@seagull/rpc/seagull` | [TypeScript channel tests](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/test/logical-channel.test.ts) |
 
 Standard Seagull uses MessagePack. Client connections default to `rpc.CompressionZstd` without a dictionary. Worker links default to `rpc.CompressionOff`. For `rpc.CompressionDictionary`, supply the Zstandard dictionary on the server. See [configuration, negotiation and examples](protocol/README.md).
 
@@ -569,7 +569,7 @@ A driver can register [private control RPCs](channel/controls.go) between `Open`
 
 ## Add worker nodes
 
-A project without `rpc.NewNode` declarations builds a single server. To add a worker for Notes, import `github.com/v-grabko1999/seagull-rpc/rpc` in the service package and add a marker to the existing service type.
+A project without `rpc.NewNode` declarations builds a single server. To add a worker for Notes, import `github.com/seagull-rpc/seagull-rpc/rpc` in the service package and add a marker to the existing service type.
 
 ```go
 type NotesNode struct{}
@@ -596,21 +596,21 @@ From the same directory in another terminal, issue a dedicated worker credential
 
 The server always contains every implementation. Workers can join and leave without a server restart. The gateway selects a worker for each root request. Local dependencies remain Go method calls. A factory that takes an explicit [server-only interface](rpcgen/README.md#server-callbacks) receives a typed adapter on a worker. The generator emits `SG001` when this adds a network call.
 
-If no worker is available, the server handles the request locally. Calls with unknown outcomes are never retried automatically. The application is responsible for shared state, receipts, and event recovery. The [chat example](https://github.com/v-grabko1999/seagull_example/blob/main/README.md) uses shared SQLite. See the [worker guide](docs/distribution.md) for configuration, credentials, and migration.
+If no worker is available, the server handles the request locally. Calls with unknown outcomes are never retried automatically. The application is responsible for shared state, receipts, and event recovery. The [chat example](https://github.com/seagull-rpc/seagull_example/blob/main/README.md) uses shared SQLite. See the [worker guide](docs/distribution.md) for configuration, credentials, and migration.
 
 ## Follow a chat message
 
-[Run the example](https://github.com/v-grabko1999/seagull_example#readme) and send a room message. Follow the same `OperationID` from the submit button to the database and back.
+[Run the example](https://github.com/seagull-rpc/seagull_example#readme) and send a room message. Follow the same `OperationID` from the submit button to the database and back.
 
 | Step | Go to the code |
 | --- | --- |
-| Submit | In the browser, [the form](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/pwa/src/pages/ChatPage.vue#L11) passes text to [the TypeScript store](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/pwa/src/stores/chat.ts#L161). On desktop, [the Wails binding](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/wails/bridge.go#L264) calls [the Go client](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/wails/internal/client/chat.go#L92). |
-| Check and route | [`SendRequest`](https://github.com/v-grabko1999/seagull_example/blob/main/contracts/chat.go#L123) composes the [middleware](#compose-checks-across-methods). The [profiles](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/nodes.go#L7) let the gateway run `Chat.Send` locally or delegate to a `chat` or `chat-video` worker. |
-| Commit | [`Chat.Send`](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/services.go#L58) calls [`Room.Add`](https://github.com/v-grabko1999/seagull_example/blob/main/internal/modules/room/room.go#L38). [SQLite](https://github.com/v-grabko1999/seagull_example/blob/main/internal/storages/db_sql/room.go#L80) checks the active grant and operation receipt in the write transaction. |
-| Deliver | [The event reader](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/events.go#L17) finds the committed message. [The gateway](https://github.com/v-grabko1999/seagull_example/blob/main/internal/server/server.go#L80) queues `Inbox.Receive` for signed-in subscribers. |
-| Display | [The browser](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/pwa/src/transport.ts#L68) and [the desktop client](https://github.com/v-grabko1999/seagull_example/blob/main/clients/apps/wails/internal/client/client.go#L40) receive the callback. The event may arrive before the reply to `Chat.Send`. |
+| Submit | In the browser, [the form](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/pwa/src/pages/ChatPage.vue#L11) passes text to [the TypeScript store](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/pwa/src/stores/chat.ts#L161). On desktop, [the Wails binding](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/wails/bridge.go#L264) calls [the Go client](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/wails/internal/client/chat.go#L92). |
+| Check and route | [`SendRequest`](https://github.com/seagull-rpc/seagull_example/blob/main/contracts/chat.go#L123) composes the [middleware](#compose-checks-across-methods). The [profiles](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/nodes.go#L7) let the gateway run `Chat.Send` locally or delegate to a `chat` or `chat-video` worker. |
+| Commit | [`Chat.Send`](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/services.go#L58) calls [`Room.Add`](https://github.com/seagull-rpc/seagull_example/blob/main/internal/modules/room/room.go#L38). [SQLite](https://github.com/seagull-rpc/seagull_example/blob/main/internal/storages/db_sql/room.go#L80) checks the active grant and operation receipt in the write transaction. |
+| Deliver | [The event reader](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/events.go#L17) finds the committed message. [The gateway](https://github.com/seagull-rpc/seagull_example/blob/main/internal/server/server.go#L80) queues `Inbox.Receive` for signed-in subscribers. |
+| Display | [The browser](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/pwa/src/transport.ts#L68) and [the desktop client](https://github.com/seagull-rpc/seagull_example/blob/main/clients/apps/wails/internal/client/client.go#L40) receive the callback. The event may arrive before the reply to `Chat.Send`. |
 
-If the reply is lost, repeat the same operation ID and body. The chat uses the stored receipt to recognize the original write. Its [browser retry test](https://github.com/v-grabko1999/seagull_example/blob/main/test/pwa-retry.mjs) exercises this case.
+If the reply is lost, repeat the same operation ID and body. The chat uses the stored receipt to recognize the original write. Its [browser retry test](https://github.com/seagull-rpc/seagull_example/blob/main/test/pwa-retry.mjs) exercises this case.
 
 ## Observe a call
 
@@ -623,7 +623,7 @@ Run `./bin/seagull-server -dev -dev-port 6060` and open the [loopback admin pane
 | Separate HTTP listener | Use `rt.StartAdmin(port)`, `rt.URL()`, and `rt.StopAdmin(ctx)`. Port `0` requests an available port. History stays in memory after the listener stops |
 | OTLP export | Call `dev.Export(ctx, endpoint)` or use `-telemetry=otlp -otlp-endpoint http://127.0.0.1:4318`. No admin listener runs in this mode |
 
-The [telemetry interfaces](telemetry/telemetry.go) also reach channel drivers. A factory can take `telemetry seagull.Telemetry` and `logger seagull.Logger` after its `context.Context`. Preserve telemetry for deferred work with `s.telemetry.Capture(ctx)`. See the [chat factory](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/factory.go) and the [service telemetry example](example_test.go). `session.Stats()` returns the active route, epoch, and resumption state. `Client.SpeedTest` and `Client.ServerSpeedTest` measure the active channel. The server test requires `SpeedTest.Run`.
+The [telemetry interfaces](telemetry/telemetry.go) also reach channel drivers. A factory can take `telemetry seagull.Telemetry` and `logger seagull.Logger` after its `context.Context`. Preserve telemetry for deferred work with `s.telemetry.Capture(ctx)`. See the [chat factory](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/factory.go) and the [service telemetry example](example_test.go). `session.Stats()` returns the active route, epoch, and resumption state. `Client.SpeedTest` and `Client.ServerSpeedTest` measure the active channel. The server test requires `SpeedTest.Run`.
 
 ## Verify and measure
 

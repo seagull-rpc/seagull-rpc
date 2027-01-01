@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
 )
 
 // CancelFunction is a one-way control on the original ordered carrier. It has

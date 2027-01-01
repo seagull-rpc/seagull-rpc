@@ -7,11 +7,11 @@ import (
 	"io/fs"
 	"path"
 
-	"github.com/v-grabko1999/seagull-rpc/config"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/config"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // CompressionSettings configures client and node compression independently.

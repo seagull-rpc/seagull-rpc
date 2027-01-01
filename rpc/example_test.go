@@ -3,7 +3,7 @@ package rpc_test
 import (
 	"fmt"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Bind infers the request and response types from the handler. A registry

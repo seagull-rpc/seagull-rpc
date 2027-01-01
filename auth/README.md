@@ -1,12 +1,12 @@
 # Signing in to a Seagull session
 
-The `github.com/v-grabko1999/seagull-rpc/auth` package connects Limen to an RPC session. Limen verifies credentials and second factors and works with storage adapters and OAuth providers. The application chooses the user’s role, supplies storage and code delivery, and decides which RPC methods clients can call.
+The `github.com/seagull-rpc/seagull-rpc/auth` package connects Limen to an RPC session. Limen verifies credentials and second factors and works with storage adapters and OAuth providers. The application chooses the user’s role, supplies storage and code delivery, and decides which RPC methods clients can call.
 
 Each connection has one logical Seagull session. The verified identity is available on the server through `manager.User(r)`. Go and TypeScript clients read the current role with `GetRole()`. A transport upgrade retains the session. A new connection starts a new session with the initial role. The application can implement long-lived sign-in separately.
 
 ## Setup
 
-Construct one `*auth.Manager` in the service factory and share it across connections. In this example, `store` is the application’s `limen.DatabaseAdapter`, `secret` is a persistent secret of 32 random bytes, and `lookupRole` looks up an application role by the verified user ID. Import `auth` and `rpc` from `github.com/v-grabko1999/seagull-rpc` and use the standard `context` package.
+Construct one `*auth.Manager` in the service factory and share it across connections. In this example, `store` is the application’s `limen.DatabaseAdapter`, `secret` is a persistent secret of 32 random bytes, and `lookupRole` looks up an application role by the verified user ID. Import `auth` and `rpc` from `github.com/seagull-rpc/seagull-rpc` and use the standard `context` package.
 
 ```go
 manager, err := auth.New(auth.Config{

@@ -44,7 +44,7 @@ func compositionFixture(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := fmt.Fprintf(f, "\nreplace github.com/v-grabko1999/seagull-rpc => %s\n", filepath.ToSlash(framework)); err != nil {
+	if _, err := fmt.Fprintf(f, "\nreplace github.com/seagull-rpc/seagull-rpc => %s\n", filepath.ToSlash(framework)); err != nil {
 		t.Fatal(err)
 	}
 	if err := f.Close(); err != nil {
@@ -119,7 +119,7 @@ func TestGeneratedCompositionCases(t *testing.T) {
 		t.Skip("generates and compiles isolated fixture")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("prepare module: %v\n%s", err, out)
 	}
 	raw, err := os.ReadFile(filepath.Join(dir, "service/factory.go"))
@@ -194,7 +194,7 @@ func TestGeneratedFileOwnership(t *testing.T) {
 		t.Skip("runs the project generator")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("prepare module: %v\n%s", err, out)
 	}
 	generate := func() (string, error) {
@@ -240,14 +240,14 @@ func TestPrivateComponentAndPublicMethods(t *testing.T) {
 		t.Skip("generates an isolated fixture")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("prepare module: %v\n%s", err, out)
 	}
 	const implementation = `package service
 import (
  "context"
  "fixture/contracts"
- "github.com/v-grabko1999/seagull-rpc/rpc"
+ "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type Secret struct{ rpc.ServerOnly }
@@ -294,7 +294,7 @@ func TestGeneratedResourceLifecycle(t *testing.T) {
 		t.Skip("generates and executes isolated fixture")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("prepare module: %v\n%s", err, out)
 	}
 	readFile := func(name string) string {
@@ -330,7 +330,7 @@ import (
  "errors"
  "fixture/local"
  "fixture/room"
- "github.com/v-grabko1999/seagull-rpc/rpc"
+ "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 type Owner struct {rpc.ServerOnly; *room.Room}
 type Factory struct{
@@ -437,7 +437,7 @@ func TestTelemetryAndLoggerWithCallback(t *testing.T) {
 		t.Skip("generates a separate consumer module")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("prepare: %v: %s", err, out)
 	}
 	path := filepath.Join(dir, "service/factory.go")
@@ -445,7 +445,7 @@ func TestTelemetryAndLoggerWithCallback(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	source := strings.Replace(string(raw), `"context"`, `"context"`+"\n"+`seagull "github.com/v-grabko1999/seagull-rpc"`, 1)
+	source := strings.Replace(string(raw), `"context"`, `"context"`+"\n"+`seagull "github.com/seagull-rpc/seagull-rpc"`, 1)
 	source = strings.Replace(source, `Room(context.Context)`, `Room(ctx context.Context, logger seagull.Logger)`, 1)
 	source = strings.Replace(source, `Chat(ctx context.Context, r Room)`, `Chat(ctx context.Context, telemetry seagull.Telemetry, r Room, logger seagull.Logger)`, 1)
 	if source == string(raw) {

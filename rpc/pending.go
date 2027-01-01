@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/rpc"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
 )
 
 // A reply and its instrumentation always change owners under the same lock.

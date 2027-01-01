@@ -5,7 +5,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Frame never crosses the wire. On ingress the envelope is still encrypted,

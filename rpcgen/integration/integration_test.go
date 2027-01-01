@@ -43,7 +43,7 @@ func TestGeneratedServerOnly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Fprintf(mod, "\nreplace github.com/v-grabko1999/seagull-rpc => %s\n", filepath.ToSlash(root))
+	fmt.Fprintf(mod, "\nreplace github.com/seagull-rpc/seagull-rpc => %s\n", filepath.ToSlash(root))
 	mod.Close()
 	sums, err := os.ReadFile(filepath.Join(root, "go.sum"))
 	if err != nil {
@@ -63,7 +63,7 @@ func TestGeneratedServerOnly(t *testing.T) {
 		}
 		return string(out)
 	}
-	run("get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0")
+	run("get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0")
 	out := run("tool", "rpcgen", "-config", "seagull/rpcgen.json")
 	if strings.Count(out, "WARNING [SG001]") != 2 {
 		t.Fatalf("expected two SG001 warnings, got:\n%s", out)
@@ -85,7 +85,7 @@ func TestGeneratedServerOnly(t *testing.T) {
 		t.Fatalf("monolith warning: %s", out)
 	}
 	deps := run("list", "-deps", "./generated/server")
-	for _, path := range []string{"github.com/v-grabko1999/seagull-rpc/channel/seagull", "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull", "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/managed", "github.com/v-grabko1999/seagull-rpc/dev", "go.opentelemetry.io"} {
+	for _, path := range []string{"github.com/seagull-rpc/seagull-rpc/channel/seagull", "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull", "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/managed", "github.com/seagull-rpc/seagull-rpc/dev", "go.opentelemetry.io"} {
 		if strings.Contains(deps, path) {
 			t.Errorf("generated monolith depends on %s", path)
 		}

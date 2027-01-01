@@ -6,9 +6,9 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
-	"github.com/v-grabko1999/seagull-rpc/serialization"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/serialization"
 )
 
 type Compression interface {

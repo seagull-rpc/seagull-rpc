@@ -15,9 +15,9 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/secureframe"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/secureframe"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 func TestHandshakeRejectsOversizedMessageAndNonce(t *testing.T) {

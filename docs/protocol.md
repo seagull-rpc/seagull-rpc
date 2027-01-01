@@ -6,13 +6,13 @@ The specification defines how peers encode data, establish a protected physical 
 
 “Must,” “must not,” and “reject” denote interoperability requirements. Defaults describe the Go implementation where specified. The application defines its RPC methods, credential format, and authorization policy. Business operations have no protocol-level exactly-once guarantee.
 
-The [TypeScript client](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/README.md) supports WS and WebRTC, bidirectional RPC, notifications, uploads, and wire v5 conformance tests.
+The [TypeScript client](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/README.md) supports WS and WebRTC, bidirectional RPC, notifications, uploads, and wire v5 conformance tests.
 
 [Sessions and channels](#1-sessions-channels-and-streams) · [Handshake](#3-physical-channel-handshake) · [RPC encoding](#5-compression-and-messagepack-rpc) · [Migration, drain, and fallback](#7-channel-lifecycle-migration-drain-and-fallback) · [File transfer](#8-file-transfer-over-rpc) · [Upload streams](#9-upload-streams) · [Limits](#10-limits-and-timeouts) · [Conformance](#12-compatibility-conformance-and-observability)
 
 ## 1. Sessions, channels, and streams
 
-`github.com/v-grabko1999/seagull-rpc/channel` defines one logical session channel through `Dialer`, `Listener`, and `Conn`. The channel owns establishment, protection, routing, cancellation, statistics, close, and independent bidirectional streams through `OpenStream` and `AcceptStream`. `client.New` accepts the dialer and `server.New` accepts the listener. The standard implementation in `github.com/v-grabko1999/seagull-rpc/channel/seagull` can migrate physical routes within the same logical channel without replacing the RPC session. The terms *physical channel*, *carrier*, and *route* describe this implementation. A custom `channel` can use its own wire protocol.
+`github.com/seagull-rpc/seagull-rpc/channel` defines one logical session channel through `Dialer`, `Listener`, and `Conn`. The channel owns establishment, protection, routing, cancellation, statistics, close, and independent bidirectional streams through `OpenStream` and `AcceptStream`. `client.New` accepts the dialer and `server.New` accepts the listener. The standard implementation in `github.com/seagull-rpc/seagull-rpc/channel/seagull` can migrate physical routes within the same logical channel without replacing the RPC session. The terms *physical channel*, *carrier*, and *route* describe this implementation. A custom `channel` can use its own wire protocol.
 
 The framing, handshake, and protected-frame implementations are in `internal/seagull/wire`, `internal/seagull/standard`, and `internal/seagull/secureframe`. Public serializer and compressor interfaces are in `serialization` and `compression`. Trust and protection options are in `channel/seagull`. The standard protection driver ID is `seagull`. Configure a custom driver on both ends through `seagull.ClientConfig.Protection` and `seagull.ServerConfig.Protection`. Its `Handshake` must authenticate the peer before returning and respond to cancellation. A failure does not trigger automatic fallback to another protection driver. Confirmed format IDs must agree. Peers never download driver implementations from each other. The standard serializer ID is `msgpack`.
 
@@ -112,7 +112,7 @@ root6 = HKDF-SHA256(ikm = mlkemSecret || x25519Secret,
                     salt = SHA256(signed6), info = UTF8("seagull-session-v6|"), length = 32)
 ```
 
-For resumption, `signed5` already includes the ticket-ID suffix. The proof HMAC uses `proofInput6`. Root-key rotation uses `root6` and `signed6` in place of the v5 inputs. Authorization remains mandatory. Frame encoding, directional KDF, QUIC ALPN, and RPC encoding stay the same. See [measurements and the test harness](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/test/pqbench/README.md).
+For resumption, `signed5` already includes the ticket-ID suffix. The proof HMAC uses `proofInput6`. Root-key rotation uses `root6` and `signed6` in place of the v5 inputs. Authorization remains mandatory. Frame encoding, directional KDF, QUIC ALPN, and RPC encoding stay the same. See [measurements and the test harness](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/test/pqbench/README.md).
 
 ### 3.1. Version 5 request and response
 
@@ -152,7 +152,7 @@ Both endpoints generate fresh ephemeral X25519 keys and random 12-byte nonces. X
 
 The gateway defaults to Zstandard without a dictionary for clients and disables compression by default for workers. These settings apply independently of WebSocket, WebRTC, or QUIC.
 
-`LoadCompression` in `github.com/v-grabko1999/seagull-rpc/channel/seagull` reads `compression` and `node_compression`. Pass `settings.Clients` to `server.New(storage, link, settings.Clients)` and `settings.Nodes` to `app.ServeNodes(ctx, mux, dir, nodeseagull.Server(dir, &signingKey), settings.Nodes)`. See the [JSON and INI examples](../protocol/README.md#servers-and-workers).
+`LoadCompression` in `github.com/seagull-rpc/seagull-rpc/channel/seagull` reads `compression` and `node_compression`. Pass `settings.Clients` to `server.New(storage, link, settings.Clients)` and `settings.Nodes` to `app.ServeNodes(ctx, mux, dir, nodeseagull.Server(dir, &signingKey), settings.Nodes)`. See the [JSON and INI examples](../protocol/README.md#servers-and-workers).
 
 | Server policy | Go | TypeScript client option |
 | --- | --- | --- |
@@ -537,7 +537,7 @@ In developer mode, compare stages `broadcast.item` (arguments), `encode` (body),
 
 A group has four seconds total. The first handler error stops later handlers. Overflow, failure, or an incomplete or overdue acknowledgment ends the session. Successful handlers are not rolled back. Splitting a batch into individual calls is allowed only after a local error with confirmed `NotSent()`, for example when a group exceeds the frame limit. An uncertain write is never replayed. Upgrade servers and clients together.
 
-The queue ends with the session. Applications coordinate publication order from concurrent publishers and own event journals and replay. [Chat](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/events.go) reads the journal by monotonically increasing ID through one dispatcher.
+The queue ends with the session. Applications coordinate publication order from concurrent publishers and own event journals and replay. [Chat](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/events.go) reads the journal by monotonically increasing ID through one dispatcher.
 
 ## 8. File transfer over RPC
 
@@ -685,4 +685,4 @@ Upgrade servers, clients, and workers together. The current private method names
 
 ### Isolated Go and Chrome client benchmarks
 
-`cd ../seagull-rpc-ts && npm run bench:clients` measures production client components locally without HTTP, an RPC server, or network traffic. It covers copying, MessagePack, compression, AES-GCM, framing, and the full encode, seal, open, and decode cycle. The benchmark complements transport diagnostics. See the [TypeScript README](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/README.md) for parameters, units, differences between Go and the browser, and report format.
+`cd ../seagull-rpc-ts && npm run bench:clients` measures production client components locally without HTTP, an RPC server, or network traffic. It covers copying, MessagePack, compression, AES-GCM, framing, and the full encode, seal, open, and decode cycle. The benchmark complements transport diagnostics. See the [TypeScript README](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/README.md) for parameters, units, differences between Go and the browser, and report format.

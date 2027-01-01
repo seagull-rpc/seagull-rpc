@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type UnencodableReply struct{ Value chan int }

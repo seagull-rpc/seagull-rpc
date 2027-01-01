@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/session"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/session"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // QUIC file writers bind a generation and dictionary to their native stream.

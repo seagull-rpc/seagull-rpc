@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 const Chunk = 256 << 10

@@ -3,7 +3,7 @@ package seagull
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Telemetry is injected into a factory parameter by rpcgen. Keep it in a named

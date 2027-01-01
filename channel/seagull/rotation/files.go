@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/privatefile"
+	"github.com/seagull-rpc/seagull-rpc/internal/privatefile"
 )
 
 // FileStore keeps only signed public transitions. The zero value uses the

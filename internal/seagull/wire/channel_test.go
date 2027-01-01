@@ -7,9 +7,9 @@ import (
 	"os"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestChannelDictionaryCutoverKeepsBothDirectionsAndOpenStreamsUsable(t *testing.T) {

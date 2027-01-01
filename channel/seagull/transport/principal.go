@@ -3,7 +3,7 @@ package transport
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/channel"
 )
 
 type principalKey struct{}

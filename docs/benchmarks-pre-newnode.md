@@ -30,7 +30,7 @@ Tables show medians of repetitions. p50, p95, and p99 are medians of individual 
 
 ## Matched operation across three generations
 
-`BenchmarkMatched` uses the same 128-byte request, permission check, write, response shape, and ID check. G2 uses its previous routes. The benchmark runs without Broadcast recipients. The script alternates the first version in each of eight rounds and runs each point for 950 ms. Counters verify every root reservation and private call. SQLite also runs `PRAGMA integrity_check`. [Benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/placement_test.go) · [Previous routes](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/testdata/callbacks_test.go) · [Runner](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-matched.sh)
+`BenchmarkMatched` uses the same 128-byte request, permission check, write, response shape, and ID check. G2 uses its previous routes. The benchmark runs without Broadcast recipients. The script alternates the first version in each of eight rounds and runs each point for 950 ms. Counters verify every root reservation and private call. SQLite also runs `PRAGMA integrity_check`. [Benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/placement_test.go) · [Previous routes](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/testdata/callbacks_test.go) · [Runner](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-matched.sh)
 
 ### RAM
 
@@ -62,7 +62,7 @@ On RAM, G3 reduced time by 33.88% versus the six-hop path in G2 and 59.75% versu
 
 ## Full application and regressions
 
-`BenchmarkPlacementBaseline` repeats the historical client actions eight times for 700 ms. One user on WS first reads an empty history, then sends sequential publications. The timer ends at the RPC response. G1 and G2 kept the room in memory. G3 adds a local SQLite permission check, history and receipt writes, and event log processing to the handler. [Client benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/placement_baseline_test.go)
+`BenchmarkPlacementBaseline` repeats the historical client actions eight times for 700 ms. One user on WS first reads an empty history, then sends sequential publications. The timer ends at the RPC response. G1 and G2 kept the room in memory. G3 adds a local SQLite permission check, history and receipt writes, and event log processing to the handler. [Client benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/placement_baseline_test.go)
 
 | Scenario | G1, µs | G2, µs | G3, µs |
 | --- | ---: | ---: | ---: |
@@ -77,7 +77,7 @@ From G2 to G3, empty history on the monolith took 192.37% longer and Send took 8
 
 ### Profiles, saturation, and fallback
 
-`BenchmarkChatPlacement` starts with 16 messages, a member and a guest, and a probe call before timing. The table reports `Send128` in six 950 ms repetitions. [Benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/distribution_benchmark_test.go)
+`BenchmarkChatPlacement` starts with 16 messages, a member and a guest, and a probe call before timing. The table reports `Send128` in six 950 ms repetitions. [Benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/distribution_benchmark_test.go)
 
 | G3 placement | Hops | µs/op | RPC/s | p50, µs | p95, µs | p99, µs | B/op | Allocations/op |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -112,7 +112,7 @@ Times are in µs/op. From one to 50 steps without private calls, node time rose 
 
 ## Concurrent Chat.Send with shared SQLite and Broadcast
 
-The benchmark opens 1, 10, 50, 100, or 500 simultaneous WS sessions in one room and varies the number of Chat nodes and routing key. A shared key sticks to one node. Author routing can send different authors to different nodes while preserving the message, log, and recipients. Hash collisions can leave some nodes idle. [Benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go)
+The benchmark opens 1, 10, 50, 100, or 500 simultaneous WS sessions in one room and varies the number of Chat nodes and routing key. A shared key sticks to one node. Author routing can send different authors to different nodes while preserving the message, log, and recipients. Hash collisions can leave some nodes idle. [Benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go)
 
 Each key and topology ran six times for 500 publications. Before timing, the harness creates users and valid tickets, restores sign-in, and authenticates nodes. Password processing and credential issuance are outside the timer. This closed-loop workload allows up to eight requests in flight, or one request for a one-client run. Authors send sequentially. Each message uses `parallel benchmark` as its text. A slot frees after the response and delivery to every client, including the sender.
 

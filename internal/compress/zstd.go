@@ -8,8 +8,8 @@ import (
 
 	"github.com/klauspost/compress/zstd"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // EncodeAll and DecodeAll process independent frames. The CPU count determines the

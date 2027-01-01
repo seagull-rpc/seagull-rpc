@@ -3,8 +3,8 @@ package observe
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Identity is an immutable snapshot of a request's authenticated origin.

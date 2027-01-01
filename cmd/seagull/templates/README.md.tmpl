@@ -6,7 +6,7 @@ Run `make build` and then `./bin/seagull-server`. For local Go development you c
 
 ## Server identity
 
-`seagull new` created a key pair for this server. Track `seagull/server.pub` in Git. The standard browser and Wails clients and worker nodes embed this initial public key at build time. A custom Go client can read it with `ServerPublicKey()` from `"@MODULE@/seagull"`. Pass it as `SignPub` with `KeyID: "local"` to `ClientConfig` in `"github.com/v-grabko1999/seagull-rpc/channel/seagull"`. Use the resulting `seagull.NewClient` dialer with `client.New` from `"github.com/v-grabko1999/seagull-rpc/client"`.
+`seagull new` created a key pair for this server. Track `seagull/server.pub` in Git. The standard browser and Wails clients and worker nodes embed this initial public key at build time. A custom Go client can read it with `ServerPublicKey()` from `"@MODULE@/seagull"`. Pass it as `SignPub` with `KeyID: "local"` to `ClientConfig` in `"github.com/seagull-rpc/seagull-rpc/channel/seagull"`. Use the resulting `seagull.NewClient` dialer with `client.New` from `"github.com/seagull-rpc/seagull-rpc/client"`.
 
 The server and `issue-node` need the private file `.seagull/rpc.key`, including its rotation history. Keep a secure backup of the whole file. The server calls `seagull.LoadServerKey()`. Nodes read the embedded public key through `service.Factory.NodeServerKey()`. Each node also needs a private credential.
 
@@ -41,7 +41,7 @@ func (*Factory) Notes(context.Context) (*Notes, error) {
 
 Pass other dependencies to constructors in ordinary Go code. Keep shared resources on `Factory`. If the factory implements `Close() error`, generated code calls it once on shutdown or failed startup. The application decides how to release resources in order and handle partial initialization.
 
-To instrument the service, declare `telemetry seagull.Telemetry` or `logger seagull.Logger` as named factory method parameters using the root package `"github.com/v-grabko1999/seagull-rpc"`. The generator supplies service-specific implementations. Pass the current request context to their methods. When collection is disabled, these calls are safe and record nothing.
+To instrument the service, declare `telemetry seagull.Telemetry` or `logger seagull.Logger` as named factory method parameters using the root package `"github.com/seagull-rpc/seagull-rpc"`. The generator supplies service-specific implementations. Pass the current request context to their methods. When collection is disabled, these calls are safe and record nothing.
 
 ## Share configuration
 
@@ -59,7 +59,7 @@ Run `./bin/seagull-server -dev` to start a separate local admin panel at `127.0.
 
 ## Add a node profile
 
-In `internal/service` import `"github.com/v-grabko1999/seagull-rpc/rpc"`. Embed a marker in the existing service type.
+In `internal/service` import `"github.com/seagull-rpc/seagull-rpc/rpc"`. Embed a marker in the existing service type.
 
 ```go
 type NotesNode struct{}
@@ -91,6 +91,6 @@ Issue a separate credential for each node and keep `.seagull` on the server. The
 
 `go tool rpcgen -languages` reports registered language drivers as JSON without generating anything. The manifest `internal/generated/.rpcgen-files.json` protects generated output. A group of files can change in multiple steps. If generation is interrupted, preserve manual edits before resolving conflicts and rerun generation. The equivalent build manifest in `bin/.seagull-build.json` helps the next build recover after an interrupted replacement.
 
-If a local receiver is listening for node telemetry, pass `-telemetry=otlp -otlp-endpoint http://127.0.0.1:6060/v1/traces`. To change formats or supply another channel, add `NodeClient` and `NodeServer` methods to `service.Factory` returning `nodehost.ClientOptions` and `nodehost.ServerOptions`. The generator checks their signatures. The `Client` function in `github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull` lets you change codecs while retaining the standard channel and public key verification.
+If a local receiver is listening for node telemetry, pass `-telemetry=otlp -otlp-endpoint http://127.0.0.1:6060/v1/traces`. To change formats or supply another channel, add `NodeClient` and `NodeServer` methods to `service.Factory` returning `nodehost.ClientOptions` and `nodehost.ServerOptions`. The generator checks their signatures. The `Client` function in `github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull` lets you change codecs while retaining the standard channel and public key verification.
 
 When both methods supply a custom `Channel`, remove the standard `internal/service/serverkey.go` and pass `-custom-channel` when issuing node credentials. Your channel must establish server trust. The credential still contains the instance ID, profile, and a separate instance secret.

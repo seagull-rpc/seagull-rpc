@@ -9,7 +9,7 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
 )
 
 func TestBrowserSubprotocolHandshakeDoesNotEchoBearer(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	messagepack "github.com/v-grabko1999/seagull-rpc/internal/packet/testutil"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	messagepack "github.com/seagull-rpc/seagull-rpc/internal/packet/testutil"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func BenchmarkPlacement(b *testing.B) {

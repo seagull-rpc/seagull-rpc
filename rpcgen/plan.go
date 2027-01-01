@@ -12,7 +12,7 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/roles"
+	"github.com/seagull-rpc/seagull-rpc/internal/roles"
 )
 
 type step struct {

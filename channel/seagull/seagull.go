@@ -13,16 +13,16 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/internal/dial"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/internal/listen"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/quic"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/webrtc"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercheck"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/internal/dial"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/internal/listen"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/quic"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/webrtc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercheck"
 )
 
 // WS, WebRTC, and QUIC are the standard transport profile names.

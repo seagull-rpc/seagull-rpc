@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type dependency[Q any] struct {

@@ -1,4 +1,4 @@
-module github.com/v-grabko1999/seagull-rpc
+module github.com/seagull-rpc/seagull-rpc
 
 go 1.26.5
 

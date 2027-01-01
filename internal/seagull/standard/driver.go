@@ -4,9 +4,9 @@ import (
 	"context"
 	"crypto/ed25519"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
 )
 
 // Metadata contains values authenticated by a completed standard handshake.

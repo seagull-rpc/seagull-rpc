@@ -15,13 +15,13 @@ import (
 
 	"github.com/cloudflare/circl/sign/mldsa/mldsa65"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	wstransport "github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	rpcclient "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	wstransport "github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	rpcclient "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestRotatedChannelKeyDifferentFromLegacyAndReplay(t *testing.T) {

@@ -3,10 +3,10 @@ package wire
 import (
 	"errors"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // NativeUpload reports whether the negotiated protection can bind an upload

@@ -16,8 +16,8 @@ import (
 
 	quicgo "github.com/quic-go/quic-go"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // Mode selects direct UDP bootstrap or server-initiated ICE.

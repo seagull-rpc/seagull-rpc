@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 // Span is the lifecycle of one RPC observation. A provider decorating a

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 func writeKit(t *testing.T, root string, files map[string]string) {
@@ -136,9 +136,9 @@ import (
  "net/http/httptest"
  "strings"
  "time"
- "github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
- channel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
+ "github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+ channel "github.com/seagull-rpc/seagull-rpc/channel/seagull"
  "[[.Module]]/internal/server"
  api "[[.Module]]/internal/generated/clients/[[.Name]]"
 )

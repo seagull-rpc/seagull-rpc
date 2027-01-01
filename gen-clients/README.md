@@ -31,7 +31,7 @@ When creating a project, `--clients` accepts generator IDs or default names. API
 
 The standard `pwa` generator uses `cmd/server/web_ui.go` for its server entry point. To add a second browser API when this file is already occupied, run `go tool seagull client web2 --lang typescript` and provide its UI in application code. The TypeScript driver must be registered. Use `go tool seagull client bot --lang go` for a plain Go API. See the [CLI guide](../cmd/seagull/README.md) for `--go-only` and `--api-only`.
 
-The generated browser API accepts an application-created `RpcClient` through `createClient`. In `clients/apps/<name>/src/connection.ts`, instantiate `SeagullChannel` from `@seagull/rpc/seagull` and pass it as `channel`. Wails creates the channel in its Go `connection.go` from `github.com/v-grabko1999/seagull-rpc/channel/seagull`. Transport migration uses the same generated wrappers.
+The generated browser API accepts an application-created `RpcClient` through `createClient`. In `clients/apps/<name>/src/connection.ts`, instantiate `SeagullChannel` from `@seagull/rpc/seagull` and pass it as `channel`. Wails creates the channel in its Go `connection.go` from `github.com/seagull-rpc/seagull-rpc/channel/seagull`. Transport migration uses the same generated wrappers.
 
 ## The two Wails generation steps
 
@@ -74,7 +74,7 @@ export async function preview(): Promise<Summary> {
 
 The example runs locally. For a server operation, call the typed RPC client from the Go method. The WebView imports the generated binding. Wails handles method IDs, serialization, and return values. After changing the Go signature, run `make wails`. For a client named `studio`, use `make studio` or `make studio-bindings`.
 
-The [integration test](https://github.com/v-grabko1999/seagull-rpc-ts/blob/main/test/scaffold.mjs) verifies that adding a local method changes its Wails bindings while leaving the Seagull Go API identical.
+The [integration test](https://github.com/seagull-rpc/seagull-rpc-ts/blob/main/test/scaffold.mjs) verifies that adding a local method changes its Wails bindings while leaving the Seagull Go API identical.
 
 ## Write a generator
 

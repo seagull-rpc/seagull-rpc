@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/internal/speedtest"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/speedtest"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // SpeedDownloadRequest asks the peer to return Size bytes of test data.

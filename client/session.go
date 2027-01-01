@@ -6,10 +6,10 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/internal/inspect"
-	"github.com/v-grabko1999/seagull-rpc/internal/speedtest"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/internal/inspect"
+	"github.com/seagull-rpc/seagull-rpc/internal/speedtest"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // Session represents a logical client session.

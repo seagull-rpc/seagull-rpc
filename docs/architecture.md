@@ -10,7 +10,7 @@ The server can execute every registered service locally. The service package dec
 2. **Server with worker profiles.** The same server adds a gateway and a private `/nodes` endpoint. Each worker opens its own connection and announces its compiled services. The server handles clients immediately, even before any worker credentials are issued.
 3. **Peer-to-peer applications** are future work. The current RPC already supports authorized calls between clients of one server.
 
-In the [chat example](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/nodes.go), `var _ = rpc.NewNode[AV]("chat-video")` binds the profile to the empty type `AV`. Chat and Video embed `AV` directly and can also be built separately using their own markers. The generator resolves exact Go types before compilation. Markers determine which services a binary includes. Runtime connections determine how many instances are available.
+In the [chat example](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/nodes.go), `var _ = rpc.NewNode[AV]("chat-video")` binds the profile to the empty type `AV`. Chat and Video embed `AV` directly and can also be built separately using their own markers. The generator resolves exact Go types before compilation. Markers determine which services a binary includes. Runtime connections determine how many instances are available.
 
 `go tool seagull build` regenerates the API and builds `bin/seagull-server` and `bin/seagull-node-<profile>` for every profile. Run `./bin/seagull-server` in both modes. The [CLI reference](../cmd/seagull/README.md) describes how to issue credentials while the server is running.
 
@@ -33,9 +33,9 @@ In the [chat example](https://github.com/v-grabko1999/seagull_example/blob/main/
 
 ### Dependency direction
 
-A Wails window receives data through Go bindings and events. A browser application uses the TypeScript client directly. Both use the typed API and RPC to reach server handlers, services, and application components. A component declares the storage operations it needs. A storage implementation can import domain types. For example, [Room](https://github.com/v-grabko1999/seagull_example/blob/main/internal/modules/room/room.go) accepts `room.Store`, and the [SQLite implementation](https://github.com/v-grabko1999/seagull_example/blob/main/internal/storages/db_sql/room.go) owns the queries.
+A Wails window receives data through Go bindings and events. A browser application uses the TypeScript client directly. Both use the typed API and RPC to reach server handlers, services, and application components. A component declares the storage operations it needs. A storage implementation can import domain types. For example, [Room](https://github.com/seagull-rpc/seagull_example/blob/main/internal/modules/room/room.go) accepts `room.Store`, and the [SQLite implementation](https://github.com/seagull-rpc/seagull_example/blob/main/internal/storages/db_sql/room.go) owns the queries.
 
-`cmd/server` can embed browser assets with the `pwa` tag. The server accepts an `http.Handler`. Server and cluster tests use a [dedicated client](https://github.com/v-grabko1999/seagull_example/blob/main/test/testkit/client.go). The [framework dependency checks](../internal/architecture/boundaries_test.go) and [application checks](https://github.com/v-grabko1999/seagull_example/blob/main/test/architecture/boundaries_test.go) cover these boundaries.
+`cmd/server` can embed browser assets with the `pwa` tag. The server accepts an `http.Handler`. Server and cluster tests use a [dedicated client](https://github.com/seagull-rpc/seagull_example/blob/main/test/testkit/client.go). The [framework dependency checks](../internal/architecture/boundaries_test.go) and [application checks](https://github.com/seagull-rpc/seagull_example/blob/main/test/architecture/boundaries_test.go) cover these boundaries.
 
 ## Execution
 
@@ -59,7 +59,7 @@ Durable data belongs to a server component or coordinated application storage. S
 
 ## Service composition and RPC boundaries
 
-`api.NewApplication(ctx, factory)` builds the server. A profile builder such as `api.BuildNodeChat(ctx, factory)` invokes only the factory methods for that profile. Each startup gets a fresh `*service.Factory` from `service.NewFactory(profile)`. The server template uses an empty profile. The [application factory](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/factory.go) owns constructors, shared and distinct resources, worker flags, and cleanup. Generated code calls the optional `Factory.Close() error` once, including on partial startup failure. The application can [embed INI or JSON](../config/README.md) for common settings.
+`api.NewApplication(ctx, factory)` builds the server. A profile builder such as `api.BuildNodeChat(ctx, factory)` invokes only the factory methods for that profile. Each startup gets a fresh `*service.Factory` from `service.NewFactory(profile)`. The server template uses an empty profile. The [application factory](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/factory.go) owns constructors, shared and distinct resources, worker flags, and cleanup. Generated code calls the optional `Factory.Close() error` once, including on partial startup failure. The application can [embed INI or JSON](../config/README.md) for common settings.
 
 Gateway placement happens once for the root RPC. `Chat.Send → Auth.Check → Users.Active → Storage` then runs as local Go calls. Private dependencies remain private and the availability of another worker does not affect those calls. In a combined profile, Chat and Video share one Users object and one database pool.
 
@@ -101,7 +101,7 @@ The [rotation protocol](protocol.md#signing-key-rotation) applies to new connect
 
 On the session owner, `Request.WithIdentity` holds the verified ID and role for the transaction. `Session.Reset` blocks new protected writes, waits for active ones, and ends the session after its response. Use `Session.ResetAfter` to revoke a saved ticket within the same transition. The standard client creates a replacement session through `Reconnect`. In Go, `Session.Done()` signals that session’s end and `Client.Disconnected()` reports loss of the connection. When a worker holds a session copy, the state owner protects the transaction.
 
-The [auth package](../auth/README.md) uses the Seagull session and application storage. The chat example demonstrates [connection permissions](https://github.com/v-grabko1999/seagull_example/blob/main/internal/server/server.go) and [assigning an identity and role after sign-in](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/sessions.go).
+The [auth package](../auth/README.md) uses the Seagull session and application storage. The chat example demonstrates [connection permissions](https://github.com/seagull-rpc/seagull_example/blob/main/internal/server/server.go) and [assigning an identity and role after sign-in](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/sessions.go).
 
 ### Remembered sign-in in the example chat
 
@@ -117,9 +117,9 @@ Wails stores the ticket in Go outside the window. The chat web client passes the
 
 A one-way stream carries data from its initiator. On a duplex stream each side can finish writing independently. The gateway bridges the two streams of a forwarded call and returns the final RPC result. A half-close leaves the opposite direction active. The application must reopen an interrupted stream.
 
-The [chat player](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/video.go) opens a separate `Video.Play` for each viewer. Each viewer calls `CloseWrite` and continues reading. The final result contains the byte count. The application owns MP4 fragmentation, pacing, and access. Other calls and history export can proceed during playback.
+The [chat player](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/video.go) opens a separate `Video.Play` for each viewer. Each viewer calls `CloseWrite` and continues reading. The final result contains the byte count. The application owns MP4 fragmentation, pacing, and access. Other calls and history export can proceed during playback.
 
-Committed messages are the chat’s event log. `Registry.AfterSuccess` wakes the [dispatcher](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/events.go), which uses the publisher supplied by the server. If a worker disconnects after committing but before returning the response, polling still finds the row by its monotonic ID. The usual path needs no extra callback to publish events. An RPC response, application event, session update, and stream buffer have different delivery guarantees.
+Committed messages are the chat’s event log. `Registry.AfterSuccess` wakes the [dispatcher](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/events.go), which uses the publisher supplied by the server. If a worker disconnects after committing but before returning the response, polling still finds the row by its monotonic ID. The usual path needs no extra callback to publish events. An RPC response, application event, session update, and stream buffer have different delivery guarantees.
 
 Broadcast keeps recipient order within each session. The zero value of `rpc.Sessions` holds 64 events per session in addition to the active group. Chat uses `rpc.NewSessions(512)` for bursts from 500 participants. Queue entries point to a shared immutable event. An isolated event is sent immediately. When events accumulate, up to eight travel in `Seagull.Batch` with `OrderedEvents: true`. Go and TypeScript dispatch the batch sequentially until the first error. The server compares `Delivered` with the batch size before proceeding. Overflow, acknowledgment failure, or a four-second timeout closes the session. Replay belongs to the application. Chat reloads visible history after sign-in.
 
@@ -131,7 +131,7 @@ Broadcast keeps recipient order within each session. The zero value of `rpc.Sess
 | Placement and contract agreement | [Gateway](../cluster/gateway.go), [Worker](../cluster/worker.go), [catalog](../cluster/catalog.go) |
 | Private callbacks | [Generation](../rpcgen/dependencies.go), [authorization](../cluster/dependency.go) |
 | Session and stream ownership | [Session](../rpc/session.go), [forwarding](../rpc/placement.go), [Stream](../rpc/stream.go) |
-| Integration boundaries | [Gateway test](../cluster/gateway_test.go), [chat](https://github.com/v-grabko1999/seagull_example/blob/main/README.md) |
+| Integration boundaries | [Gateway test](../cluster/gateway_test.go), [chat](https://github.com/seagull-rpc/seagull_example/blob/main/README.md) |
 
 ## Tracing and dependency reports
 

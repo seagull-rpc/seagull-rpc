@@ -13,12 +13,12 @@ import (
 	"golang.org/x/mod/modfile"
 	"golang.org/x/mod/module"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/clientgen"
+	"github.com/seagull-rpc/seagull-rpc/internal/clientgen"
 )
 
 const (
-	frameworkModule = "github.com/v-grabko1999/seagull-rpc"
-	sdkModule       = "github.com/v-grabko1999/seagull-rpc-ts"
+	frameworkModule = "github.com/seagull-rpc/seagull-rpc"
+	sdkModule       = "github.com/seagull-rpc/seagull-rpc-ts"
 	localVersion    = "v0.0.0"
 )
 

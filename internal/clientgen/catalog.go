@@ -14,7 +14,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 type Module struct {

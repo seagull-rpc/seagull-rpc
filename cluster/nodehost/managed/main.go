@@ -12,10 +12,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/v-grabko1999/seagull-rpc/channel"
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
-	"github.com/v-grabko1999/seagull-rpc/dev"
+	"github.com/seagull-rpc/seagull-rpc/channel"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
+	"github.com/seagull-rpc/seagull-rpc/dev"
 )
 
 // Main runs a statically composed node until interrupted. The application

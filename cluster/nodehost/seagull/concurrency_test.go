@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/client"
-	"github.com/v-grabko1999/seagull-rpc/cluster"
-	"github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/client"
+	"github.com/seagull-rpc/seagull-rpc/cluster"
+	"github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 func TestConcurrentOpenAndIssue(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"sync/atomic"
 
 	"fixture/contracts"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 var LocalChecks atomic.Int64

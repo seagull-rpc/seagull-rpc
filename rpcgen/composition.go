@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 // Only the service factory's public RPC boundary is visible here. The body

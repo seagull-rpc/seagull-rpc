@@ -1,6 +1,6 @@
 package protocol
 
-import "github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
+import "github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
 
 // Control coordinates a physical channel change within a logical session.
 // Epoch identifies the negotiation to which the message belongs.

@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/clientgen"
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/clientgen"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
 )
 
 // Code generation for a language and the application scaffold are separate.
@@ -22,7 +22,7 @@ import (
 func browserDrivers(drivers []string) string {
 	return `package main
 
-import "github.com/v-grabko1999/seagull-rpc-ts/driver"
+import "github.com/seagull-rpc/seagull-rpc-ts/driver"
 
 func init() {
  drivers = append(drivers, ` + strings.Join(drivers, ", ") + `)

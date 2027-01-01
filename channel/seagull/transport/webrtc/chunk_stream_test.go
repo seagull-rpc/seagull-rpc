@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
 )
 
 // Each Read returns at most one complete DataChannel message. Keep the

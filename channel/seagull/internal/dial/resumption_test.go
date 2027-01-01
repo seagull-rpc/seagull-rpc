@@ -16,10 +16,10 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	wstransport "github.com/v-grabko1999/seagull-rpc/channel/seagull/transport/ws"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	wstransport "github.com/seagull-rpc/seagull-rpc/channel/seagull/transport/ws"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 func TestResumptionTicketLifecycle(t *testing.T) {

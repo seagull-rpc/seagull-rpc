@@ -12,9 +12,9 @@
 // [Seagull channel] negotiates a route and handles changes to that route
 // for the lifetime of the session.
 //
-// [rpc]: https://pkg.go.dev/github.com/v-grabko1999/seagull-rpc/rpc
-// [client]: https://pkg.go.dev/github.com/v-grabko1999/seagull-rpc/client
-// [server]: https://pkg.go.dev/github.com/v-grabko1999/seagull-rpc/server
-// [Seagull channel]: https://pkg.go.dev/github.com/v-grabko1999/seagull-rpc/channel/seagull
-// [channel.Conn]: https://pkg.go.dev/github.com/v-grabko1999/seagull-rpc/channel#Conn
+// [rpc]: https://pkg.go.dev/github.com/seagull-rpc/seagull-rpc/rpc
+// [client]: https://pkg.go.dev/github.com/seagull-rpc/seagull-rpc/client
+// [server]: https://pkg.go.dev/github.com/seagull-rpc/seagull-rpc/server
+// [Seagull channel]: https://pkg.go.dev/github.com/seagull-rpc/seagull-rpc/channel/seagull
+// [channel.Conn]: https://pkg.go.dev/github.com/seagull-rpc/seagull-rpc/channel#Conn
 package seagull

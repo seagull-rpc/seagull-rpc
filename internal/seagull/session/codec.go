@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/observe"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/observe"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 var errChannelClosed = errors.New("RPC channel closed")

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
 )
 
 // Controls grants the session implementation access to the protocol dispatcher.

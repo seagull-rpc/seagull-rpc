@@ -15,8 +15,8 @@ import (
 
 	"golang.org/x/crypto/hkdf"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 const (

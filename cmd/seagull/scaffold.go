@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/genconfig"
-	"github.com/v-grabko1999/seagull-rpc/internal/roles"
+	"github.com/seagull-rpc/seagull-rpc/internal/genconfig"
+	"github.com/seagull-rpc/seagull-rpc/internal/roles"
 )
 
 //go:embed all:templates
@@ -242,7 +242,7 @@ func (*Factory) %[1]s(context.Context) (*%[1]s, error) { return &%[1]s{}, nil }
 	}
 	imports := ""
 	if guard == "" {
-		imports = "import \"github.com/v-grabko1999/seagull-rpc/rpc\""
+		imports = "import \"github.com/seagull-rpc/seagull-rpc/rpc\""
 		guard = "rpc.Public"
 		if list := opts["roles"]; list != "" {
 			names, err := roles.Parse(list)
@@ -291,7 +291,7 @@ import(%s %q; %q)
 
 // %s %s
 func(s *%s)%s(r rpc.Request,q *contracts.%sRequest,%s out *contracts.%sResponse)error{%s}
-`, extra, module+"/contracts", "github.com/v-grabko1999/seagull-rpc/rpc", method, description, service, method, id, param, id, body),
+`, extra, module+"/contracts", "github.com/seagull-rpc/seagull-rpc/rpc", method, description, service, method, id, param, id, body),
 	}, nil
 }
 

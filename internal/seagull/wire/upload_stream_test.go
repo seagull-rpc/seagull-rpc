@@ -3,7 +3,7 @@ package wire
 import (
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 func TestUploadKeyContextTupleDoesNotCollide(t *testing.T) {

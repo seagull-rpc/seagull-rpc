@@ -12,10 +12,10 @@ import (
 
 	"github.com/vmihailenco/msgpack/v5"
 
-	messagepack "github.com/v-grabko1999/seagull-rpc/internal/packet/testutil"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/secureframe"
-	"github.com/v-grabko1999/seagull-rpc/protocol"
-	rpc "github.com/v-grabko1999/seagull-rpc/rpc"
+	messagepack "github.com/seagull-rpc/seagull-rpc/internal/packet/testutil"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/secureframe"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
+	rpc "github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // The v5 handshake vectors use a fixed digest as input. The separately

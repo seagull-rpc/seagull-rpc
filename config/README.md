@@ -51,7 +51,7 @@ To load JSON, change the filename. You can also call `config.Load[T](files fs.FS
 
 1. Put shared, non-secret files in `seagull/config/`. Call the loader from factory methods that use the settings. Projects without embedded settings can omit the import.
 2. Run `go tool seagull build` and deploy the new executables. The binaries carry the configuration, so deployment does not require the source directory. Editing that directory affects only future builds.
-3. Add application-specific overrides when needed. The [chat factory](https://github.com/v-grabko1999/seagull_example/blob/main/internal/service/factory.go) reads `chat.json` unless the operator supplies `-db`. Each process resolves relative paths from its own working directory. A shared path string does not copy data between hosts.
+3. Add application-specific overrides when needed. The [chat factory](https://github.com/seagull-rpc/seagull_example/blob/main/internal/service/factory.go) reads `chat.json` unless the operator supplies `-db`. Each process resolves relative paths from its own working directory. A shared path string does not copy data between hosts.
 
 Every binary using the loader contains the entire embedded directory. The extension only determines how the loader decodes a file. Keep passwords, private keys, credentials, and server-only files elsewhere. `seagull/clients.json` and `seagull/rpcgen.json` are generator inputs. A worker's `-config` flag points to its individual credential.
 

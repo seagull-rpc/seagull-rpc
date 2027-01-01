@@ -90,7 +90,7 @@ func TestCLIEmbeddedSettings(t *testing.T) {
 	}
 	write("seagull/config/app.json", `{"prefix":"inside-"}`)
 	write("seagull/config/limits.ini", "[output]\ncopies=3\n")
-	write("internal/service/nodes.go", "package service\nimport \"github.com/v-grabko1999/seagull-rpc/rpc\"\nvar _ = rpc.NewNode[Shared](\"notes\")\n")
+	write("internal/service/nodes.go", "package service\nimport \"github.com/seagull-rpc/seagull-rpc/rpc\"\nvar _ = rpc.NewNode[Shared](\"notes\")\n")
 	run(t, root, cli, "build")
 	run(t, root, cli, "generate")
 	run(t, root, cli, "check")

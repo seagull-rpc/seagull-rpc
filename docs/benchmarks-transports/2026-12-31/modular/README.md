@@ -22,7 +22,7 @@ Each cell is a median across six runs. Each run timed 500 calls. A percentile co
 | WebRTC | 69.52 → 67.83 | 60.45 → 58.24 | 4,906,657 → 4,628,067 | 72,845 → 69,114 | 30,259 → 29,250 |
 | QUIC | 50.48 → 48.71 | 45.99 → 42.46 | 2,306,701 → 2,032,516 | 32,308 → 28,889 | 18,655 → 17,646 |
 
-The [Linux CPU counter](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/cpu_linux_test.go) covers the process running the clients, gateway and test harness. The worker processes are separate. Allocation and goroutine counts also refer to the benchmark process. These numbers cannot be used as gateway-only resource costs.
+The [Linux CPU counter](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/cpu_linux_test.go) covers the process running the clients, gateway and test harness. The worker processes are separate. Allocation and goroutine counts also refer to the benchmark process. These numbers cannot be used as gateway-only resource costs.
 
 ## Longer WebSocket check
 
@@ -47,15 +47,15 @@ The p95 increase did not repeat in the longer runs. Both series are included. No
 | WebSocket | 475.40 | 28.70 | 31.70 |
 | WebRTC | 462.05 | 32.60 | 35.20 |
 
-These are [renderer measurements](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/browser_delivery_test.go) with eight recipients. They use a different workload from the Go table. WebRTC is the standard browser upgrade. QUIC is used by Go clients, including Wails, and by the worker in this browser test.
+These are [renderer measurements](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/browser_delivery_test.go) with eight recipients. They use a different workload from the Go table. WebRTC is the standard browser upgrade. QUIC is used by Go clients, including Wails, and by the worker in this browser test.
 
 ## Building and starting the application
 
-The [deployment check](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-deployment.mjs) ran a warm-up followed by [two recorded rounds](deployment.csv). Each round used the same embedded UI and temporary public key for the monolith and the worker-enabled build. The test checked the linked services, CLI and direct Go builds, readiness of all three worker profiles, open database handles and SQLite integrity on shutdown. Each of the ten measured processes held one database handle at readiness. Two warm runs are useful for checking placement and startup, with limited evidence about build time.
+The [deployment check](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-deployment.mjs) ran a warm-up followed by [two recorded rounds](deployment.csv). Each round used the same embedded UI and temporary public key for the monolith and the worker-enabled build. The test checked the linked services, CLI and direct Go builds, readiness of all three worker profiles, open database handles and SQLite integrity on shutdown. Each of the ten measured processes held one database handle at readiness. Two warm runs are useful for checking placement and startup, with limited evidence about build time.
 
 ## Method and reproduction
 
-- [The process benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) ran with eight calls in flight, 500 connected Go clients, eight worker processes, routing by user ID and a temporary SQLite database. Client and worker links used the indicated path. Login, connection negotiation, migration and history reads complete before timing starts.
+- [The process benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go) ran with eight calls in flight, 500 connected Go clients, eight worker processes, routing by user ID and a temporary SQLite database. Client and worker links used the indicated path. Login, connection negotiation, migration and history reads complete before timing starts.
 - Every run used a fresh Linux loopback namespace and disposable credentials. Competing CPU mining was paused for the measurements and restored afterwards. A preliminary run interrupted by a change of background load was discarded before starting the series.
 - Across rounds the path order covered all six permutations. Within each path the two builds ran consecutively. The previous build ran first in odd rounds and the candidate first in even rounds. The long WebSocket sample used the same alternation.
 - The [Go rows](raw/), [baseline](previous/raw/), [longer runs](ws-2500/) and [browser CSV](chrome.csv) are the recorded evidence. The baseline was an unpublished local snapshot. A new checkout can reproduce the workload and verify the saved results.
@@ -67,7 +67,7 @@ sha256sum -c SHA256SUMS
 python3 verify.py | diff -u paired.csv -
 ```
 
-Run the current implementation from the [chat checkout](https://github.com/v-grabko1999/seagull_example). The balanced test requires Linux user and network namespaces. The Chrome test requires the browser dependencies in the [test guide](https://github.com/v-grabko1999/seagull_example/blob/main/test/README.md).
+Run the current implementation from the [chat checkout](https://github.com/seagull-rpc/seagull_example). The balanced test requires Linux user and network namespaces. The Chrome test requires the browser dependencies in the [test guide](https://github.com/seagull-rpc/seagull_example/blob/main/test/README.md).
 
 ```sh
 out=$(mktemp -d)

@@ -17,7 +17,7 @@ func TestNewNodeDeclarations(t *testing.T) {
 		t.Skip("generates a separate consumer module")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("%v: %s", err, out)
 	}
 	generate := func(code string) (string, error) {
@@ -27,7 +27,7 @@ func TestNewNodeDeclarations(t *testing.T) {
 	// An alias denotes the same Go type. A named field and a promoted
 	// embedding are not declarations.
 	const positive = `
- import . "github.com/v-grabko1999/seagull-rpc/rpc"
+ import . "github.com/seagull-rpc/seagull-rpc/rpc"
  type Alias = ChatNode
  type Plain struct{ Named ChatNode }
  type Indirect struct{ *Chat }
@@ -58,7 +58,7 @@ func TestNewNodeDeclarations(t *testing.T) {
 	if out, err = fixtureCommand(dir, "test", "./generated/...", "./cmd/nodes/..."); err != nil {
 		t.Fatalf("compile aliases: %v: %s", err, out)
 	}
-	const prelude = `import "github.com/v-grabko1999/seagull-rpc/rpc"
+	const prelude = `import "github.com/seagull-rpc/seagull-rpc/rpc"
  type Spare struct{}
  `
 	for _, tc := range []struct{ name, body, want string }{
@@ -110,7 +110,7 @@ func TestNodeConnectionHooksGenerate(t *testing.T) {
 		t.Skip("generates a separate consumer module")
 	}
 	dir := compositionFixture(t)
-	if out, err := fixtureCommand(dir, "get", "github.com/v-grabko1999/seagull-rpc/rpcgen@v0.0.0"); err != nil {
+	if out, err := fixtureCommand(dir, "get", "github.com/seagull-rpc/seagull-rpc/rpcgen@v0.0.0"); err != nil {
 		t.Fatalf("%v: %s", err, out)
 	}
 	source, err := os.ReadFile("testdata/customnode/node_connection.go")
@@ -139,12 +139,12 @@ import (
 
  "fixture/contracts"
  "fixture/service"
- "github.com/v-grabko1999/seagull-rpc/channel"
- "github.com/v-grabko1999/seagull-rpc/client"
- "github.com/v-grabko1999/seagull-rpc/cluster"
- "github.com/v-grabko1999/seagull-rpc/cluster/nodehost"
- "github.com/v-grabko1999/seagull-rpc/rpc"
- rpcserver "github.com/v-grabko1999/seagull-rpc/server"
+ "github.com/seagull-rpc/seagull-rpc/channel"
+ "github.com/seagull-rpc/seagull-rpc/client"
+ "github.com/seagull-rpc/seagull-rpc/cluster"
+ "github.com/seagull-rpc/seagull-rpc/cluster/nodehost"
+ "github.com/seagull-rpc/seagull-rpc/rpc"
+ rpcserver "github.com/seagull-rpc/seagull-rpc/server"
 )
 func TestCustomWorker(t *testing.T) {
  ctx, cancel := context.WithTimeout(t.Context(), 4*time.Second)
@@ -205,7 +205,7 @@ func TestCustomWorker(t *testing.T) {
 	if err != nil {
 		t.Fatalf("list custom worker dependencies: %v: %s", err, deps)
 	}
-	for _, forbidden := range []string{"github.com/v-grabko1999/seagull-rpc/channel/seagull", "github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull", "github.com/gorilla/websocket", "github.com/pion/webrtc", "github.com/quic-go"} {
+	for _, forbidden := range []string{"github.com/seagull-rpc/seagull-rpc/channel/seagull", "github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull", "github.com/gorilla/websocket", "github.com/pion/webrtc", "github.com/quic-go"} {
 		if strings.Contains(deps, forbidden) {
 			t.Fatalf("custom worker depends on %s", forbidden)
 		}

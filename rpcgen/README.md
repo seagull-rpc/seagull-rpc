@@ -18,7 +18,7 @@ The [planner](plan.go) walks children before parents in each phase. Check the tw
 
 ## Declare profiles in Go
 
-Import `github.com/v-grabko1999/seagull-rpc/rpc` in the service package and declare a shared marker. This example shows the marker fields of the existing Chat and Video services.
+Import `github.com/seagull-rpc/seagull-rpc/rpc` in the service package and declare a shared marker. This example shows the marker fields of the existing Chat and Video services.
 
 ```go
 type AV struct{}
@@ -129,10 +129,10 @@ defer stopNodes()
 // Start the public RPC server with reg and the HTTP server with mux.
 ```
 
-Import `github.com/v-grabko1999/seagull-rpc/cluster/nodehost/seagull` as `nodeseagull`. `seagull.LoadServerKey()` checks the deployed server identity against the embedded public key. Pass the same signer to the public RPC channel and `ServeNodes`. The worker’s `service.Factory.NodeServerKey()` returns the embedded server pin. Its credential is separate.
+Import `github.com/seagull-rpc/seagull-rpc/cluster/nodehost/seagull` as `nodeseagull`. `seagull.LoadServerKey()` checks the deployed server identity against the embedded public key. Pass the same signer to the public RPC channel and `ServeNodes`. The worker’s `service.Factory.NodeServerKey()` returns the embedded server pin. Its credential is separate.
 
 For a custom worker channel, set `Channel` in `Factory.NodeServer` and `Factory.NodeClient`. Pass `nil` as the standard factory in `app.ServeNodes` and issue credentials through `issue-node -custom-channel`. The standard issuer supplies `nodeseagull.Pin(seagull.LoadServerKey)` to `IssueNode`. The custom channel owns server trust. The gateway verifies each worker’s credential and profile.
 
 The standard node channel disables compression by default. Public client sessions use Zstandard without a dictionary. To [configure worker compression](../protocol/README.md#servers-and-workers), pass `settings.Nodes` as the final argument to `ServeNodes`.
 
-In the [example server](https://github.com/v-grabko1999/seagull_example/blob/main/internal/server/server.go), shutdown includes both the application and worker listener. For local notifications, register `reg.AfterSuccess("Chat.Send", wake)` before `AttachVirtual`. The notification handler must return without blocking. For manual registration, use `reg.RegisterService(api.BindChat(instance))`. Register each method once.
+In the [example server](https://github.com/seagull-rpc/seagull_example/blob/main/internal/server/server.go), shutdown includes both the application and worker listener. For local notifications, register `reg.AfterSuccess("Chat.Send", wake)` before `AttachVirtual`. The notification handler must return without blocking. For manual registration, use `reg.RegisterService(api.BindChat(instance))`. Register each method once.

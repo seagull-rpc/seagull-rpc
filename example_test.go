@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc"
-	"github.com/v-grabko1999/seagull-rpc/dev"
-	"github.com/v-grabko1999/seagull-rpc/telemetry"
+	"github.com/seagull-rpc/seagull-rpc"
+	"github.com/seagull-rpc/seagull-rpc/dev"
+	"github.com/seagull-rpc/seagull-rpc/telemetry"
 )
 
 func ExampleServiceTelemetry() {

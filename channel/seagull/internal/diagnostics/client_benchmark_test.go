@@ -16,11 +16,11 @@ import (
 
 	"github.com/vmihailenco/msgpack/v5"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	messagepack "github.com/v-grabko1999/seagull-rpc/internal/packet/testutil"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/secureframe"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	messagepack "github.com/seagull-rpc/seagull-rpc/internal/packet/testutil"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/secureframe"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 var benchmarkSink any

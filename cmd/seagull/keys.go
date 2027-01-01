@@ -9,9 +9,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/v-grabko1999/seagull-rpc/appdata"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/internal/privatefile"
+	"github.com/seagull-rpc/seagull-rpc/appdata"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/internal/privatefile"
 )
 
 var publicKeyPath = filepath.Join("seagull", "server.pub")

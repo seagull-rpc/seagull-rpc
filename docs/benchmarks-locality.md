@@ -36,7 +36,7 @@ benchstat reports spread and p-values for each comparison. `p<0.001` corresponds
 
 ## Matched operation across three generations
 
-`BenchmarkMatched` uses the same 128-byte request, authorization check, write, response shape, and ID check. G2 uses its previous routes. The experiment runs without Broadcast recipients. The script alternates the first version in each of eight rounds and runs each point for 950 ms. Counters check every root reservation and private call. SQLite also runs `PRAGMA integrity_check`. [Benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/placement_test.go) · [G2 routes](https://github.com/v-grabko1999/seagull_example/blob/main/test/benchmarks/testdata/callbacks_test.go) · [Runner](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-matched.sh)
+`BenchmarkMatched` uses the same 128-byte request, authorization check, write, response shape, and ID check. G2 uses its previous routes. The experiment runs without Broadcast recipients. The script alternates the first version in each of eight rounds and runs each point for 950 ms. Counters check every root reservation and private call. SQLite also runs `PRAGMA integrity_check`. [Benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/placement_test.go) · [G2 routes](https://github.com/seagull-rpc/seagull_example/blob/main/test/benchmarks/testdata/callbacks_test.go) · [Runner](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-matched.sh)
 
 ### RAM
 
@@ -126,7 +126,7 @@ Paired comparisons reduce the effect of gradual host changes. Tests still run se
 
 ## Full application and regressions
 
-The client control repeats the first series. One user over WS reads an empty history or sends 128 bytes with a fresh `OperationID`. Each point has eight 700 ms repetitions. G1 and G2 kept Room in server memory. G3 uses SQLite for messages and receipts. The full implementation also changed authorization and fan-out. This table measures all client-visible costs together. The matched test above isolates reverse RPCs. [Client control](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/placement_baseline_test.go)
+The client control repeats the first series. One user over WS reads an empty history or sends 128 bytes with a fresh `OperationID`. Each point has eight 700 ms repetitions. G1 and G2 kept Room in server memory. G3 uses SQLite for messages and receipts. The full implementation also changed authorization and fan-out. This table measures all client-visible costs together. The matched test above isolates reverse RPCs. [Client control](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/placement_baseline_test.go)
 
 | Mode | Method | G1, µs | G2, µs | G3, µs | G3 versus G2 | Allocations G1 → G2 → G3 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -141,7 +141,7 @@ Relative to G2, G3 increased local empty history time by **193.04%** and `Send12
 
 ### Profiles, saturation, and local fallback
 
-`BenchmarkChatPlacement` starts with 16 messages in the room, a member and a guest connected, and a probe call. The table shows six 950 ms repetitions of `Send128` through the RPC response. The concurrent series measures all-recipient delivery separately. [Benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/distribution_benchmark_test.go) · [Concurrent series](#concurrent-publications)
+`BenchmarkChatPlacement` starts with 16 messages in the room, a member and a guest connected, and a probe call. The table shows six 950 ms repetitions of `Send128` through the RPC response. The concurrent series measures all-recipient delivery separately. [Benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/distribution_benchmark_test.go) · [Concurrent series](#concurrent-publications)
 
 | Configuration | Hops | µs/op | RPC/s | p50, µs | p95, µs | p99, µs | B/op | Allocations/op |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -174,7 +174,7 @@ Times are in µs/op. Guest `Chat.History` returns 401 before worker selection. T
 | `Export16` | 729.9 | 767.3 | 2,137.6 | 2,095.2 | 772.9 | 4 |
 | `Send128` | 401.1 | 402.2 | 559.2 | 554.5 | 402.9 | 4 |
 
-The private policy test invokes `Auth.Check` directly with a valid grant. After the timer, it revokes that grant and checks that a subsequent node call is denied. The local admission benchmark measures active-session validation without a database query. `PostingAllowed` is a direct SQLite read control outside the normal `Send` path. Each operation ran eight times for 350 ms. [Private policy](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/auth_benchmark_test.go) · [Local admission](https://github.com/v-grabko1999/seagull_example/blob/main/internal/modules/identity/identity_test.go)
+The private policy test invokes `Auth.Check` directly with a valid grant. After the timer, it revokes that grant and checks that a subsequent node call is denied. The local admission benchmark measures active-session validation without a database query. `PostingAllowed` is a direct SQLite read control outside the normal `Send` path. Each operation ran eight times for 350 ms. [Private policy](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/auth_benchmark_test.go) · [Local admission](https://github.com/seagull-rpc/seagull_example/blob/main/internal/modules/identity/identity_test.go)
 
 | Separate measurement | ns/op | B/op | Allocations/op |
 | --- | ---: | ---: | ---: |
@@ -222,7 +222,7 @@ On a node without a reverse RPC, time rose from 235.3 to 239.3 µs between one a
 
 ## Concurrent publications
 
-`BenchmarkChatSendParallel` and `BenchmarkChatSendProcesses` open real WS sessions for 1, 10, 50, 100, or 500 participants in one room. Both compare a common room key and separate author keys with the same store, room, and recipients. Columns 0 to 8 show **completed publications per second** for that many Chat nodes. The last column shows how many of eight nodes did work. Multiple keys can pick the same node. [Concurrent benchmarks](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go)
+`BenchmarkChatSendParallel` and `BenchmarkChatSendProcesses` open real WS sessions for 1, 10, 50, 100, or 500 participants in one room. Both compare a common room key and separate author keys with the same store, room, and recipients. Columns 0 to 8 show **completed publications per second** for that many Chat nodes. The last column shows how many of eight nodes did work. Multiple keys can pick the same node. [Concurrent benchmarks](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/chat_parallel_benchmark_test.go)
 
 Each key and topology ran six times for 500 publications. Before timing, test users and tickets are created, clients restore sign-in, and nodes authenticate. The request index selects the author, and each `OperationID` is unique in the database. Message text is `parallel benchmark`. A slot is released after the RPC response and delivery to every client, including the sender. Request arrival depends on previous requests completing.
 
@@ -354,7 +354,7 @@ On ext4 with 100 participants and author keys, throughput fell from 200.85 to 15
 
 ### Broadcast queue
 
-The initial 64-event queue test produced 494, 499, and 499 failed operations out of 500 with zero, one, and eight nodes, respectively. An overflow disconnected the subscriber. This diagnostic run is excluded from throughput comparisons. The tested example raised each subscriber queue to 512 pointers with a shared event for its recipients. Default `rpc.Sessions{}` retains 64 slots. [Initial run](benchmarks-locality/burst-before.txt) · [Example server](https://github.com/v-grabko1999/seagull_example/blob/main/internal/server/server.go)
+The initial 64-event queue test produced 494, 499, and 499 failed operations out of 500 with zero, one, and eight nodes, respectively. An overflow disconnected the subscriber. This diagnostic run is excluded from throughput comparisons. The tested example raised each subscriber queue to 512 pointers with a shared event for its recipients. Default `rpc.Sessions{}` retains 64 slots. [Initial run](benchmarks-locality/burst-before.txt) · [Example server](https://github.com/seagull-rpc/seagull_example/blob/main/internal/server/server.go)
 
 The microbenchmark allocates one subscriber channel alone, with no session, data, or frames. Eight repetitions ran for 350 ms. [Microbenchmark](../rpc/events_test.go)
 
@@ -447,7 +447,7 @@ Metrics for 1,000,000 iterations. Node process metrics are summed within each re
 
 With no nodes, the check took 21.7 ns with zero allocations. Key-based selection among eight nodes took 2.48 µs, and selecting the least-busy node took 267 ns. Full RPC also includes authorization, serialization, and networking.
 
-The trace test compares `noop` with OpenTelemetry span recording using `AlwaysSample`, without an exporter or collector. Each mode ran six times for 950 ms. [Tracing benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/distribution_benchmark_test.go)
+The trace test compares `noop` with OpenTelemetry span recording using `AlwaysSample`, without an exporter or collector. Each mode ran six times for 950 ms. [Tracing benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/distribution_benchmark_test.go)
 
 | Execution | Without recording, µs | With recording, µs | Change in time | B/op without and with recording | Allocations without and with recording |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -458,7 +458,7 @@ The trace test compares `noop` with OpenTelemetry span recording using `AlwaysSa
 
 ## Build, startup, and connection
 
-The runner creates separate monolith and profile build directories with the same prebuilt PWA assets. After a trial launch, it runs seven rounds per mode for 35 results. The Go cache is warm. `go tool seagull build` covers generation and all binaries for the mode. Equal times on multiple profile rows refer to a shared build. `go build` is timed separately for each binary. CLI times exclude the UI build. [Runner](https://github.com/v-grabko1999/seagull_example/blob/main/test/bench-deployment.mjs)
+The runner creates separate monolith and profile build directories with the same prebuilt PWA assets. After a trial launch, it runs seven rounds per mode for 35 results. The Go cache is warm. `go tool seagull build` covers generation and all binaries for the mode. Equal times on multiple profile rows refer to a shared build. `go build` is timed separately for each binary. CLI times exclude the UI build. [Runner](https://github.com/seagull-rpc/seagull_example/blob/main/test/bench-deployment.mjs)
 
 | Program | Bytes | CLI per mode, s | go build, s | Time to readiness, ms | RSS, MiB | DB descriptors |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -474,7 +474,7 @@ Profile support added 157,327 bytes to the server binary, about 0.48%. Server re
 
 ### Initialization
 
-`BenchmarkLifecycle` ran six times with eight iterations each. `ServerNew` creates the HTTP handler and a fresh database. `ServerTree` constructs the application and runs migrations. Nodes open a prepared database. `WorkerConnect` measures connection after constructing the tree. Cleanup is outside the timer. These stages overlap, so the timings should not be added. [Lifecycle benchmark](https://github.com/v-grabko1999/seagull_example/blob/main/test/integration/lifecycle_benchmark_test.go)
+`BenchmarkLifecycle` ran six times with eight iterations each. `ServerNew` creates the HTTP handler and a fresh database. `ServerTree` constructs the application and runs migrations. Nodes open a prepared database. `WorkerConnect` measures connection after constructing the tree. Cleanup is outside the timer. These stages overlap, so the timings should not be added. [Lifecycle benchmark](https://github.com/seagull-rpc/seagull_example/blob/main/test/integration/lifecycle_benchmark_test.go)
 
 | Operation | µs/op | B/op | Allocations/op |
 | --- | ---: | ---: | ---: |

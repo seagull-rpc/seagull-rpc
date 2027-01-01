@@ -4,10 +4,10 @@ import (
 	"context"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/driver"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/driver"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // StreamCodec is the message interface required after authenticating a lane.

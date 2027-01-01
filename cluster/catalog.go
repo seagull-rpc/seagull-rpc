@@ -13,7 +13,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 const joinMethod = "Node.Join"

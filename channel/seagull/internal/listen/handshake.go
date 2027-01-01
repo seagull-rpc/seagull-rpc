@@ -3,9 +3,9 @@ package listen
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/standard"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/wire"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/standard"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/wire"
 )
 
 func (b *Server) handshake(ctx context.Context, conn transport.FrameConn, tickets *resumptionStore) (*wire.Connection, error) {

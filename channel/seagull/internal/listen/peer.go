@@ -6,9 +6,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/driver"
-	"github.com/v-grabko1999/seagull-rpc/internal/drivercontrol"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/driver"
+	"github.com/seagull-rpc/seagull-rpc/internal/drivercontrol"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 var errPeer = errors.New("peer unavailable or forbidden")

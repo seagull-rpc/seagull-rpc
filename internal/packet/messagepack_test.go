@@ -6,8 +6,8 @@ import (
 
 	"github.com/vmihailenco/msgpack/v5"
 
-	. "github.com/v-grabko1999/seagull-rpc/internal/packet/testutil"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	. "github.com/seagull-rpc/seagull-rpc/internal/packet/testutil"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 type nestedArgument struct{ value any }

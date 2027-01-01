@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/internal/broadcast"
-	"github.com/v-grabko1999/seagull-rpc/internal/compress"
-	. "github.com/v-grabko1999/seagull-rpc/internal/packet/testutil"
-	"github.com/v-grabko1999/seagull-rpc/rpc"
+	"github.com/seagull-rpc/seagull-rpc/internal/broadcast"
+	"github.com/seagull-rpc/seagull-rpc/internal/compress"
+	. "github.com/seagull-rpc/seagull-rpc/internal/packet/testutil"
+	"github.com/seagull-rpc/seagull-rpc/rpc"
 )
 
 // BenchmarkBroadcastEncoding measures just the input to the frame cipher.

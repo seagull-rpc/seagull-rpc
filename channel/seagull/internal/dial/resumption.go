@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/v-grabko1999/seagull-rpc/protocol"
+	"github.com/seagull-rpc/seagull-rpc/protocol"
 )
 
 // resumptionTicket belongs to one Client. The raw secret stays in memory.

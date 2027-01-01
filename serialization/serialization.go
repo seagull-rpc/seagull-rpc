@@ -1,7 +1,7 @@
 // Package serialization defines the message format used by an RPC channel.
 package serialization
 
-import "github.com/v-grabko1999/seagull-rpc/rpc"
+import "github.com/seagull-rpc/seagull-rpc/rpc"
 
 // Envelope contains the fields an RPC channel can send or receive.
 // The active Serializer determines their representation on the wire.

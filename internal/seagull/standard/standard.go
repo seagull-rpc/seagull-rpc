@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/protection"
-	"github.com/v-grabko1999/seagull-rpc/internal/seagull/secureframe"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/protection"
+	"github.com/seagull-rpc/seagull-rpc/internal/seagull/secureframe"
 )
 
 const ID = "seagull"

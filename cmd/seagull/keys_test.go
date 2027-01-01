@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/appdata"
+	"github.com/seagull-rpc/seagull-rpc/appdata"
 )
 
 func checkServerKey(t *testing.T, root string) (seed, pin string) {

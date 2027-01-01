@@ -12,10 +12,10 @@ import (
 	api "example.org/project/internal/generated/clients/native"
 	"example.org/project/seagull"
 
-	rpcchannel "github.com/v-grabko1999/seagull-rpc/channel"
-	channel "github.com/v-grabko1999/seagull-rpc/channel/seagull"
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/rotation"
-	"github.com/v-grabko1999/seagull-rpc/client"
+	rpcchannel "github.com/seagull-rpc/seagull-rpc/channel"
+	channel "github.com/seagull-rpc/seagull-rpc/channel/seagull"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/rotation"
+	"github.com/seagull-rpc/seagull-rpc/client"
 )
 
 func main() {

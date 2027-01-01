@@ -173,7 +173,7 @@ func TestBuildCLIProfiles(t *testing.T) {
 		t.Helper()
 		s := "package service\n"
 		if declarations != "" {
-			s += `import "github.com/v-grabko1999/seagull-rpc/rpc"` + "\n"
+			s += `import "github.com/seagull-rpc/seagull-rpc/rpc"` + "\n"
 		}
 		s += "type NotesNode struct{}\ntype OtherNode struct{}\ntype Both struct{}\n" + declarations
 		if err := os.WriteFile(filepath.Join(service, "nodes.go"), []byte(s), 0644); err != nil {

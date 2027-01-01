@@ -4,8 +4,8 @@ package protection
 import (
 	"context"
 
-	"github.com/v-grabko1999/seagull-rpc/channel/seagull/transport"
-	"github.com/v-grabko1999/seagull-rpc/internal/limits"
+	"github.com/seagull-rpc/seagull-rpc/channel/seagull/transport"
+	"github.com/seagull-rpc/seagull-rpc/internal/limits"
 )
 
 // MaxOverhead is the largest permitted increase in frame size after sealing.

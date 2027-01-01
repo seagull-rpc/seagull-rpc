@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/v-grabko1999/seagull-rpc/compression"
+	"github.com/seagull-rpc/seagull-rpc/compression"
 )
 
 type driver struct {
