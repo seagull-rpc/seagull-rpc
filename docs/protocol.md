@@ -328,6 +328,18 @@ contracts. During a rolling deployment, keep those contracts on a pool
 of upgraded peers or enable them after all participating peers have been
 upgraded. There is no per-type capability negotiation.
 
+### Floating-point fields
+
+Go decodes MessagePack integers and both float widths into `float32` or
+`float64` fields. A finite value outside the float32 range is an error.
+Values within range round to the destination precision. IEEE NaN and
+positive and negative infinity use the standard MessagePack float codes.
+This adds accepted inputs without changing the encodings produced by Go.
+
+Update the Go server and workers before deploying generated TypeScript
+clients that send fractional float32 values. Older Go decoders can reject
+the float64 code used by JavaScript.
+
 ### Cancellation and deadlines
 
 Each direction declares cancellation support separately. `CancelRPC: true` in `BootstrapHello` means the client receives server cancellation. The field in `BootstrapReady` means the server receives client cancellation. If absent, the sender uses the legacy format. Nested RPCs use the existing channel and ordinary envelope.
