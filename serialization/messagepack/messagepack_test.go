@@ -1,7 +1,16 @@
 package messagepack_test
 
 import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"reflect"
+	"slices"
+	"strings"
 	"testing"
+	"time"
+
+	"github.com/vmihailenco/msgpack/v5"
 
 	"github.com/seagull-rpc/seagull-rpc/rpc"
 	"github.com/seagull-rpc/seagull-rpc/serialization"
@@ -34,6 +43,107 @@ func TestMessagePackValues(t *testing.T) {
 			if err = s.UnmarshalResult(&m, &out); err != nil || out["v"] != "ok" {
 				t.Fatalf("result=%v err=%v", out, err)
 			}
+		}
+	}
+}
+
+type exactJSON struct{ raw string }
+
+func (v *exactJSON) MarshalJSON() ([]byte, error) { return []byte(v.raw), nil }
+func (v *exactJSON) UnmarshalJSON(raw []byte) error {
+	v.raw = string(raw)
+	return nil
+}
+func (v exactJSON) MarshalBinary() ([]byte, error) {
+	return nil, errors.New("unexpected MarshalBinary")
+}
+func (v *exactJSON) UnmarshalBinary([]byte) error { return errors.New("unexpected UnmarshalBinary") }
+
+func TestJSONValuesUseTextThroughoutMessagePack(t *testing.T) {
+	type Inner struct {
+		Exact exactJSON `msgpack:"exact"`
+	}
+	type Values struct {
+		Inner
+		Pointer *exactJSON
+		List    []exactJSON
+		Map     map[int]*exactJSON
+		Raw     json.RawMessage
+		When    time.Time
+	}
+	value := exactJSON{raw: "9007199254740993"}
+	want := Values{Inner: Inner{value}, Pointer: &value, List: []exactJSON{value},
+		Map: map[int]*exactJSON{42: &value, 43: nil}, Raw: json.RawMessage(`{"ok":true}`),
+		When: time.Unix(1234, 0).UTC()}
+	s := messagepack.Serializer{}
+	data, err := s.MarshalValue(want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wire struct {
+		Exact string `msgpack:"exact"`
+		List  []string
+		Raw   []byte
+		When  time.Time
+	}
+	if err := msgpack.Unmarshal(data, &wire); err != nil {
+		t.Fatal(err)
+	}
+	if wire.Exact != value.raw || !slices.Equal(wire.List, []string{value.raw}) ||
+		!bytes.Equal(wire.Raw, want.Raw) || !wire.When.Equal(want.When) {
+		t.Fatalf("wire = %+v", wire)
+	}
+	// A batch must retain raw map keys and JSON strings until the reply type is known.
+	packed, err := s.Marshal(serialization.Envelope{ID: 1, Result: rpc.BatchResponse{
+		Results: []rpc.BatchResult{{Result: want}},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	reply, err := s.Unmarshal(packed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var batch rpc.BatchResponse
+	if err := s.UnmarshalResult(&rpc.Message{Result: reply.Result}, &batch); err != nil {
+		t.Fatal(err)
+	}
+	var got Values
+	if err := s.UnmarshalResult(&rpc.Message{Result: batch.Results[0].Result}, &got); err != nil {
+		t.Fatal(err)
+	}
+	got.When = got.When.UTC()
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("decoded %+v, want %+v", got, want)
+	}
+	if _, err := s.MarshalValue(exactJSON{raw: "invalid"}); err == nil || !strings.Contains(err.Error(), "invalid JSON") {
+		t.Fatalf("invalid JSON: %v", err)
+	}
+	binary, err := msgpack.Marshal([]byte(value.raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.UnmarshalArgs(&rpc.Message{Args: binary}, new(exactJSON)); err == nil || !strings.Contains(err.Error(), "expected JSON text") {
+		t.Fatalf("legacy binary: %v", err)
+	}
+}
+
+func TestJSONOmitEmptyPrivateFields(t *testing.T) {
+	type Quote struct {
+		Price exactJSON `msgpack:",omitempty"`
+	}
+	s := messagepack.Serializer{}
+	for _, test := range []struct {
+		price  string
+		fields int
+	}{{"42", 1}, {"", 0}} {
+		raw, err := s.MarshalValue(Quote{Price: exactJSON{raw: test.price}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var fields map[string]string
+		if err := msgpack.Unmarshal(raw, &fields); err != nil || len(fields) != test.fields || fields["Price"] != test.price {
+			t.Fatalf("price %q: fields=%v error=%v", test.price, fields, err)
 		}
 	}
 }

@@ -13,8 +13,8 @@ type Language interface {
 	// It must be nonempty and unique among registered drivers.
 	Name() string
 	// Runtime describes the client runtime before its services are selected.
-	// Client.Services is empty at this point. The generator obtains runtimes
-	// for all clients before calling Generate.
+	// Contracts have been validated and Client.Services is empty at this point.
+	// The generator obtains runtimes for all clients before calling Generate.
 	Runtime(Client) (Runtime, error)
 	// Generate returns files from the selected services and the runtime
 	// already chosen for this client. Return an error for unsupported

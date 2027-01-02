@@ -301,6 +301,33 @@ RPC is bidirectional. Each end manages its own request IDs and matches responses
 
 A pending request is bound to its physical channel. Responses from another channel cannot complete it. Go’s local `Message.ChannelID` and `Message.Context` are not wire fields. Canceling the local wait does not confirm that the peer skipped execution.
 
+### JSON values in MessagePack
+
+An application Go type implementing `MarshalJSON() ([]byte, error)` is
+encoded as a MessagePack string containing its UTF-8 JSON text. Seagull
+validates the JSON and preserves its bytes, including numeric literals.
+The receiver uses `UnmarshalJSON([]byte) error`. The JSON pair takes
+precedence over existing binary, text, and MessagePack methods.
+
+Before loading client runtimes, rpcgen checks that every application
+type with `MarshalJSON` in a request or response also implements
+`UnmarshalJSON`. This applies to nested fields, events, streams, and all
+client languages, including Go-only projects and node contracts. The check
+treats values handled by a whole-value codec as leaves and applies the JSON
+pair requirement to those leaves. A Go type with a binary codec and no `MarshalJSON` keeps its existing encoding.
+Browser generation requires a JSON pair for such a custom type.
+
+A nil pointer is MessagePack nil. `time.Time` uses the timestamp extension
+and `json.RawMessage` uses its binary representation. Compression applies
+to the enclosing message.
+
+**Breaking change for DTOs that use a JSON codec.** The envelope,
+serializer ID, frame versions, and handshake are unchanged. Upgrade
+the Go server, workers, and all generated clients together for affected
+contracts. During a rolling deployment, keep those contracts on a pool
+of upgraded peers or enable them after all participating peers have been
+upgraded. There is no per-type capability negotiation.
+
 ### Cancellation and deadlines
 
 Each direction declares cancellation support separately. `CancelRPC: true` in `BootstrapHello` means the client receives server cancellation. The field in `BootstrapReady` means the server receives client cancellation. If absent, the sender uses the legacy format. Nested RPCs use the existing channel and ordinary envelope.
