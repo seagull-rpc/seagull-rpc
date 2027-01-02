@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"math"
 	"reflect"
 	"slices"
 	"strings"
@@ -144,6 +145,53 @@ func TestJSONOmitEmptyPrivateFields(t *testing.T) {
 		var fields map[string]string
 		if err := msgpack.Unmarshal(raw, &fields); err != nil || len(fields) != test.fields || fields["Price"] != test.price {
 			t.Fatalf("price %q: fields=%v error=%v", test.price, fields, err)
+		}
+	}
+}
+
+func TestFloatWidthsDecodeWithoutOverflow(t *testing.T) {
+	type ratio float32
+	s := messagepack.Serializer{}
+	for _, test := range []struct {
+		input any
+		want  float64
+	}{
+		{int32(-2), -2},
+		{uint64(math.MaxUint64), float64(math.MaxUint64)},
+		{float32(1.25), 1.25},
+		{1.0000002, 1.0000002},
+		{math.MaxFloat32, math.MaxFloat32},
+		{math.Inf(1), math.Inf(1)},
+		{math.Inf(-1), math.Inf(-1)},
+		{math.NaN(), math.NaN()},
+	} {
+		raw, err := msgpack.Marshal(map[string]any{"One": test.input, "Many": []any{nil, test.input}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got struct {
+			One  *ratio
+			Many []*ratio
+		}
+		err = s.UnmarshalArgs(&rpc.Message{Args: raw}, &got)
+		equal := func(v *ratio) bool {
+			return v != nil && (*v == ratio(test.want) || math.IsNaN(test.want) && math.IsNaN(float64(*v)))
+		}
+		if err != nil || !equal(got.One) || len(got.Many) != 2 || got.Many[0] != nil || !equal(got.Many[1]) {
+			t.Errorf("input %v: got %+v, %v", test.input, got, err)
+		}
+	}
+	for _, n := range []float64{math.Nextafter(math.MaxFloat32, math.Inf(1)), -1e300} {
+		raw, err := msgpack.Marshal(n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := s.UnmarshalResult(&rpc.Message{Result: raw}, new(float32)); err == nil || !strings.Contains(err.Error(), "outside the float32 range") {
+			t.Errorf("float32 overflow for %g: %v", n, err)
+		}
+		var wide float64
+		if err := s.UnmarshalResult(&rpc.Message{Result: raw}, &wide); err != nil || wide != n {
+			t.Errorf("float64 %g: got %g, %v", n, wide, err)
 		}
 	}
 }

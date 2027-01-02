@@ -5,6 +5,7 @@ import (
 	"encoding"
 	"encoding/json"
 	"fmt"
+	"math"
 	"reflect"
 	"sync"
 	"time"
@@ -25,7 +26,7 @@ var (
 		reflect.TypeFor[msgpack.CustomDecoder](), reflect.TypeFor[msgpack.Unmarshaler](),
 		reflect.TypeFor[encoding.BinaryUnmarshaler](), reflect.TypeFor[encoding.TextUnmarshaler](),
 	}
-	paths sync.Map // reflect.Type -> bool
+	paths sync.Map // valuePath -> bool
 )
 
 func implements(t, iface reflect.Type) bool {
@@ -45,22 +46,28 @@ func opaque(t reflect.Type) bool {
 	return false
 }
 
-func special(t reflect.Type) bool {
-	if found, ok := paths.Load(t); ok {
+type valuePath struct {
+	typ    reflect.Type
+	decode bool
+}
+
+func special(t reflect.Type, decode bool) bool {
+	key := valuePath{t, decode}
+	if found, ok := paths.Load(key); ok {
 		return found.(bool)
 	}
-	found := hasSpecial(t, make(map[reflect.Type]bool))
-	paths.Store(t, found)
+	found := hasSpecial(t, decode, make(map[reflect.Type]bool))
+	paths.Store(key, found)
 	return found
 }
 
-func hasSpecial(t reflect.Type, seen map[reflect.Type]bool) bool {
+func hasSpecial(t reflect.Type, decode bool, seen map[reflect.Type]bool) bool {
 	if seen[t] {
 		return false
 	}
 	seen[t] = true
 	if t.Kind() == reflect.Pointer {
-		return hasSpecial(t.Elem(), seen)
+		return hasSpecial(t.Elem(), decode, seen)
 	}
 	if usesJSON(t) {
 		return true
@@ -69,15 +76,17 @@ func hasSpecial(t reflect.Type, seen map[reflect.Type]bool) bool {
 		return false
 	}
 	switch t.Kind() {
+	case reflect.Float32, reflect.Float64:
+		return decode
 	case reflect.Interface:
-		return true // Dynamic values may use the JSON codec.
+		return !decode // Dynamic values may use the JSON codec on write.
 	case reflect.Slice, reflect.Array:
-		return hasSpecial(t.Elem(), seen)
+		return hasSpecial(t.Elem(), decode, seen)
 	case reflect.Map:
-		return hasSpecial(t.Key(), seen) || hasSpecial(t.Elem(), seen)
+		return hasSpecial(t.Key(), decode, seen) || hasSpecial(t.Elem(), decode, seen)
 	case reflect.Struct:
 		for _, f := range fieldsFor(t).list {
-			if hasSpecial(f.typ, seen) {
+			if hasSpecial(f.typ, decode, seen) {
 				return true
 			}
 		}
@@ -86,7 +95,7 @@ func hasSpecial(t reflect.Type, seen map[reflect.Type]bool) bool {
 }
 
 func encodeValue(value any) ([]byte, error) {
-	if value == nil || !special(reflect.TypeOf(value)) {
+	if value == nil || !special(reflect.TypeOf(value), false) {
 		return msgpack.Marshal(value)
 	}
 	var b bytes.Buffer
@@ -95,7 +104,7 @@ func encodeValue(value any) ([]byte, error) {
 }
 
 func writeValue(e *msgpack.Encoder, v reflect.Value, depth int) error {
-	if !special(v.Type()) {
+	if !special(v.Type(), false) {
 		return e.EncodeValue(v)
 	}
 	if depth > 1000 {
@@ -165,7 +174,7 @@ func writeValue(e *msgpack.Encoder, v reflect.Value, depth int) error {
 
 func decodeValue(data []byte, destination any) error {
 	v := reflect.ValueOf(destination)
-	if v.Kind() != reflect.Pointer || v.IsNil() || !special(v.Type().Elem()) {
+	if v.Kind() != reflect.Pointer || v.IsNil() || !special(v.Type().Elem(), true) {
 		return msgpack.Unmarshal(data, destination)
 	}
 	return readValue(msgpack.NewDecoder(bytes.NewReader(data)), v.Elem(), 0)
@@ -173,7 +182,7 @@ func decodeValue(data []byte, destination any) error {
 
 func readValue(d *msgpack.Decoder, v reflect.Value, depth int) error {
 	t := v.Type()
-	if !special(t) || t.Kind() == reflect.Interface {
+	if !special(t, true) {
 		return d.DecodeValue(v)
 	}
 	if depth > 1000 {
@@ -210,6 +219,15 @@ func readValue(d *msgpack.Decoder, v reflect.Value, depth int) error {
 		return v.Addr().Interface().(json.Unmarshaler).UnmarshalJSON([]byte(raw))
 	}
 	switch t.Kind() {
+	case reflect.Float32, reflect.Float64:
+		n, err := readFloat(d, code)
+		if err != nil {
+			return err
+		}
+		if t.Kind() == reflect.Float32 && !math.IsInf(n, 0) && math.Abs(n) > math.MaxFloat32 {
+			return fmt.Errorf("seagull.msgpack: %g is outside the float32 range", n)
+		}
+		v.SetFloat(n)
 	case reflect.Slice, reflect.Array:
 		n, err := d.DecodeArrayLen()
 		if err != nil {
@@ -255,4 +273,14 @@ func readValue(d *msgpack.Decoder, v reflect.Value, depth int) error {
 		return readStruct(d, v, code, depth)
 	}
 	return nil
+}
+
+// DecodeFloat64 accepts both float widths and signed integers. Read uint64
+// explicitly because the MessagePack decoder otherwise converts it via int64.
+func readFloat(d *msgpack.Decoder, code byte) (float64, error) {
+	if code == msgpcode.Uint64 {
+		n, err := d.DecodeUint64()
+		return float64(n), err
+	}
+	return d.DecodeFloat64()
 }
