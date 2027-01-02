@@ -111,6 +111,24 @@ func (Serializer) UnmarshalResult(msg *rpc.Message, result interface{}) error {
 	if msg.Result == nil {
 		return errors.New("seagull.msgpack response must set result")
 	}
+	if batch, ok := result.(*rpc.BatchResponse); ok {
+		if raw, ok := msg.Result.(msgpack.RawMessage); ok {
+			var wire struct {
+				Results []struct {
+					Result msgpack.RawMessage
+					Error  *rpc.Error
+				}
+			}
+			if err := msgpack.Unmarshal(raw, &wire); err != nil {
+				return err
+			}
+			batch.Results = make([]rpc.BatchResult, len(wire.Results))
+			for i, item := range wire.Results {
+				batch.Results[i] = rpc.BatchResult{Result: item.Result, Error: item.Error}
+			}
+			return nil
+		}
+	}
 	return unmarshalRaw(msg.Result, result, true)
 }
 
@@ -123,7 +141,7 @@ func marshalValue(value interface{}) (msgpack.RawMessage, error) {
 	case []byte:
 		return msgpack.RawMessage(value), nil
 	default:
-		encoded, err := msgpack.Marshal(value)
+		encoded, err := encodeValue(value)
 		return msgpack.RawMessage(encoded), err
 	}
 }
@@ -131,20 +149,20 @@ func marshalValue(value interface{}) (msgpack.RawMessage, error) {
 func unmarshalRaw(value, destination interface{}, strict bool) error {
 	switch raw := value.(type) {
 	case msgpack.RawMessage:
-		return msgpack.Unmarshal(raw, destination)
+		return decodeValue(raw, destination)
 	case []byte:
-		return msgpack.Unmarshal(raw, destination)
+		return decodeValue(raw, destination)
 	case interface{ NestedRPCValue() any }:
 		// A nested batch value, including []byte, still needs wire encoding.
 		value := raw.NestedRPCValue()
 		if encoded, ok := value.(msgpack.RawMessage); ok {
-			return msgpack.Unmarshal(encoded, destination)
+			return decodeValue(encoded, destination)
 		}
-		encoded, err := msgpack.Marshal(value)
+		encoded, err := encodeValue(value)
 		if err != nil {
 			return err
 		}
-		return msgpack.Unmarshal(encoded, destination)
+		return decodeValue(encoded, destination)
 	default:
 		if strict {
 			return errors.New("seagull.msgpack value has unexpected type")
@@ -154,7 +172,7 @@ func unmarshalRaw(value, destination interface{}, strict bool) error {
 }
 
 // MarshalValue encodes one value for reuse in ordered event batches.
-func (Serializer) MarshalValue(v any) ([]byte, error) { return msgpack.Marshal(v) }
+func (Serializer) MarshalValue(v any) ([]byte, error) { return encodeValue(v) }
 
 // RawValue marks v as a complete MessagePack value without copying it.
 // The caller must keep v unchanged while it is in use.

@@ -125,10 +125,16 @@ func describe(service string, m *types.Func, skip skipped, executor string) meth
 		}
 		return t
 	}
-	q := dto(1)
+	q, res := dto(1), dto(p.Len()-1)
+	if err := checkJSONContract(q, "request"); err != nil {
+		log.Fatalf("%s %v", key, err)
+	}
+	if err := checkJSONContract(res, "response"); err != nil {
+		log.Fatalf("%s %v", key, err)
+	}
 	allowed, err := skip.access(q, rp, executor)
 	if err != nil {
 		log.Fatalf("%s: %v", key, err)
 	}
-	return method{key, binding, q, dto(p.Len() - 1), skip.plan(q, "Client"), skip.plan(q, "Server"), allowed}
+	return method{key, binding, q, res, skip.plan(q, "Client"), skip.plan(q, "Server"), allowed}
 }

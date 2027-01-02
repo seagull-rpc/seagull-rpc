@@ -25,17 +25,10 @@ func Main(extra ...Language) {
 	file := flag.String("config", "seagull/rpcgen.json", "project binding configuration")
 	languages := flag.Bool("languages", false, "list available client languages as JSON")
 	flag.Parse()
-	drivers := map[string]Language{"go": goLanguage{}}
-	for _, driver := range extra {
-		if driver.Name() == "" || drivers[driver.Name()] != nil {
-			log.Fatalf("invalid or duplicate language %q", driver.Name())
-		}
-		drivers[driver.Name()] = driver
-	}
 	// Query the configured generator itself. No project package is loaded
 	// and no output is modified, even while adding the first browser client.
 	if *languages {
-		if err := json.NewEncoder(os.Stdout).Encode(slices.Sorted(maps.Keys(drivers))); err != nil {
+		if err := json.NewEncoder(os.Stdout).Encode(slices.Sorted(maps.Keys(languageDrivers(extra)))); err != nil {
 			log.Fatal(err)
 		}
 		return
@@ -46,6 +39,14 @@ func Main(extra ...Language) {
 		log.Fatal(err)
 	}
 	b := builder{policy: policy, seen: map[string]bool{}, targets: map[string]*target{}}
+	skip := stubs(ps)
+	b.services(services, skip)
+	application, err := b.tree.applicationFiles()
+	if err != nil {
+		log.Fatal(err)
+	}
+	b.incoming(contracts, skip)
+	drivers := languageDrivers(extra)
 	order := slices.Sorted(maps.Keys(policy.Clients))
 	for _, name := range order {
 		lang := policy.Clients[name]
@@ -63,13 +64,9 @@ func Main(extra ...Language) {
 		}
 		b.targets[name] = &target{c, d, rt}
 	}
-	skip := stubs(ps)
-	b.services(services, skip)
-	application, err := b.tree.applicationFiles()
-	if err != nil {
-		log.Fatal(err)
+	for _, m := range b.methods {
+		b.selectMethod(m.name, m.direction, m.spec)
 	}
-	b.incoming(contracts, skip)
 	for key := range policy.Services {
 		if !b.seen[key] {
 			log.Fatalf("unknown service %s", key)
@@ -102,17 +99,36 @@ func Main(extra ...Language) {
 	}
 }
 
+func languageDrivers(extra []Language) map[string]Language {
+	drivers := map[string]Language{"go": goLanguage{}}
+	for _, driver := range extra {
+		name := driver.Name()
+		if name == "" || drivers[name] != nil {
+			log.Fatalf("invalid or duplicate language %q", name)
+		}
+		drivers[name] = driver
+	}
+	return drivers
+}
+
 type target struct {
 	client  Client
 	driver  Language
 	runtime Runtime
 }
+type clientMethod struct {
+	name      string
+	direction Direction
+	spec      method
+}
+
 type builder struct {
 	admission             map[string][]string
 	tree                  *assembly
 	policy                genconfig.Config
 	seen                  map[string]bool
 	targets               map[string]*target
+	methods               []clientMethod
 	server, steps, remote bytes.Buffer
 }
 
@@ -280,7 +296,7 @@ func (b *builder) services(services *packages.Package, skip skipped) {
 				}
 				server.WriteString(")\n")
 			}
-			b.selectMethod(name, ToServer, spec)
+			b.methods = append(b.methods, clientMethod{name, ToServer, spec})
 		}
 		server.WriteString("})}\n")
 	}
@@ -318,7 +334,7 @@ func (b *builder) incoming(pkg *packages.Package, skip skipped) {
 				fmt.Fprintf(&b.server, "// Broadcast%s enqueues q for client sessions that satisfy accept.\n// Delivery is asynchronous. Canceling ctx does not cancel queued deliveries.\n// The caller must not modify data referenced by q after the call.\n", id)
 				fmt.Fprintf(&b.server, "func Broadcast%s(ctx context.Context,ss *rpc.Sessions,accept func(*rpc.Session)bool,q contracts.%s){ss.BroadcastContext(ctx,accept,%sMethod,q)}\n", id, x.q.Obj().Name(), id)
 			}
-			b.selectMethod(name, dir, x)
+			b.methods = append(b.methods, clientMethod{name, dir, x})
 		}
 	}
 }
